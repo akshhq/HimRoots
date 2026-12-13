@@ -1,8 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
-import { CheckCircle2, ArrowRight, ShieldCheck, Mail, ShoppingBag, HelpCircle, Clock } from "lucide-react";
+import {
+  CheckCircle as CheckCircle2,
+  ArrowUpRight as ArrowRight,
+  ShieldCheck,
+  Envelope as Mail,
+  ShoppingBag,
+  Question as HelpCircle,
+  Clock,
+} from "@phosphor-icons/react";
 import { apiFetch } from "@/lib/api";
+import { OrderConfirmationSkeleton } from "@/components/ui/Skeleton";
 import { SEO } from "@/components/common/SEO";
 
 interface OrderSuccessState {
@@ -100,11 +109,8 @@ export default function OrderSuccess() {
 
   if (isLoading) {
     return (
-      <div className="py-32 bg-[var(--color-background)] min-h-[60vh] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-gray-400 text-sm">Retrieving your order confirmation...</p>
-        </div>
+      <div className="ui-technical py-20 bg-[var(--color-background)] min-h-[100dvh]">
+        <OrderConfirmationSkeleton />
       </div>
     );
   }
@@ -131,14 +137,11 @@ export default function OrderSuccess() {
         {/* Success Header Icon & Title */}
         <div className="text-center mb-10">
           <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-green-500/30">
-            <CheckCircle2 className="w-10 h-10 text-green-400" />
+            <CheckCircle2 className="w-10 h-10 text-green-400" aria-hidden="true" />
           </div>
 
-          <span className="text-xs uppercase tracking-widest text-[var(--color-primary)] font-semibold mb-2 block">
-            Order Confirmed & Placed
-          </span>
-          <h1 className="text-3xl md:text-5xl font-bold font-serif text-white mb-3">Thank You for Your Order!</h1>
-          <p className="text-gray-300 text-base md:text-lg max-w-lg mx-auto leading-relaxed">
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">Thank You for Your Order</h1>
+          <p className="text-[#d6cbbe] text-base md:text-lg max-w-lg mx-auto leading-relaxed">
             Your order has been recorded in our system. Our team in Himachal Pradesh is preparing your fresh wellness harvest.
           </p>
         </div>
@@ -148,8 +151,8 @@ export default function OrderSuccess() {
           {/* Top Order Metadata Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-6 mb-6">
             <div>
-              <span className="text-xs uppercase tracking-wider text-gray-400 block mb-1">Order Reference</span>
-              <span className="text-lg md:text-xl font-bold font-mono text-[var(--color-primary)]">
+              <span className="text-xs uppercase tracking-wider text-[#b2a290] block mb-1">Order Reference</span>
+              <span className="text-lg md:text-xl font-bold font-mono text-[var(--color-primary)] tabular-nums">
                 {displayOrderNumber}
               </span>
             </div>
@@ -175,16 +178,16 @@ export default function OrderSuccess() {
           {/* Purchased Items */}
           {orderData.items && orderData.items.length > 0 && (
             <div className="mb-6 pb-6 border-b border-[var(--color-border)]">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">Ordered Products</h3>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#b2a290] mb-4 font-sans">Ordered Products</h2>
               <div className="flex flex-col gap-3">
                 {orderData.items.map((item, idx) => (
-                  <div key={idx} className="flex justify-between items-center text-sm">
+                  <div key={idx} className="flex justify-between items-center text-sm tabular-nums">
                     <div className="flex items-center gap-2">
-                      <span className="text-gray-400 font-mono text-xs">{item.quantity}x</span>
+                      <span className="text-[#b2a290] font-mono text-xs">{item.quantity}x</span>
                       <span className="text-white font-medium">{item.productName || "Himroots Wellness Product"}</span>
                     </div>
-                    <div className="text-gray-300 font-mono">
-                      ₹{item.subtotal || item.price * item.quantity}
+                    <div className="text-[#e4dcd1] font-mono">
+                      ₹{(item.subtotal || item.price * item.quantity).toLocaleString("en-IN")}
                     </div>
                   </div>
                 ))}
@@ -231,7 +234,7 @@ export default function OrderSuccess() {
           {/* Shipping & Delivery Address */}
           {orderData.customer && (
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Shipping Destination</h3>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#b2a290] mb-3 font-sans">Shipping Destination</h2>
               <div className="text-sm text-gray-300 leading-relaxed bg-black/40 p-4 rounded-lg border border-[var(--color-border)]">
                 <p className="font-bold text-white mb-1">
                   {orderData.customer.firstName} {orderData.customer.lastName}

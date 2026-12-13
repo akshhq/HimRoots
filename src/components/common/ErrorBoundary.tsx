@@ -45,18 +45,14 @@ export class ErrorBoundary extends Component<Props, State> {
           <div className="max-w-xl w-full text-center">
             
             <div className="w-16 h-16 rounded-full bg-red-950/40 border border-red-500/30 flex items-center justify-center mx-auto mb-6 shadow-xl">
-              <AlertTriangle className="w-8 h-8 text-[var(--color-accent-light)]" />
+              <AlertTriangle className="w-8 h-8 text-[var(--color-accent-light)]" aria-hidden="true" />
             </div>
-
-            <span className="text-xs uppercase font-bold tracking-[0.25em] text-[var(--color-primary)] block mb-2">
-              System Notice
-            </span>
 
             <h1 className="text-2xl sm:text-3xl font-bold font-serif text-white mb-4">
               Something Unexpected Occurred
             </h1>
 
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-8 font-light">
+            <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-8">
               An unexpected error interrupted this view. Your stored shopping cart and preferences remain safe.
             </p>
 

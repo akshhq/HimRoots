@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Star, CheckCircle2, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { Star, CheckCircle, CaretLeft, CaretRight, Quotes } from "@phosphor-icons/react";
+import { BezelCard } from "@/components/ui/BezelCard";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface Testimonial {
   id: string;
@@ -71,107 +73,102 @@ export function VerifiedTestimonials() {
   };
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-[#050505] border-b border-[var(--color-border)]">
+    <section className="py-12 sm:py-16 bg-[#0c0b0a] border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Real Experiences & Health Outcomes
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white">
-              Verified Customer Reviews
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={prevReview}
-              aria-label="Previous review"
-              className="w-10 h-10 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)]/40 hover:border-[var(--color-primary)] text-gray-300 hover:text-[var(--color-primary)] flex items-center justify-center transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={nextReview}
-              aria-label="Next review"
-              className="w-10 h-10 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)]/40 hover:border-[var(--color-primary)] text-gray-300 hover:text-[var(--color-primary)] flex items-center justify-center transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* 2 Review Cards Side-by-Side on Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {[
-            reviews[activeIndex],
-            reviews[(activeIndex + 1) % reviews.length],
-          ].map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl p-6 sm:p-8 bg-[var(--color-card)] border border-[var(--color-border-gold)]/50 shadow-2xl flex flex-col justify-between hover:border-[var(--color-primary)] transition-all duration-300 group relative"
-            >
-              <Quote className="absolute top-6 right-6 w-10 h-10 text-[var(--color-primary)]/10 pointer-events-none" />
-
-              <div>
-                {/* 5-Stars & Verified Tag */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center text-[var(--color-primary)]">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-green-400 bg-green-950/40 px-2.5 py-0.5 rounded-full border border-green-800/40">
-                    <CheckCircle2 className="w-3 h-3" />
-                    <span>Verified Buyer</span>
-                  </span>
-                </div>
-
-                {/* Headline */}
-                <h3 className="text-lg sm:text-xl font-bold font-serif text-white mb-3 group-hover:text-[var(--color-primary)] transition-colors">
-                  "{item.headline}"
-                </h3>
-
-                {/* Review Story */}
-                <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed mb-6">
-                  {item.story}
-                </p>
-              </div>
-
-              {/* Bottom Customer Info & Product Thumbnail */}
-              <div className="pt-4 border-t border-[var(--color-border)] flex items-center justify-between gap-4 mt-auto">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-gold-gradient text-black font-bold flex items-center justify-center font-serif text-sm">
-                    {item.name[0]}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white leading-tight">
-                      {item.name}
-                    </h4>
-                    <span className="text-[11px] text-gray-400 font-mono">
-                      {item.location}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 max-w-[180px] text-right">
-                  <span className="text-[10px] text-gray-400 truncate hidden sm:inline">
-                    {item.productName}
-                  </span>
-                  <img
-                    src={item.productImage}
-                    alt={item.productName}
-                    className="w-10 h-10 rounded-lg object-cover bg-black/60 border border-[var(--color-border-gold)]/40 flex-shrink-0"
-                  />
-                </div>
-              </div>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
+                Customer Experiences
+              </h2>
+              <p className="text-sm text-[#b2a290] mt-1">
+                Verified notes from daily routines across India.
+              </p>
             </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={prevReview}
+                aria-label="Previous review"
+                className="w-10 h-10 rounded-full bg-white/[0.04] ring-1 ring-white/10 hover:ring-[var(--color-primary)]/60 text-[#e4dcd1] hover:text-[var(--color-primary)] flex items-center justify-center transition-[color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              >
+                <CaretLeft weight="light" className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={nextReview}
+                aria-label="Next review"
+                className="w-10 h-10 rounded-full bg-white/[0.04] ring-1 ring-white/10 hover:ring-[var(--color-primary)]/60 text-[#e4dcd1] hover:text-[var(--color-primary)] flex items-center justify-center transition-[color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              >
+                <CaretRight weight="light" className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
+          {[reviews[activeIndex], reviews[(activeIndex + 1) % reviews.length]].map((item, idx) => (
+            <Reveal key={item.id} delayMs={idx * 70}>
+              <BezelCard variant="gold" className="h-full group">
+                <div className="p-6 flex flex-col justify-between h-full relative">
+                  <Quotes weight="light" className="absolute top-6 right-6 w-8 h-8 text-[var(--color-primary)]/15 pointer-events-none" aria-hidden="true" />
+
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center text-[var(--color-primary)]" aria-label={`${item.rating} out of 5 stars`}>
+                        {[...Array(item.rating)].map((_, i) => (
+                          <Star key={i} weight="fill" className="w-4 h-4" aria-hidden="true" />
+                        ))}
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-emerald-950/50 px-2.5 py-0.5 rounded-full ring-1 ring-emerald-700/50">
+                        <CheckCircle weight="light" className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Verified Buyer</span>
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg font-bold font-serif text-white mb-2 group-hover:text-[var(--color-primary)] transition-colors duration-300">
+                      "{item.headline}"
+                    </h3>
+
+                    <p className="text-sm text-[#d6cbbe] leading-relaxed mb-5 line-clamp-3">
+                      {item.story}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-4 mt-auto">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-gold-gradient text-black font-bold flex items-center justify-center font-serif text-sm shrink-0">
+                        {item.name[0]}
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-white leading-tight">
+                          {item.name}
+                        </p>
+                        <span className="text-xs text-[#b2a290] font-mono">
+                          {item.location}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 max-w-[200px] text-right">
+                      <span className="text-xs text-[#b2a290] truncate hidden sm:inline">
+                        {item.productName}
+                      </span>
+                      <img
+                        src={item.productImage}
+                        alt={item.productName}
+                        loading="lazy"
+                        className="w-10 h-10 rounded-xl object-cover bg-black/60 ring-1 ring-[rgba(223,183,108,0.3)] flex-shrink-0"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </BezelCard>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   );

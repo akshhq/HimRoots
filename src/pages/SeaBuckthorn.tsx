@@ -1,26 +1,26 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { 
-  Sun, 
-  Shield, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  ChevronDown, 
-  Droplets, 
-  Leaf, 
-  FlaskConical, 
-  HelpCircle, 
-  Clock, 
+import {
+  Sun,
+  Shield,
+  Sparkle as Sparkles,
+  ArrowUpRight as ArrowRight,
+  CheckCircle as CheckCircle2,
+  CaretDown as ChevronDown,
+  Drop as Droplets,
+  Leaf,
+  Flask as FlaskConical,
+  Question as HelpCircle,
+  Clock,
   Wine,
   Rocket,
-  Mountain,
+  Mountains as Mountain,
   Trophy,
   Snowflake,
-  Trees,
-  Swords,
-  ScrollText
-} from "lucide-react";
+  TreeEvergreen as Trees,
+  Sword as Swords,
+  Scroll as ScrollText,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/Button";
 import { products } from "@/data/products";
 import { SEO } from "@/components/common/SEO";
@@ -228,187 +228,168 @@ export default function SeaBuckthorn() {
           <span className="text-[var(--color-primary)] font-semibold">About Sea Buckthorn</span>
         </nav>
 
-        {/* Hero Header */}
-        <header className="text-center max-w-4xl mx-auto mb-16 sm:mb-24">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--color-secondary)] border border-[var(--color-border-gold)] text-[10px] md:text-xs font-semibold tracking-[0.2em] text-[var(--color-primary)] uppercase mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--color-primary)]" />
-            Premium Seabuckthorn Juice • Nature's Golden Berry • Himalayan Wellness
+        {/* Asymmetric Editorial Header (DESIGN_VARIANCE: 8) */}
+        <header className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end max-w-6xl mx-auto mb-10 sm:mb-14 border-b border-white/[0.08] pb-8">
+          <div className="lg:col-span-7">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-serif text-white mb-5 leading-[1.05]">
+              The Himalayan Secret to Natural Vitality
+            </h1>
+            <p className="text-[#e4dcd1] text-base sm:text-lg leading-relaxed max-w-[54ch]">
+              Discover <em>Hippophae rhamnoides</em>, the golden orange berry thriving in Ladakh and Spiti and celebrated for its dense vitamin matrix, antioxidants, and rare plant omegas.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-serif text-white mb-5 leading-tight">
-            The Himalayan Secret to <br />
-            <span className="text-gold-gradient">Natural Vitality</span>
-          </h1>
-          <div className="w-20 h-1 bg-gold-gradient mx-auto mb-6" />
-          <p className="text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed font-light max-w-3xl mx-auto mb-6">
-            Discover the golden goodness of the Himalayas. Born in the pristine mountain landscapes, seabuckthorn is an extraordinary orange berry celebrated for its distinctive nutritional composition, rich plant-based antioxidants, and rare beneficial fatty acids.
-          </p>
-          <div className="p-4 sm:p-6 rounded-2xl bg-[var(--color-card)]/90 border border-[var(--color-border-gold)] max-w-2xl mx-auto shadow-xl">
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed italic">
+          <div className="lg:col-span-5 p-6 rounded-3xl bg-[var(--color-card)] ring-1 ring-[rgba(223,183,108,0.28)]">
+            <p className="text-base text-[#e4dcd1] leading-relaxed font-serif italic">
               "One remarkable berry. Four important omega fatty acids. A world of natural goodness."
             </p>
-            <p className="text-[11px] text-[var(--color-primary)] font-semibold uppercase tracking-wider mt-2">
-              HIMROOTS WELLNESS — Rooted in Nature. Inspired by the Himalayas.
+            <p className="text-xs text-[var(--color-primary-light)] font-medium mt-3">
+              Himroots Botanical Monograph · Ladakh &amp; Spiti
             </p>
           </div>
         </header>
 
         {/* Section 1: Discover the Power of the Golden Berry */}
-        <section className="mb-20 sm:mb-28">
+        <section className="mb-12 sm:mb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center max-w-6xl mx-auto">
-            
             <div className="lg:col-span-6">
-              <span className="text-[10px] uppercase font-bold tracking-[0.22em] text-[var(--color-primary)] block mb-2">
-                Section 1 • Botanical Profile
-              </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white mb-5">
                 Discover the Power of the Golden Berry
               </h2>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-                Seabuckthorn (<em>Hippophae rhamnoides</em>) is a resilient deciduous shrub that thrives in extreme mountainous terrains, including the high-altitude Himalayan landscape of Ladakh and Spiti. Its bright orange berries have long been treasured in traditional mountain food practices and are increasingly studied for their rich nutritional and phytochemical matrix.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-4 max-w-[60ch]">
+                Seabuckthorn (<em>Hippophae rhamnoides</em>) is a resilient deciduous shrub thriving in extreme mountainous terrains across Ladakh and Spiti. Its bright orange berries have long been treasured in mountain food traditions and studied for their rich phytochemical matrix.
               </p>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-                Within these small berries lies an impressive combination of naturally occurring compounds, including vitamin C (up to 100 times more than a lemon by weight), carotenoids, tocopherols (vitamin E), flavonoids, organic acids, and plant lipids.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-4 max-w-[60ch]">
+                Within these small berries lies a dense combination of vitamin C (up to 100 times more than a lemon by weight), carotenoids, tocopherols (vitamin E), flavonoids, organic acids, and plant lipids.
               </p>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
-                Long before modern science analyzed its chemistry, this ancient survival plant was revered as a military ration, high-altitude tonic, and cornerstone of traditional Asian pharmacopoeia.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-6 max-w-[60ch]">
+                Long before modern laboratories analyzed its chemistry, this ancient survival plant served as a high-altitude tonic and cornerstone of traditional Asian pharmacopoeia.
               </p>
 
               <div className="grid grid-cols-2 gap-3 sm:gap-4 text-xs">
                 <div className="p-4 rounded-xl bg-[var(--color-card)] border border-[var(--color-border-gold)]">
-                  <span className="text-[var(--color-primary)] font-bold text-base sm:text-lg block mb-0.5">12,000+ Ft</span>
-                  <span className="text-gray-400 text-[11px]">Wild Himalayan Terroir (Ladakh & Spiti)</span>
+                  <span className="text-[var(--color-primary)] font-bold text-base sm:text-lg block mb-0.5 tabular-nums">12,000+ Ft</span>
+                  <span className="text-[#b2a290] text-xs">Wild Himalayan Terroir (Ladakh &amp; Spiti)</span>
                 </div>
                 <div className="p-4 rounded-xl bg-[var(--color-card)] border border-[var(--color-border-gold)]">
-                  <span className="text-[var(--color-primary)] font-bold text-base sm:text-lg block mb-0.5">-40°C to +35°C</span>
-                  <span className="text-gray-400 text-[11px]">Sub-Zero Climatic Resilience</span>
+                  <span className="text-[var(--color-primary)] font-bold text-base sm:text-lg block mb-0.5 tabular-nums">-40°C to +35°C</span>
+                  <span className="text-[#b2a290] text-xs">Sub-Zero Climatic Resilience</span>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[var(--color-border-gold)] shadow-2xl group">
-                <img 
-                  src="/images/himroots-harvest-berries.jpg" 
-                  alt="Raw Wild Himalayan Sea Buckthorn Berries in Wooden Bowl" 
-                  className="w-full h-[320px] sm:h-[420px] object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
+              <div className="relative rounded-2xl overflow-hidden border border-[var(--color-border-gold)] shadow-2xl group">
+                <img
+                  src="/images/himroots-harvest-berries.jpg"
+                  alt="Raw Wild Himalayan Sea Buckthorn Berries in Wooden Bowl"
+                  className="w-full h-[320px] sm:h-[420px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-5 sm:p-6">
-                  <div className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-primary)]">Hippophae rhamnoides</div>
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent p-5 sm:p-6">
+                  <div className="text-[11px] uppercase font-bold tracking-widest text-[var(--color-primary)]">Hippophae rhamnoides</div>
                   <div className="text-base sm:text-lg font-serif font-bold text-white">The Ancient Survival Plant</div>
-                  <p className="text-xs text-gray-300 mt-1">190+ bioactives synthesized through extreme altitude and winter frost</p>
+                  <p className="text-xs text-[#e4dcd1] mt-1">190+ bioactives synthesized through extreme altitude and winter frost</p>
                 </div>
               </div>
             </div>
-
           </div>
         </section>
 
         {/* Section 2: The "Shining Horse" of Antiquity & Legends of Empire */}
-        <section className="mb-20 sm:mb-28 bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl">
+        <section className="mb-12 sm:mb-16 pt-8 border-t border-[var(--color-border)]">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-              <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-                Mythology & Heritage • 12,000 Years of Lore
-              </span>
+            <div className="text-left max-w-2xl mb-8">
               <h2 className="text-2xl sm:text-4xl font-bold font-serif text-white mb-4">
-                The "Shining Horse" of Antiquity & Legends of Empire
+                The "Shining Horse" of Antiquity &amp; Legends of Empire
               </h2>
-              <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-                Before modern laboratories mapped its lipid structures, sea buckthorn was revered by ancient conquerors, Tibetan sages, and Greek mythologists as a divine source of stamina and recovery.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+                Before modern laboratories mapped its lipid structures, sea buckthorn was revered by ancient conquerors, Tibetan sages, and Greek chroniclers for stamina and recovery.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              
-              {/* Card 1: Pegasus & Greek War Horses */}
-              <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 rounded-2xl flex flex-col transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-gold-gradient flex items-center justify-center text-black mb-4 shadow-md">
-                  <Sparkles className="w-6 h-6" />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+              {/* Card 1 */}
+              <div className="md:col-span-6 bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-7 rounded-2xl flex flex-col transition-colors duration-300">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] uppercase font-bold text-[var(--color-primary)] tracking-wider">
+                    Greek Antiquity • Etymology
+                  </span>
+                  <Sparkles className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
                 </div>
-                <span className="text-[10px] uppercase font-bold text-[var(--color-primary)] tracking-wider block mb-1">
-                  Greek Antiquity • Etymology
-                </span>
                 <h3 className="text-lg font-bold font-serif text-white mb-2">
                   Hippophae: The "Shining Horse"
                 </h3>
-                <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                  The botanical genus name, <em>Hippophae</em>, translates directly from Ancient Greek as <strong>"shining horse"</strong> (<em>hippo</em> = horse, <em>phaos</em> = shine). In classical mythology, sea buckthorn was the preferred sustenance of <strong>Pegasus, the winged horse</strong>. Ancient Greeks observed that war horses grazing on wild sea buckthorn developed rapid muscle recovery and radiant, shining coats.
+                <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
+                  The botanical genus name, <em>Hippophae</em>, translates directly from Ancient Greek as <strong>"shining horse"</strong> (<em>hippo</em> = horse, <em>phaos</em> = shine). In classical mythology, sea buckthorn was the preferred sustenance of <strong>Pegasus, the winged horse</strong>. Ancient Greeks observed that horses grazing on wild sea buckthorn developed rapid muscle recovery and radiant coats.
                 </p>
               </div>
 
-              {/* Card 2: Alexander the Great & Marathon Runners */}
-              <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 rounded-2xl flex flex-col transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-gold-gradient flex items-center justify-center text-black mb-4 shadow-md">
-                  <Swords className="w-6 h-6" />
+              {/* Card 2 */}
+              <div className="md:col-span-6 bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-7 rounded-2xl flex flex-col transition-colors duration-300">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] uppercase font-bold text-[var(--color-primary)] tracking-wider">
+                    Military Rations • Stamina
+                  </span>
+                  <Swords className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
                 </div>
-                <span className="text-[10px] uppercase font-bold text-[var(--color-primary)] tracking-wider block mb-1">
-                  Military Rations • Superhuman Stamina
-                </span>
                 <h3 className="text-lg font-bold font-serif text-white mb-2">
                   Alexander the Great's Campaigns
                 </h3>
-                <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                  Legend dictates that <strong>Alexander the Great</strong> fed sea buckthorn berries to his soldiers and cavalry to sustain relentless stamina across grueling Asian mountain campaigns. Ancient Greek messengers and marathon runners, including Pheidippides, reportedly consumed the sour berries to boost aerobic endurance over punishing distances.
+                <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
+                  Legend dictates that <strong>Alexander the Great</strong> fed sea buckthorn berries to his soldiers and cavalry to sustain stamina across grueling Asian mountain campaigns. Ancient Greek messengers and marathon runners reportedly consumed the sour berries to support aerobic endurance over long distances.
                 </p>
               </div>
 
-              {/* Card 3: Tibetan rGyud Bzi & Genghis Khan */}
-              <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 rounded-2xl flex flex-col transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-gold-gradient flex items-center justify-center text-black mb-4 shadow-md">
-                  <ScrollText className="w-6 h-6" />
+              {/* Card 3 (Wide Horizontal Feature) */}
+              <div className="md:col-span-12 bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-8 rounded-2xl flex flex-col transition-colors duration-300">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] uppercase font-bold text-[var(--color-primary)] tracking-wider">
+                    Tibetan Pharmacopoeia &amp; Mongol Empire
+                  </span>
+                  <ScrollText className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
                 </div>
-                <span className="text-[10px] uppercase font-bold text-[var(--color-primary)] tracking-wider block mb-1">
-                  Tibetan Pharmacopoeia & Mongol Empire
-                </span>
-                <h3 className="text-lg font-bold font-serif text-white mb-2">
-                  The rGyud Bzi & Genghis Khan
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-white mb-2">
+                  The rGyud Bzi &amp; Genghis Khan
                 </h3>
-                <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                  By the 8th century, sea buckthorn was formally codified in the classical <strong>rGyud Bzi</strong> (The Four Books of Pharmacopoeia), establishing it as a pillar of Tibetan Sowa-Rigpa and Ayurveda for altitude sickness and digestive vitality. In the 13th century, <strong>Genghis Khan</strong> relied on sea buckthorn to fuel his cavalry, keeping soldiers robust as they conquered harsh Asian terrains.
+                <p className="text-sm text-[#c7baa9] leading-relaxed max-w-lg">
+                  By the 8th century, sea buckthorn was codified in the classical <strong>rGyud Bzi</strong> (The Four Books of Pharmacopoeia), establishing it as a pillar of Tibetan Sowa-Rigpa and Ayurveda for altitude resilience and digestive vitality. In the 13th century, <strong>Genghis Khan</strong> relied on sea buckthorn to fuel his cavalry across harsh Asian terrains.
                 </p>
               </div>
-
             </div>
           </div>
         </section>
 
         {/* Section 2: The Omega 3-6-7-9 Profile */}
-        <section className="mb-20 sm:mb-28 bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-3xl p-4 sm:p-10 md:p-14 shadow-2xl">
+        <section className="mb-12 sm:mb-16 pt-8 border-t border-[var(--color-border)]">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-              <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-                Section 2 • The Complete Fatty Acid Profile
-              </span>
+            <div className="max-w-xl mb-8">
               <h2 className="text-2xl sm:text-4xl font-bold font-serif text-white mb-4">
                 The Omega 3-6-7-9 Spectrum: Four Fatty Acids, One Extraordinary Fruit
               </h2>
-              <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-                Seabuckthorn stands apart from ordinary fruits because of the natural fatty acids found in its seed and pulp oils. Its distinctive lipid composition includes two essential polyunsaturated fatty acids and two monounsaturated fatty acids.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+                Seabuckthorn stands apart from ordinary fruits because of the natural fatty acids found in its seed and pulp oils, combining two essential polyunsaturated fatty acids and two monounsaturated fatty acids.
               </p>
             </div>
 
             {/* 4 Omega Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
               {omegas.map((omega) => (
-                <div 
+                <div
                   key={omega.symbol}
-                  className="bg-[var(--color-secondary)]/70 border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-all duration-300"
+                  className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-colors duration-300"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-gold-gradient flex items-center justify-center text-black font-serif font-black text-xl shadow-md">
+                    <span className="px-3 py-1 rounded-lg bg-gold-gradient text-black font-serif font-black text-lg shadow-md">
                       {omega.symbol}
-                    </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-border-gold)] text-[var(--color-primary-light)]">
+                    </span>
+                    <span className="text-[11px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-border-gold)] text-[var(--color-primary-light)]">
                       {omega.badge}
                     </span>
                   </div>
                   <h3 className="text-lg font-bold font-serif text-white mb-2">{omega.title}</h3>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4 flex-1">
+                  <p className="text-sm text-[#c7baa9] leading-relaxed mb-4 flex-1">
                     {omega.description}
                   </p>
-                  <div className="pt-3 border-t border-[var(--color-border)] text-xs font-semibold text-[var(--color-primary)]">
+                  <div className="pt-3 border-t border-[var(--color-border)] text-xs font-semibold text-[var(--color-primary)] tabular-nums">
                     {omega.role}
                   </div>
                 </div>
@@ -416,83 +397,78 @@ export default function SeaBuckthorn() {
             </div>
 
             {/* Structured Table: Natural Omega Composition */}
-            <div className="bg-[var(--color-background)]/80 border border-[var(--color-border-gold)] rounded-2xl p-4 sm:p-8 mb-8 overflow-x-auto">
+            <div className="bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-2xl p-4 sm:p-8 mb-8 overflow-x-auto">
               <h3 className="text-lg sm:text-xl font-bold font-serif text-white mb-2 flex items-center gap-2">
-                <FlaskConical className="w-5 h-5 text-[var(--color-primary)]" />
+                <FlaskConical className="w-5 h-5 text-[var(--color-primary)]" aria-hidden="true" />
                 Understanding the Natural Omega Composition
               </h3>
-              <p className="text-xs text-gray-400 mb-6">
-                The following ranges describe the typical fatty-acid composition of seabuckthorn oils reported in peer-reviewed scientific literature:
+              <p className="text-xs sm:text-sm text-[#b2a290] mb-6">
+                Typical fatty-acid composition of seabuckthorn oils reported in peer-reviewed scientific literature:
               </p>
 
-              <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px]">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px] tabular-nums">
                 <thead>
                   <tr className="border-b border-[var(--color-border-gold)] text-[var(--color-primary-light)] uppercase tracking-wider text-[11px]">
-                    <th className="py-3 px-4">Omega Fatty Acid</th>
-                    <th className="py-3 px-4">Scientific Name</th>
-                    <th className="py-3 px-4">Typical Seed Oil Profile</th>
-                    <th className="py-3 px-4">Typical Pulp Oil Profile</th>
+                    <th scope="col" className="py-3 px-4">Omega Fatty Acid</th>
+                    <th scope="col" className="py-3 px-4">Scientific Name</th>
+                    <th scope="col" className="py-3 px-4">Typical Seed Oil Profile</th>
+                    <th scope="col" className="py-3 px-4">Typical Pulp Oil Profile</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--color-border)] text-gray-300">
+                <tbody className="divide-y divide-[var(--color-border)] text-[#d6cbbe]">
                   <tr className="hover:bg-white/5 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-white">Omega-3</td>
+                    <th scope="row" className="py-3.5 px-4 font-bold text-white text-left">Omega-3</th>
                     <td className="py-3.5 px-4">Alpha-Linolenic Acid (ALA)</td>
-                    <td className="py-3.5 px-4 font-semibold text-gold-gradient">25 – 30%</td>
-                    <td className="py-3.5 px-4 text-gray-400">Usually lower</td>
+                    <td className="py-3.5 px-4 font-semibold text-[var(--color-primary)]">25 – 30%</td>
+                    <td className="py-3.5 px-4 text-[#b2a290]">Usually lower</td>
                   </tr>
                   <tr className="hover:bg-white/5 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-white">Omega-6</td>
+                    <th scope="row" className="py-3.5 px-4 font-bold text-white text-left">Omega-6</th>
                     <td className="py-3.5 px-4">Linoleic Acid (LA)</td>
-                    <td className="py-3.5 px-4 font-semibold text-gold-gradient">35 – 40%</td>
-                    <td className="py-3.5 px-4 text-gray-400">Usually lower</td>
+                    <td className="py-3.5 px-4 font-semibold text-[var(--color-primary)]">35 – 40%</td>
+                    <td className="py-3.5 px-4 text-[#b2a290]">Usually lower</td>
                   </tr>
                   <tr className="hover:bg-white/5 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-white">Omega-7</td>
+                    <th scope="row" className="py-3.5 px-4 font-bold text-white text-left">Omega-7</th>
                     <td className="py-3.5 px-4">Palmitoleic Acid</td>
-                    <td className="py-3.5 px-4 text-gray-400">Trace amounts</td>
-                    <td className="py-3.5 px-4 font-semibold text-gold-gradient">30 – 40%</td>
+                    <td className="py-3.5 px-4 text-[#b2a290]">Trace amounts</td>
+                    <td className="py-3.5 px-4 font-semibold text-[var(--color-primary)]">30 – 40%</td>
                   </tr>
                   <tr className="hover:bg-white/5 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-white">Omega-9</td>
+                    <th scope="row" className="py-3.5 px-4 font-bold text-white text-left">Omega-9</th>
                     <td className="py-3.5 px-4">Oleic Acid</td>
-                    <td className="py-3.5 px-4 font-semibold text-gold-gradient">~15 – 20%</td>
-                    <td className="py-3.5 px-4 text-gray-300">Variable</td>
+                    <td className="py-3.5 px-4 font-semibold text-[var(--color-primary)]">~15 – 20%</td>
+                    <td className="py-3.5 px-4 text-[#d6cbbe]">Variable</td>
                   </tr>
                 </tbody>
               </table>
 
-              <p className="text-[11px] text-gray-400 mt-4 italic border-t border-[var(--color-border)] pt-3">
-                * Illustrative percentages of total fatty acids, not percentages of the raw fruit or beverage. Actual composition naturally varies with cultivar, growing altitude, seasonal harvest conditions, and processing.
+              <p className="text-xs text-[#b2a290] mt-4 italic border-t border-[var(--color-border)] pt-3">
+                * Illustrative percentages of total fatty acids, not percentages of the raw fruit or beverage. Composition varies with cultivar, altitude, harvest conditions, and processing.
               </p>
             </div>
 
             {/* Why This Matters for Your Juice Callout */}
             <div className="p-5 sm:p-6 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)]">
-              <h4 className="text-sm sm:text-base font-bold font-serif text-white mb-2 flex items-center gap-2">
-                <Droplets className="w-4 h-4 text-[var(--color-primary)]" />
+              <h3 className="text-sm sm:text-base font-bold font-serif text-white mb-2 flex items-center gap-2">
+                <Droplets className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
                 Why This Matters for Your Juice
-              </h4>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                While ordinary filtered fruit juices often eliminate essential oils during industrial clarification, HIMROOTS WELLNESS carefully preserves natural berry pulp and botanical oils. Retaining this golden pulp ensures that the rich fatty-acid profile and active micronutrients remain part of your daily beverage.
+              </h3>
+              <p className="text-sm text-[#d6cbbe] leading-relaxed">
+                While ordinary filtered fruit juices strip essential oils during industrial clarification, HIMROOTS WELLNESS preserves natural berry pulp and botanical oils so the fatty-acid profile and micronutrients remain part of your daily beverage.
               </p>
             </div>
-
           </div>
         </section>
 
         {/* Section 3: Beyond Omegas: A Spectrum of Natural Nutrients */}
-        <section className="mb-20 sm:mb-28">
-          <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Section 3 • Comprehensive Micronutrients
-            </span>
+        <section className="mb-12 sm:mb-16">
+          <div className="max-w-3xl mb-8">
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
               Beyond Omegas: A Spectrum of Natural Nutrients
             </h2>
-            <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-5" />
-            <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-              The nutritional story of seabuckthorn goes far beyond fatty acids. The berry contains a diverse spectrum of water-soluble and fat-soluble compounds that contribute to its vibrant colour, distinctive tart flavour, and exceptional nutritional character.
+            <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+              The berry contains a diverse spectrum of water-soluble and fat-soluble compounds behind its vivid colour, bracing tartness, and nutritional profile.
             </p>
           </div>
 
@@ -500,18 +476,18 @@ export default function SeaBuckthorn() {
             {nutrients.map((item) => {
               const IconComponent = item.icon;
               return (
-                <div 
+                <div
                   key={item.title}
-                  className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 sm:p-7 rounded-2xl flex flex-col transition-all duration-300"
+                  className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 sm:p-7 rounded-2xl flex flex-col transition-colors duration-300"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)] flex items-center justify-center text-[var(--color-primary)] mb-5">
-                    <IconComponent className="w-6 h-6" />
+                  <div className="flex items-center gap-2.5 mb-1.5">
+                    <IconComponent className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                    <h3 className="text-lg font-bold font-serif text-white">{item.title}</h3>
                   </div>
-                  <h3 className="text-lg font-bold font-serif text-white mb-1">{item.title}</h3>
                   <div className="text-[11px] font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-3">
                     {item.subtitle}
                   </div>
-                  <p className="text-xs text-gray-300 leading-relaxed mb-4 flex-1">
+                  <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
                     {item.description}
                   </p>
                 </div>
@@ -521,343 +497,304 @@ export default function SeaBuckthorn() {
         </section>
 
         {/* Modern Marvels: Space, Chernobyl, Olympics & High-Altitude Extremes */}
-        <section className="mb-20 sm:mb-28">
-          <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              20th & 21st Century Science • Performance at the Extremes
-            </span>
+        <section className="mb-12 sm:mb-16">
+          <div className="max-w-3xl mb-8">
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
-              Modern Marvels: Space, Olympics & Extreme Survival
+              Modern Marvels: Space, Olympics &amp; Extreme Survival
             </h2>
-            <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-5" />
-            <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-              In the mid-20th century, rigorous scientific research transformed sea buckthorn from regional Himalayan folk medicine into an essential tool for humanity's most demanding physical frontiers.
+            <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+              In the mid-20th century, scientific research elevated sea buckthorn from regional folk medicine into an essential ration for extreme physical frontiers.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-10">
-            
-            {/* Space Race */}
-            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)] flex items-center justify-center text-[var(--color-primary)] mb-5">
-                <Rocket className="w-6 h-6" />
+            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-colors duration-300">
+              <div className="flex items-center gap-2.5 mb-1.5">
+                <Rocket className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                <h3 className="text-lg font-bold font-serif text-white">The Space Race</h3>
               </div>
-              <h3 className="text-lg font-bold font-serif text-white mb-1">The Space Race</h3>
               <div className="text-[11px] font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-3">
                 Cosmic Radiation Shield
               </div>
-              <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                Russian cosmonauts consumed sea buckthorn during orbital space missions to shield cellular structures against intense cosmic radiation and to treat acute operational frostbite in sub-zero environments.
+              <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
+                Soviet cosmonauts consumed sea buckthorn during orbital missions to help protect cells from cosmic radiation and soothe acute frostbite.
               </p>
             </div>
 
-            {/* Chernobyl Recovery */}
-            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)] flex items-center justify-center text-[var(--color-primary)] mb-5">
-                <Shield className="w-6 h-6" />
+            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-colors duration-300">
+              <div className="flex items-center gap-2.5 mb-1.5">
+                <Shield className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                <h3 className="text-lg font-bold font-serif text-white">Chernobyl Recovery</h3>
               </div>
-              <h3 className="text-lg font-bold font-serif text-white mb-1">Chernobyl Recovery</h3>
               <div className="text-[11px] font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-3">
                 Radiation Burn Therapy
               </div>
-              <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                Following the 1986 Chernobyl nuclear disaster, physicians therapeutically administered concentrated sea buckthorn berry and seed oils to soothe severe radiation burns and accelerate dermal tissue renewal.
+              <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
+                Following the 1986 Chernobyl disaster, physicians applied concentrated sea buckthorn oils to soothe radiation burns and aid dermal recovery.
               </p>
             </div>
 
-            {/* Olympic Endurance */}
-            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)] flex items-center justify-center text-[var(--color-primary)] mb-5">
-                <Trophy className="w-6 h-6" />
+            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-colors duration-300">
+              <div className="flex items-center gap-2.5 mb-1.5">
+                <Trophy className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                <h3 className="text-lg font-bold font-serif text-white">1992 Olympics</h3>
               </div>
-              <h3 className="text-lg font-bold font-serif text-white mb-1">1992 Olympics</h3>
               <div className="text-[11px] font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-3">
                 Official Sports Drink
               </div>
-              <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                Because of its documented capacity to support cardiovascular endurance, reduce oxidative fatigue, and accelerate muscle recovery, sea buckthorn was designated the official sports beverage of the Chinese Olympic team in 1992.
+              <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
+                Recognized for supporting cardiovascular endurance and reducing oxidative fatigue, sea buckthorn became the official sports drink of the 1992 Chinese Olympic team.
               </p>
             </div>
 
-            {/* Mount Everest Expeditions */}
-            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)] flex items-center justify-center text-[var(--color-primary)] mb-5">
-                <Mountain className="w-6 h-6" />
+            <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-colors duration-300">
+              <div className="flex items-center gap-2.5 mb-1.5">
+                <Mountain className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                <h3 className="text-lg font-bold font-serif text-white">Everest Expeditions</h3>
               </div>
-              <h3 className="text-lg font-bold font-serif text-white mb-1">Everest Expeditions</h3>
               <div className="text-[11px] font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-3">
                 High-Altitude Operations
               </div>
-              <p className="text-xs text-gray-300 leading-relaxed flex-1">
-                Elite mountaineers ascending Mount Everest and Himalayan military units utilize sea buckthorn to maintain physical stamina, vascular warmth, and mental clarity in freezing, oxygen-deprived alpine zones.
+              <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
+                High-altitude mountaineers and Himalayan units rely on sea buckthorn to sustain stamina and vascular warmth in oxygen-thin alpine zones.
               </p>
             </div>
-
           </div>
 
           {/* Ecological Healer Callout */}
           <div className="max-w-6xl mx-auto p-6 sm:p-8 rounded-3xl bg-[var(--color-card)] border border-[var(--color-border-gold)] shadow-xl flex flex-col md:flex-row items-center gap-6">
-            <div className="w-14 h-14 rounded-2xl bg-gold-gradient flex items-center justify-center text-black shrink-0 shadow-lg">
-              <Trees className="w-7 h-7" />
+            <div className="w-12 h-12 rounded-2xl bg-gold-gradient flex items-center justify-center text-black shrink-0 shadow-lg">
+              <Trees className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <span className="text-[10px] uppercase font-bold text-[var(--color-primary)] tracking-widest block mb-1">
-                Ecological Healer • Pioneer Botanical
-              </span>
               <h3 className="text-lg sm:text-xl font-serif font-bold text-white mb-1.5">
-                Regenerating Earth: Deep Nitrogen Fixation & Desertification Defense
+                Regenerating Earth: Deep Nitrogen Fixation &amp; Desertification Defense
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                As a recognized "pioneer plant," sea buckthorn is utilized globally to halt soil erosion and reverse desertification. Its extensive root networks pull nitrogen directly from thin mountain air and fix it into barren soil, revitalizing degraded Himalayan terrain so other flora can flourish.
+              <p className="text-sm text-[#c7baa9] leading-relaxed">
+                As a pioneer plant, sea buckthorn halts soil erosion and reverses desertification by pulling nitrogen from thin mountain air into barren soil, letting surrounding alpine flora flourish.
               </p>
             </div>
           </div>
         </section>
 
         {/* Section 4: From the Himalayas, Inspired by Nature */}
-        <section className="mb-20 sm:mb-28 bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl">
+        <section className="mb-12 sm:mb-16 pt-8 border-t border-[var(--color-border)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-            
             <div className="lg:col-span-6">
-              <span className="text-[10px] uppercase font-bold tracking-[0.22em] text-[var(--color-primary)] block mb-2">
-                Section 4 • Himalayan Provenance
-              </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white mb-5">
                 From the Himalayas, Inspired by Nature
               </h2>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-                High in the Himalayan mountains, where crisp thin air, intense ultraviolet solar exposure, and dramatic seasonal shifts shape the wilderness, seabuckthorn thrives as an emblem of enduring resilience.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-4 max-w-[60ch]">
+                High in the Himalayan mountains, where crisp thin air, intense solar exposure, and dramatic seasonal shifts shape the wilderness, seabuckthorn thrives as an emblem of resilience.
               </p>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-                Its vivid orange berries possess an unforgettable character: bright, delightfully tangy, deeply aromatic, and unmistakably invigorating.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-4 max-w-[60ch]">
+                Its vivid orange berries carry an unforgettable character: bright, tangy, aromatic, and invigorating.
               </p>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
-                HIMROOTS WELLNESS honors this extraordinary Himalayan gift by translating its pure botanical essence into a convenient, nutrient-dense daily drink. We celebrate ingredients in their authentic natural integrity.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-6 max-w-[60ch]">
+                HIMROOTS WELLNESS honors this gift by translating its pure botanical essence into a nutrient-dense daily formulation without synthetic fillers.
               </p>
-              
+
               <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)]">
-                <span className="text-sm font-serif font-bold text-gold-gradient block mb-1">
+                <span className="text-sm font-serif font-bold text-[var(--color-primary)] block mb-1">
                   The Spirit of the Himalayas, Captured in Every Bottle
                 </span>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-[#b2a290]">
                   Ethically foraged from high mountain riverbeds and processed with care.
                 </span>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[var(--color-border-gold)] shadow-2xl group">
-                <img 
-                  src="/images/sea-buckthorn-frost-harvest.jpg" 
-                  alt="Wild Himalayan Sea Buckthorn Berries in Frost" 
-                  className="w-full h-[320px] sm:h-[400px] object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
+              <div className="relative rounded-2xl overflow-hidden border border-[var(--color-border-gold)] shadow-2xl group">
+                <img
+                  src="/images/sea-buckthorn-frost-harvest.jpg"
+                  alt="Wild Himalayan Sea Buckthorn Berries in Frost"
+                  loading="lazy"
+                  className="w-full h-[320px] sm:h-[400px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-primary)]">Himalayan Frost Terroir</span>
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5">
+                  <span className="text-[11px] uppercase font-bold tracking-widest text-[var(--color-primary)]">Himalayan Frost Terroir</span>
                   <div className="text-base font-serif font-bold text-white">Thriving in Sub-Zero Peaks</div>
                 </div>
               </div>
             </div>
-
           </div>
         </section>
 
         {/* The Harvest: Earning the Golden Berry */}
-        <section className="mb-20 sm:mb-28 bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl">
+        <section className="mb-12 sm:mb-16 pt-8 border-t border-[var(--color-border)]">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-              <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-                The Harvest Tradition • High-Altitude Fortitude
-              </span>
+            <div className="max-w-xl mb-8">
               <h2 className="text-2xl sm:text-4xl font-bold font-serif text-white mb-4">
                 The Harvest: Earning the Golden Berry
               </h2>
-              <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-                The very same defenses that allow sea buckthorn to withstand punishing -40°C Himalayan blizzards make harvesting the fruit an extraordinary challenge. Heavily guarded by long, rigid thorns, the soft, juice-filled berries grow in tight clusters directly against the branches. Attempting to hand-pick them individually bursts the delicate skins immediately.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+                Heavily guarded by long thorns, the soft berries grow in tight clusters against the branches—making traditional hand-plucking impossible without bursting the fruit skins.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              
-              {/* Method 1: The Winter Shake */}
-              <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-8 rounded-2xl flex flex-col justify-between transition-all duration-300">
+              <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-8 rounded-2xl flex flex-col justify-between transition-colors duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
                       Method 1 • Traditional Wild Harvest
                     </span>
-                    <Snowflake className="w-5 h-5 text-[var(--color-primary)]" />
+                    <Snowflake className="w-5 h-5 text-[var(--color-primary)]" aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-bold font-serif text-white mb-3">
                     The Winter Shake (Frost Harvesting)
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
-                    In high mountain valleys where winter temperatures drop sharply, harvesters wait until the first hard frost freezes the berries rock-solid directly on the shrub. Once frozen, tarps are placed beneath the branches. Harvesters gently tap the thorny boughs, causing the intact, frozen golden spheres to dislodge and drop cleanly onto clean sheets without bursting.
+                  <p className="text-sm text-[#c7baa9] leading-relaxed mb-4">
+                    In high mountain valleys, harvesters wait until hard frost freezes the berries solid on the shrub, then gently tap the thorny boughs so intact golden spheres fall cleanly onto tarps.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-[var(--color-border)] text-[11px] text-[var(--color-primary)] font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Zero Skin Rupture • 100% Bioactive Integrity Preserved</span>
+                <div className="pt-3 border-t border-[var(--color-border)] text-xs text-[var(--color-primary)] font-semibold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Zero Skin Rupture • Bioactive Integrity Preserved</span>
                 </div>
               </div>
 
-              {/* Method 2: The Prune and Freeze */}
-              <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-8 rounded-2xl flex flex-col justify-between transition-all duration-300">
+              <div className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-6 sm:p-8 rounded-2xl flex flex-col justify-between transition-colors duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
                       Method 2 • Controlled Cold-Chain
                     </span>
-                    <FlaskConical className="w-5 h-5 text-[var(--color-primary)]" />
+                    <FlaskConical className="w-5 h-5 text-[var(--color-primary)]" aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-bold font-serif text-white mb-3">
                     The Prune and Freeze (Flash Freezing)
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
-                    For pristine commercial cultivation, entire fruit-bearing branches are carefully pruned with surgical precision to safeguard the shrub's perennial vitality. These branches are immediately transported in insulated vehicles to commercial flash-freezers. Once flash-frozen, mechanical vibration gently shakes the intact, whole berries free without juice leakage or oxidation.
+                  <p className="text-sm text-[#c7baa9] leading-relaxed mb-4">
+                    Fruit-bearing branches are carefully pruned to protect perennial shrub health, transported in insulated vehicles to flash-freezers, and gently vibrated so whole berries detach cleanly.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-[var(--color-border)] text-[11px] text-[var(--color-primary)] font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <div className="pt-3 border-t border-[var(--color-border)] text-xs text-[var(--color-primary)] font-semibold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Surgical Pruning • Immediate Cold-Chain Stabilization</span>
                 </div>
               </div>
-
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-background)] border border-[var(--color-border-gold)]/60 text-xs sm:text-sm text-gray-300 text-center italic">
-              "This labor-intensive, patience-demanding process, combined with remote 12,000+ ft Himalayan terrain, makes true cold-pressed Sea Buckthorn one of the world's most hard-won, premium botanicals."
+            <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border-gold)]/60 text-sm text-[#d6cbbe] text-center italic">
+              "This patient harvesting tradition, combined with remote 12,000+ ft Himalayan terrain, makes true cold-pressed Sea Buckthorn one of the world's most hard-won botanicals."
             </div>
           </div>
         </section>
 
         {/* Section 5: Our Botanical Wellness Blend */}
-        <section className="mb-20 sm:mb-28">
-          <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Section 5 • Signature Formulation
-            </span>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
+        <section className="mb-12 sm:mb-16">
+          <div className="max-w-3xl mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white mb-2">
               Our Botanical Wellness Blend
             </h2>
-            <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-5" />
-            <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-              At HIMROOTS WELLNESS, we combine the distinctive character of raw Seabuckthorn with a thoughtfully curated synergy of classical Indian herbal botanicals. Our signature formulation unites six powerful plants:
+            <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+              HIMROOTS WELLNESS unites raw Seabuckthorn with five classical Indian botanicals:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto mb-6">
             {blendIngredients.map((item) => (
-              <div 
+              <div
                 key={item.name}
-                className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-all duration-300 relative group"
+                className="bg-[var(--color-card)] border border-[var(--color-border)] hover:border-[var(--color-primary)]/70 p-6 rounded-2xl flex flex-col transition-colors duration-300 relative group"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl font-serif font-black text-gold-gradient">
+                  <span className="text-2xl font-serif font-black text-[var(--color-primary)] tabular-nums">
                     {item.percentage}
                   </span>
-                  <Leaf className="w-4 h-4 text-[var(--color-primary)] opacity-70 group-hover:opacity-100 transition-opacity" />
+                  <Leaf className="w-4 h-4 text-[var(--color-primary)] opacity-80" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold font-serif text-white mb-0.5">{item.name}</h3>
-                <span className="text-[11px] italic text-[var(--color-primary)] mb-3 block">
+                <span className="text-xs italic text-[var(--color-primary)] mb-3 block">
                   {item.botanical}
                 </span>
-                <p className="text-xs text-gray-300 leading-relaxed flex-1">
+                <p className="text-sm text-[#c7baa9] leading-relaxed flex-1">
                   {item.role}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Formulation & Regulatory Note */}
-          <div className="max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-[var(--color-secondary)]/60 border border-[var(--color-border-gold)]/60 text-xs text-gray-400 leading-relaxed flex items-start gap-3">
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
+          <div className="max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-[var(--color-secondary)]/60 border border-[var(--color-border-gold)]/60 text-xs sm:text-sm text-[#c7baa9] leading-relaxed flex items-start gap-3">
+            <CheckCircle2 className="w-4 h-4 text-[var(--color-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <strong className="text-gray-200">Formulation & Transparency Standard:</strong> HIMROOTS WELLNESS formulations are crafted in strict accordance with FSSAI regulations, laboratory-verified for microbiological purity and safety, and formulated to deliver uncompromised botanical potency.
+              <strong className="text-white">Formulation &amp; Transparency Standard:</strong> HIMROOTS WELLNESS formulations are crafted in strict accordance with FSSAI regulations and laboratory-verified for microbiological purity and safety.
             </div>
           </div>
         </section>
 
         {/* Section 6: A Golden Addition to Your Daily Routine */}
-        <section className="mb-20 sm:mb-28 bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl">
+        <section className="mb-12 sm:mb-16 pt-8 border-t border-[var(--color-border)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-            
             <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[var(--color-border-gold)] shadow-2xl group">
-                <img 
-                  src="/images/pulp-serving-ritual.jpg" 
-                  alt="Daily Himalayan Seabuckthorn Serving Ritual" 
-                  className="w-full h-[320px] sm:h-[400px] object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
+              <div className="relative rounded-2xl overflow-hidden border border-[var(--color-border-gold)] shadow-2xl group">
+                <img
+                  src="/images/pulp-serving-ritual.jpg"
+                  alt="Daily Himalayan Seabuckthorn Serving Ritual"
+                  loading="lazy"
+                  className="w-full h-[320px] sm:h-[400px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-primary)]">The Daily Ritual</span>
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5">
+                  <span className="text-[11px] uppercase font-bold tracking-widest text-[var(--color-primary)]">The Daily Ritual</span>
                   <div className="text-base font-serif font-bold text-white">Pure Mountain Vitality in Every Sip</div>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <span className="text-[10px] uppercase font-bold tracking-[0.22em] text-[var(--color-primary)] block mb-2">
-                Section 6 • Daily Ritual
-              </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white mb-5">
                 A Golden Addition to Your Daily Routine
               </h2>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
-                Make room for a revitalizing moment of Himalayan nourishment. The vibrant, tangy flavour of Seabuckthorn makes it a thrilling addition to your morning routine or an invigorating boost throughout the day.
+              <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed mb-6">
+                Make room for a revitalizing moment of Himalayan nourishment. The vibrant, tangy flavour of Seabuckthorn makes a brisk morning ritual or midday refresher.
               </p>
 
               <div className="space-y-4">
-                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)]">
-                  <Wine className="w-5 h-5 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[var(--color-card)] border border-[var(--color-border)]">
+                  <Wine className="w-5 h-5 text-[var(--color-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <strong className="text-white text-xs sm:text-sm block mb-0.5">1. Serve Chilled or Diluted</strong>
-                    <p className="text-gray-300 text-xs">
+                    <strong className="text-white text-sm block mb-0.5">1. Serve Chilled or Diluted</strong>
+                    <p className="text-[#c7baa9] text-xs sm:text-sm">
                       Dilute 20–30ml of pure pulp in a glass of water, coconut water, or fresh fruit juice according to your taste.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)]">
-                  <Droplets className="w-5 h-5 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[var(--color-card)] border border-[var(--color-border)]">
+                  <Droplets className="w-5 h-5 text-[var(--color-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <strong className="text-white text-xs sm:text-sm block mb-0.5">2. Shake Well Before Every Use</strong>
-                    <p className="text-gray-300 text-xs">
+                    <strong className="text-white text-sm block mb-0.5">2. Shake Well Before Every Use</strong>
+                    <p className="text-[#c7baa9] text-xs sm:text-sm">
                       Because pure botanical oils and raw pulp naturally separate, shake vigorously to redistribute the golden omegas.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)]">
-                  <Clock className="w-5 h-5 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[var(--color-card)] border border-[var(--color-border)]">
+                  <Clock className="w-5 h-5 text-[var(--color-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <strong className="text-white text-xs sm:text-sm block mb-0.5">3. Optimal Morning Timing</strong>
-                    <p className="text-gray-300 text-xs">
-                      Best consumed in the morning on an empty stomach or 20 minutes before meals for maximum nutrient bio-availability.
+                    <strong className="text-white text-sm block mb-0.5">3. Optimal Morning Timing</strong>
+                    <p className="text-[#c7baa9] text-xs sm:text-sm">
+                      Best consumed in the morning on an empty stomach or 20 minutes before meals for optimal absorption.
                     </p>
                   </div>
                 </div>
               </div>
-
             </div>
-
           </div>
         </section>
 
         {/* Section 7: Frequently Asked Questions */}
-        <section className="mb-20 sm:mb-28 max-w-4xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Section 7 • Clarifying Questions
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold font-serif text-white mb-4 flex items-center justify-center gap-2.5">
-              <HelpCircle className="w-7 h-7 text-[var(--color-primary)]" />
+        <section className="mb-12 sm:mb-16 max-w-4xl mx-auto">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white mb-2 flex items-center gap-2.5">
+              <HelpCircle className="w-6 h-6 text-[var(--color-primary)]" aria-hidden="true" />
               Frequently Asked Questions
             </h2>
-            <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-            <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-              Explore scientific clarifications and practical insights on Himalayan Seabuckthorn Juice.
+            <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed">
+              Scientific clarifications and practical guidance on Himalayan Seabuckthorn Juice.
             </p>
           </div>
 
@@ -865,19 +802,20 @@ export default function SeaBuckthorn() {
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
-                <div 
+                <div
                   key={faq.question}
-                  className="bg-[var(--color-card)] border border-[var(--color-border)] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[var(--color-primary)]/50"
+                  className="bg-[var(--color-card)] border border-[var(--color-border)] rounded-2xl overflow-hidden transition-colors duration-300 hover:border-[var(--color-primary)]/50"
                 >
                   <button
+                    type="button"
                     onClick={() => toggleFaq(index)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4"
                     aria-expanded={isOpen}
                   >
                     <span className="font-serif font-bold text-white text-sm sm:text-base md:text-lg">
                       {faq.question}
                     </span>
-                    <ChevronDown 
+                    <ChevronDown
                       className={`w-5 h-5 text-[var(--color-primary)] flex-shrink-0 transition-transform duration-300 ${
                         isOpen ? "transform rotate-180" : ""
                       }`}
@@ -885,8 +823,8 @@ export default function SeaBuckthorn() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[var(--color-border)]/50">
-                      {faq.answer}
+                    <div className="px-5 sm:px-6 pb-6 pt-2 text-sm text-[#d6cbbe] leading-relaxed border-t border-[var(--color-border)]/50">
+                      <p className="max-w-[54ch]">{faq.answer}</p>
                     </div>
                   )}
                 </div>
@@ -896,75 +834,71 @@ export default function SeaBuckthorn() {
         </section>
 
         {/* Section 8: Experience HIMROOTS WELLNESS (CTA & Products) */}
-        <section className="bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-3xl p-5 sm:p-12 md:p-16 max-w-5xl mx-auto shadow-2xl text-center">
-          <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-            Section 8 • Experience Himroots
-          </span>
+        <section className="pt-12 border-t border-[var(--color-border)] max-w-5xl mx-auto text-center">
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
             Nature's Golden Goodness, Bottled for You
           </h2>
-          <div className="w-20 h-1 bg-gold-gradient mx-auto mb-6" />
-          <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto mb-10">
-            From the extraordinary nutritional diversity of wild Seabuckthorn to the rich heritage of Indian botanicals, HIMROOTS WELLNESS brings together nature-inspired ingredients in a distinctive beverage experience.
+          <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-10">
+            From wild Seabuckthorn to classic Indian botanicals, HIMROOTS WELLNESS brings nature-inspired ingredients together in a pure daily formulation.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto mb-10 text-left">
-            
             {/* Pulp Card */}
-            <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border-gold)] rounded-2xl p-6 flex flex-col">
+            <div className="bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-2xl p-6 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <img 
-                  src={pulpProduct.images[0]} 
-                  alt={pulpProduct.name} 
-                  className="w-16 h-16 rounded-xl object-cover border border-[var(--color-border-gold)]"
+                <img
+                  src={pulpProduct.images[0]}
+                  alt={pulpProduct.name}
+                  loading="lazy"
+                  className="w-16 h-16 rounded-xl object-cover border border-[var(--color-border-gold)] shrink-0"
                 />
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[var(--color-primary)] block">Signature Elixir</span>
-                  <h4 className="text-base font-bold text-white font-serif">{pulpProduct.name}</h4>
-                  <span className="text-xs text-gold-gradient font-black">₹{pulpProduct.price}</span>
+                  <span className="text-[11px] uppercase font-bold text-[var(--color-primary)] block">Signature Elixir</span>
+                  <h3 className="text-base font-bold text-white font-serif">{pulpProduct.name}</h3>
+                  <span className="text-sm text-[var(--color-primary)] font-black tabular-nums">₹{pulpProduct.price}</span>
                 </div>
               </div>
-              <p className="text-xs text-gray-300 mb-6 flex-1">
-                90% wild Himalayan Sea Buckthorn pulp enriched with 5 Ayurvedic herbs for digestive vigor, liver support, and raw morning vitality.
+              <p className="text-sm text-[#c7baa9] mb-6 flex-1">
+                Wild Himalayan Sea Buckthorn pulp enriched with standardized Curcumin for digestive vigor, liver support, and morning vitality.
               </p>
-              <Button asChild size="sm" className="w-full bg-gold-gradient text-black font-bold uppercase text-xs tracking-wider">
+              <Button asChild size="sm" className="w-full h-10 bg-gold-gradient text-black font-bold uppercase text-xs tracking-wider">
                 <Link to={`/products/${pulpProduct.slug}`}>
-                  Explore Pure Juice <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  Explore Pure Juice <ArrowRight className="w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
                 </Link>
               </Button>
             </div>
 
             {/* Capsules Card */}
-            <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border-gold)] rounded-2xl p-6 flex flex-col">
+            <div className="bg-[var(--color-card)] border border-[var(--color-border-gold)] rounded-2xl p-6 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <img 
-                  src={capsuleProduct.images[0]} 
-                  alt={capsuleProduct.name} 
-                  className="w-16 h-16 rounded-xl object-cover border border-[var(--color-border-gold)]"
+                <img
+                  src={capsuleProduct.images[0]}
+                  alt={capsuleProduct.name}
+                  loading="lazy"
+                  className="w-16 h-16 rounded-xl object-cover border border-[var(--color-border-gold)] shrink-0"
                 />
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[var(--color-primary)] block">Cold-Pressed Softgels</span>
-                  <h4 className="text-base font-bold text-white font-serif">{capsuleProduct.name}</h4>
-                  <span className="text-xs text-gold-gradient font-black">₹{capsuleProduct.price}</span>
+                  <span className="text-[11px] uppercase font-bold text-[var(--color-primary)] block">Cold-Pressed Softgels</span>
+                  <h3 className="text-base font-bold text-white font-serif">{capsuleProduct.name}</h3>
+                  <span className="text-sm text-[var(--color-primary)] font-black tabular-nums">₹{capsuleProduct.price}</span>
                 </div>
               </div>
-              <p className="text-xs text-gray-300 mb-6 flex-1">
-                Pure seed and pulp oil providing the highest natural concentration of Omega-7 for dry eye relief, cellular hydration, and skin radiance.
+              <p className="text-sm text-[#c7baa9] mb-6 flex-1">
+                Pure seed and pulp oil providing concentrated Omega-7 for dry eye comfort, cellular hydration, and skin radiance.
               </p>
-              <Button asChild size="sm" className="w-full bg-gold-gradient text-black font-bold uppercase text-xs tracking-wider">
+              <Button asChild size="sm" className="w-full h-10 bg-gold-gradient text-black font-bold uppercase text-xs tracking-wider">
                 <Link to={`/products/${capsuleProduct.slug}`}>
-                  Explore Softgels <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  Explore Softgels <ArrowRight className="w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
                 </Link>
               </Button>
             </div>
-
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button asChild size="lg" className="w-full sm:w-auto uppercase tracking-widest text-xs font-bold bg-gold-gradient text-black px-8 py-4 sm:py-5">
+            <Button asChild size="lg" className="w-full sm:w-auto uppercase tracking-widest text-xs font-bold bg-gold-gradient text-black px-8 h-12">
               <Link to="/shop">Explore Our Seabuckthorn Juice</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto uppercase tracking-widest text-xs font-bold border-[var(--color-border-gold)] hover:bg-[var(--color-primary)]/10 text-white px-8 py-4 sm:py-5">
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto uppercase tracking-widest text-xs font-bold border-[var(--color-border-gold)] hover:bg-[var(--color-primary)]/10 text-white px-8 h-12">
               <Link to="/about">Our Himalayan Story</Link>
             </Button>
           </div>

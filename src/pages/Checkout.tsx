@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCartStore } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
@@ -7,7 +7,16 @@ import type { AddressRow } from "@/types/database.types";
 import { Button } from "@/components/ui/Button";
 import { loadRazorpayScript, type RazorpayOptions, type RazorpaySuccessResponse } from "@/lib/razorpay";
 import { apiFetch } from "@/lib/api";
-import { ArrowLeft, Lock, ShieldCheck, AlertCircle, Info, CheckCircle2, MapPin, User } from "lucide-react";
+import {
+  ArrowLeft,
+  Lock,
+  ShieldCheck,
+  WarningCircle as AlertCircle,
+  Info,
+  CheckCircle as CheckCircle2,
+  MapPin,
+  User,
+} from "@phosphor-icons/react";
 import { SEO } from "@/components/common/SEO";
 
 export default function Checkout() {
@@ -25,6 +34,13 @@ export default function Checkout() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [isOrderCompleted, setIsOrderCompleted] = useState(false);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (errorMessage) {
+      errorSummaryRef.current?.focus();
+    }
+  }, [errorMessage]);
 
   const [savedAddresses, setSavedAddresses] = useState<AddressRow[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
@@ -321,7 +337,7 @@ export default function Checkout() {
         canonical="/checkout"
         noindex={true}
       />
-      <div className="py-10 sm:py-16 md:py-20 bg-[var(--color-background)]">
+      <div className="ui-technical py-10 sm:py-16 md:py-20 bg-[var(--color-background)] min-h-[100dvh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         <Link
           to="/cart"
@@ -334,12 +350,18 @@ export default function Checkout() {
 
         {/* Status / Error Alerts */}
         {errorMessage && (
-          <div className="mb-8 p-4 rounded-lg bg-red-950/40 border border-red-500/50 flex items-start gap-3 text-red-200">
-            <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+          <div
+            ref={errorSummaryRef}
+            role="alert"
+            tabIndex={-1}
+            className="mb-8 p-4 rounded-lg bg-red-950/40 border border-red-500/50 flex items-start gap-3 text-red-200"
+          >
+            <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div className="flex-1 text-sm leading-relaxed">{errorMessage}</div>
             <button
+              type="button"
               onClick={() => setErrorMessage(null)}
-              className="text-red-400 hover:text-white text-xs uppercase font-bold"
+              className="text-red-300 hover:text-white text-xs uppercase font-bold px-2 py-1"
             >
               Dismiss
             </button>
@@ -347,12 +369,13 @@ export default function Checkout() {
         )}
 
         {infoMessage && (
-          <div className="mb-8 p-4 rounded-lg bg-amber-950/40 border border-amber-500/50 flex items-start gap-3 text-amber-200">
-            <Info className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+          <div role="status" className="mb-8 p-4 rounded-lg bg-amber-950/40 border border-amber-500/50 flex items-start gap-3 text-amber-200">
+            <Info className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div className="flex-1 text-sm leading-relaxed">{infoMessage}</div>
             <button
+              type="button"
               onClick={() => setInfoMessage(null)}
-              className="text-amber-400 hover:text-white text-xs uppercase font-bold"
+              className="text-amber-300 hover:text-white text-xs uppercase font-bold px-2 py-1"
             >
               Dismiss
             </button>
@@ -368,11 +391,11 @@ export default function Checkout() {
               <div className="mb-6 p-4 rounded-xl bg-black border border-[var(--color-border-gold)]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/30 flex items-center justify-center text-[var(--color-primary)] shrink-0">
-                    <User className="w-4 h-4" />
+                    <User className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-white">Have a Himroots Account?</h3>
-                    <p className="text-[11px] text-gray-400">Sign in for 1-click address autofill and order history tracking.</p>
+                    <h2 className="text-xs sm:text-sm font-bold text-white font-sans">Have a Himroots Account?</h2>
+                    <p className="text-xs text-[#b2a290]">Sign in for 1-click address autofill and order history tracking.</p>
                   </div>
                 </div>
                 <Button asChild variant="outline" size="sm" className="text-xs uppercase tracking-wider shrink-0 border-[var(--color-border-gold)]">
@@ -382,8 +405,8 @@ export default function Checkout() {
             ) : (
               <div className="mb-6 p-3.5 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/40 flex items-center justify-between text-xs shadow-sm">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-gray-300">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span className="text-[#e4dcd1]">
                     Signed in as <strong className="text-white font-medium">{profile?.full_name || user.email}</strong>
                   </span>
                 </div>
@@ -397,58 +420,66 @@ export default function Checkout() {
               {/* Contact Information */}
               <div className="bg-[var(--color-secondary)] p-4 sm:p-6 md:p-8 rounded-lg border border-[var(--color-border)]">
                 <h2 className="text-xl font-bold mb-6 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center text-sm">
+                  <span className="w-6 h-6 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center text-sm tabular-nums">
                     1
                   </span>
                   Customer Information
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-1 md:col-span-2">
-                    <label className="text-sm text-gray-400">Email Address (for order receipts & tracking)</label>
+                  <div className="flex flex-col gap-1.5 md:col-span-2">
+                    <label htmlFor="checkout-email" className="text-sm text-[#c7baa9]">Email Address (for order receipts &amp; tracking)</label>
                     <input
+                      id="checkout-email"
                       type="email"
                       name="email"
+                      autoComplete="email"
                       required
                       placeholder="e.g. yourname@example.com"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm text-gray-400">First Name</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="checkout-firstName" className="text-sm text-[#c7baa9]">First Name</label>
                     <input
+                      id="checkout-firstName"
                       type="text"
                       name="firstName"
+                      autoComplete="given-name"
                       required
                       placeholder="First name"
                       value={formData.firstName}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm text-gray-400">Last Name</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="checkout-lastName" className="text-sm text-[#c7baa9]">Last Name</label>
                     <input
+                      id="checkout-lastName"
                       type="text"
                       name="lastName"
+                      autoComplete="family-name"
                       required
                       placeholder="Last name"
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1 md:col-span-2">
-                    <label className="text-sm text-gray-400">Phone Number (for delivery coordination)</label>
+                  <div className="flex flex-col gap-1.5 md:col-span-2">
+                    <label htmlFor="checkout-phone" className="text-sm text-[#c7baa9]">Phone Number (for delivery coordination)</label>
                     <input
+                      id="checkout-phone"
                       type="tel"
                       name="phone"
+                      autoComplete="tel"
                       required
                       placeholder="+91 98765 43210"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
                 </div>
@@ -457,7 +488,7 @@ export default function Checkout() {
               {/* Shipping Destination */}
               <div className="bg-[var(--color-secondary)] p-4 sm:p-6 md:p-8 rounded-lg border border-[var(--color-border)]">
                 <h2 className="text-xl font-bold mb-6 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center text-sm">
+                  <span className="w-6 h-6 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center text-sm tabular-nums">
                     2
                   </span>
                   Shipping Destination
@@ -466,9 +497,9 @@ export default function Checkout() {
                 {/* Saved Address Quick Selector if User has saved addresses */}
                 {savedAddresses.length > 0 && (
                   <div className="mb-6 pb-6 border-b border-[var(--color-border)]">
-                    <label className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)] block mb-3 flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5" /> Select from Saved Addresses:
-                    </label>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)] block mb-3 flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> Select from Saved Addresses:
+                    </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {savedAddresses.map((addr) => {
                         const isSelected = selectedAddressId === addr.id;
@@ -490,10 +521,10 @@ export default function Checkout() {
                                 pincode: addr.pincode,
                               }));
                             }}
-                            className={`p-3.5 rounded-xl border text-left transition-all text-xs flex flex-col justify-between ${
+                            className={`p-3.5 rounded-xl border text-left transition-colors text-xs flex flex-col justify-between ${
                               isSelected
                                 ? "bg-[var(--color-primary)]/15 border-[var(--color-primary)] text-white shadow-md ring-1 ring-[var(--color-primary)]"
-                                : "bg-black border-[var(--color-border)] text-gray-400 hover:border-gray-500"
+                                : "bg-black border-[var(--color-border)] text-[#c7baa9] hover:border-[#6b5e4f]"
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1.5">
@@ -501,13 +532,13 @@ export default function Checkout() {
                                 {addr.label}
                               </span>
                               {addr.is_default && (
-                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-bold uppercase">
+                                <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 font-bold uppercase">
                                   Default
                                 </span>
                               )}
                             </div>
                             <p className="text-white font-medium truncate mb-0.5">{addr.name} • {addr.phone}</p>
-                            <p className="truncate text-gray-400">{addr.address_line1}, {addr.city}</p>
+                            <p className="truncate text-[#b2a290]">{addr.address_line1}, {addr.city}</p>
                           </button>
                         );
                       })}
@@ -515,63 +546,72 @@ export default function Checkout() {
                   </div>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-1 md:col-span-2">
-                    <label className="text-sm text-gray-400">
+                  <div className="flex flex-col gap-1.5 md:col-span-2">
+                    <label htmlFor="checkout-address" className="text-sm text-[#c7baa9]">
                       Street Address (House/Flat No, Apartment, Landmark)
                     </label>
                     <input
+                      id="checkout-address"
                       type="text"
                       name="address"
+                      autoComplete="street-address"
                       required
                       placeholder="Flat 102, Green Meadows, Mall Road"
                       value={formData.address}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm text-gray-400">City / Town</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="checkout-city" className="text-sm text-[#c7baa9]">City / Town</label>
                     <input
+                      id="checkout-city"
                       type="text"
                       name="city"
+                      autoComplete="address-level2"
                       required
                       placeholder="Shimla"
                       value={formData.city}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm text-gray-400">State</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="checkout-state" className="text-sm text-[#c7baa9]">State</label>
                     <input
+                      id="checkout-state"
                       type="text"
                       name="state"
+                      autoComplete="address-level1"
                       required
                       placeholder="Himachal Pradesh"
                       value={formData.state}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm text-gray-400">PIN Code</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="checkout-pincode" className="text-sm text-[#c7baa9]">PIN Code</label>
                     <input
+                      id="checkout-pincode"
                       type="text"
                       name="pincode"
+                      autoComplete="postal-code"
                       required
                       placeholder="171001"
                       value={formData.pincode}
                       onChange={handleInputChange}
-                      className="bg-black border border-[var(--color-border)] text-white px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
+                      className="bg-black border border-[var(--color-border)] text-white placeholder-[#8f8171] px-4 py-3 rounded focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                     />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm text-gray-400">Country</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="checkout-country" className="text-sm text-[#c7baa9]">Country</label>
                     <input
+                      id="checkout-country"
                       type="text"
                       value="India"
                       readOnly
-                      className="bg-black/50 border border-[var(--color-border)] text-gray-400 px-4 py-3 rounded cursor-not-allowed"
+                      className="bg-black/50 border border-[var(--color-border)] text-[#b2a290] px-4 py-3 rounded cursor-not-allowed"
                     />
                   </div>
                 </div>
@@ -617,38 +657,38 @@ export default function Checkout() {
               <div className="flex flex-col gap-4 mb-6">
                 {items.map((item) => (
                   <div key={item.id} className="flex gap-4 items-center">
-                    <div className="w-16 h-16 bg-black rounded-md overflow-hidden border border-[var(--color-border)] relative">
+                    <div className="w-16 h-16 bg-black rounded-md overflow-hidden border border-[var(--color-border)] relative shrink-0">
                       <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover" />
-                      <span className="absolute -top-1 -right-1 bg-[var(--color-primary)] text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                      <span className="absolute -top-1 -right-1 bg-[var(--color-primary)] text-black text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center tabular-nums">
                         {item.quantity}
                       </span>
                     </div>
-                    <div className="flex-1">
-                      <h4 className="text-sm font-bold line-clamp-1">{item.name}</h4>
-                      <p className="text-xs text-gray-400">{item.category}</p>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-bold line-clamp-1 font-sans">{item.name}</h3>
+                      <p className="text-xs text-[#b2a290]">{item.category}</p>
                     </div>
-                    <div className="text-sm font-medium">₹{item.price * item.quantity}</div>
+                    <div className="text-sm font-medium tabular-nums">₹{(item.price * item.quantity).toLocaleString("en-IN")}</div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-col gap-4 mb-6 text-sm border-t border-[var(--color-border)] pt-6">
-                <div className="flex justify-between text-gray-300">
+              <div className="flex flex-col gap-4 mb-6 text-sm border-t border-[var(--color-border)] pt-6 tabular-nums">
+                <div className="flex justify-between text-[#e4dcd1]">
                   <span>Subtotal</span>
-                  <span>₹{subtotal}</span>
+                  <span>₹{subtotal.toLocaleString("en-IN")}</span>
                 </div>
-                <div className="flex justify-between text-gray-300">
+                <div className="flex justify-between text-[#e4dcd1]">
                   <span>Shipping</span>
                   <span>{shipping === 0 ? "Free" : `₹${shipping}`}</span>
                 </div>
                 {shipping > 0 && (
                   <div className="text-xs text-[var(--color-primary)] text-right -mt-2">
-                    Free shipping on orders above ₹2000
+                    Free shipping on orders above ₹2,000
                   </div>
                 )}
                 <div className="border-t border-[var(--color-border)] pt-4 mt-2 flex justify-between items-center">
                   <span className="font-bold text-lg">Total</span>
-                  <span className="font-bold text-2xl text-[var(--color-primary)]">₹{total}</span>
+                  <span className="font-bold text-2xl text-[var(--color-primary)]">₹{total.toLocaleString("en-IN")}</span>
                 </div>
               </div>
 
@@ -656,33 +696,33 @@ export default function Checkout() {
                 type="submit"
                 form="checkout-form"
                 size="lg"
-                className="w-full uppercase tracking-widest text-sm mb-4 relative"
+                className="w-full uppercase tracking-widest text-sm mb-4 relative tabular-nums"
                 disabled={isProcessing}
               >
                 {isProcessing ? (
                   <span className="flex items-center gap-2">
-                    <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
-                    Verifying & Launching Gateway...
+                    <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                    Verifying &amp; Launching Gateway...
                   </span>
                 ) : (
                   <span className="flex items-center gap-2">
-                    <Lock className="w-4 h-4" /> Pay ₹{total} via Razorpay
+                    <Lock className="w-4 h-4" aria-hidden="true" /> Pay ₹{total.toLocaleString("en-IN")} via Razorpay
                   </span>
                 )}
               </Button>
 
-              <div className="text-xs text-center text-gray-400 flex flex-col items-center gap-2">
+              <div className="text-xs text-center text-[#b2a290] flex flex-col items-center gap-2">
                 <p className="leading-relaxed">
                   By clicking Pay, you agree to Himroots{" "}
                   <Link to="/terms-and-conditions" target="_blank" className="text-[var(--color-primary)] hover:underline">
-                    Terms & Conditions
+                    Terms &amp; Conditions
                   </Link>{" "}
                   and{" "}
                   <Link to="/refund-policy" target="_blank" className="text-[var(--color-primary)] hover:underline">
-                    Cancellation & Refund Policy
+                    Cancellation &amp; Refund Policy
                   </Link>.
                 </p>
-                <div className="flex items-center gap-2 mt-1 text-gray-500">
+                <div className="flex items-center gap-2 mt-1 text-[#b2a290]">
                   <span className="px-2 py-0.5 bg-black rounded border border-[var(--color-border)]">100% Secure</span>
                   <span className="px-2 py-0.5 bg-black rounded border border-[var(--color-border)]">Verified API</span>
                 </div>

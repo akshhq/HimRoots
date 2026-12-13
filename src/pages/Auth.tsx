@@ -1,21 +1,22 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { Button } from "@/components/ui/Button";
+import { BezelCard } from "@/components/ui/BezelCard";
 import { SEO } from "@/components/common/SEO";
-import { 
-  Lock, 
-  Mail, 
-  User as UserIcon, 
-  Phone, 
-  ArrowRight, 
-  AlertCircle, 
-  CheckCircle2, 
-  Eye, 
-  EyeOff, 
-  Sparkles,
-  ShieldCheck
-} from "lucide-react";
+import {
+  Lock,
+  Envelope as Mail,
+  User as UserIcon,
+  Phone,
+  ArrowUpRight as ArrowRight,
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Eye,
+  EyeSlash as EyeOff,
+  Sparkle as Sparkles,
+  ShieldCheck,
+} from "@phosphor-icons/react";
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -45,6 +46,14 @@ export default function Auth() {
       navigate(redirectTo, { replace: true });
     }
   }, [user, navigate, searchParams]);
+
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (errorMessage) {
+      errorSummaryRef.current?.focus();
+    }
+  }, [errorMessage]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,62 +135,61 @@ export default function Auth() {
         canonical="/account/login"
       />
 
-      <div className="min-h-[85vh] py-12 sm:py-16 md:py-24 bg-[var(--color-background)] flex items-center justify-center px-4 sm:px-6 relative overflow-hidden">
-        
-        {/* Subtle Himalayan ambient glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[var(--color-primary)]/5 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="ui-technical min-h-[100dvh] py-12 sm:py-16 md:py-24 bg-[var(--color-background)] flex items-center justify-center px-4 sm:px-6 relative overflow-hidden">
         <div className="w-full max-w-md relative z-10">
-          
           {/* Card Container */}
-          <div className="bg-[#0a0a0a]/90 backdrop-blur-xl border border-[var(--color-border-gold)] rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl gold-glow-sm">
-            
+          <BezelCard variant="gold">
+            <div className="p-6 sm:p-8 md:p-10">
             {/* Header / Brand */}
             <div className="text-center mb-8">
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-primary)]/10 border border-[var(--color-border-gold)] text-[var(--color-primary)] mb-4">
-                <Sparkles className="w-6 h-6" />
+                <Sparkles className="w-6 h-6" aria-hidden="true" />
               </div>
               <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
                 {mode === "signin" && "Welcome Back"}
                 {mode === "signup" && "Create Your Account"}
                 {mode === "forgot" && "Reset Password"}
               </h1>
-              <p className="text-xs sm:text-sm text-gray-400">
+              <p className="text-xs sm:text-sm text-[#b2a290]">
                 {mode === "signin" && "Access your order history, delivery addresses, and personal recommendations."}
-                {mode === "signup" && "Join Himroots for priority order tracking, saved addresses, and wellness rewards."}
+                {mode === "signup" && "Join Himroots for order tracking, saved addresses, and wellness updates."}
                 {mode === "forgot" && "Enter your email address and we'll send you a recovery link."}
               </p>
             </div>
 
             {/* Mode Tabs (Sign In / Create Account) */}
             {mode !== "forgot" && (
-              <div className="grid grid-cols-2 p-1 mb-6 rounded-lg bg-black border border-[var(--color-border)]">
+              <div role="tablist" aria-label="Account mode" className="grid grid-cols-2 p-1 mb-6 rounded-lg bg-black border border-[var(--color-border)]">
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={mode === "signin"}
                   onClick={() => {
                     setMode("signin");
                     setErrorMessage(null);
                     setSuccessMessage(null);
                   }}
-                  className={`py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
+                  className={`py-2.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
                     mode === "signin"
                       ? "bg-[var(--color-secondary)] text-[var(--color-primary)] shadow"
-                      : "text-gray-400 hover:text-white"
+                      : "text-[#b2a290] hover:text-white"
                   }`}
                 >
                   Sign In
                 </button>
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={mode === "signup"}
                   onClick={() => {
                     setMode("signup");
                     setErrorMessage(null);
                     setSuccessMessage(null);
                   }}
-                  className={`py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
+                  className={`py-2.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
                     mode === "signup"
                       ? "bg-[var(--color-secondary)] text-[var(--color-primary)] shadow"
-                      : "text-gray-400 hover:text-white"
+                      : "text-[#b2a290] hover:text-white"
                   }`}
                 >
                   Create Account
@@ -191,9 +199,14 @@ export default function Auth() {
 
             {/* Notifications / Alerts */}
             {errorMessage && (
-              <div className="mb-6 p-3.5 rounded-lg bg-red-950/40 border border-red-500/50 flex flex-col gap-2 text-red-200 text-xs sm:text-sm">
+              <div
+                ref={errorSummaryRef}
+                role="alert"
+                tabIndex={-1}
+                className="mb-6 p-3.5 rounded-lg bg-red-950/40 border border-red-500/50 flex flex-col gap-2 text-red-200 text-xs sm:text-sm"
+              >
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="flex-1">{errorMessage}</div>
                 </div>
                 {errorMessage.toLowerCase().includes("confirm") && email && (
@@ -210,7 +223,7 @@ export default function Auth() {
                         setSuccessMessage("Verification link resent! Please check your inbox and spam folder.");
                       }
                     }}
-                    className="self-start text-[11px] font-semibold text-[var(--color-primary)] hover:underline ml-7 transition-colors"
+                    className="self-start text-xs font-semibold text-[var(--color-primary)] hover:underline ml-7 transition-colors"
                   >
                     Resend confirmation email →
                   </button>
@@ -219,46 +232,49 @@ export default function Auth() {
             )}
 
             {successMessage && (
-              <div className="mb-6 p-3.5 rounded-lg bg-emerald-950/40 border border-emerald-500/50 flex items-start gap-3 text-emerald-200 text-xs sm:text-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <div role="status" className="mb-6 p-3.5 rounded-lg bg-emerald-950/40 border border-emerald-500/50 flex items-start gap-3 text-emerald-200 text-xs sm:text-sm">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex-1">{successMessage}</div>
               </div>
             )}
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
-              
               {mode === "signup" && (
                 <>
                   <div>
-                    <label className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
-                      Full Name *
+                    <label htmlFor="auth-fullname" className="block text-xs font-medium text-[#e4dcd1] mb-1.5">
+                      Full name *
                     </label>
                     <div className="relative">
-                      <UserIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
+                      <UserIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b2a290]" aria-hidden="true" />
                       <input
+                        id="auth-fullname"
                         type="text"
+                        autoComplete="name"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Arya Sharma"
-                        className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
+                        className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white placeholder-[#8f8171] text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
-                      Phone Number (Optional)
+                    <label htmlFor="auth-phone" className="block text-xs font-medium text-[#e4dcd1] mb-1.5">
+                      Phone number (optional)
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
+                      <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b2a290]" aria-hidden="true" />
                       <input
+                        id="auth-phone"
                         type="tel"
+                        autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
+                        className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white placeholder-[#8f8171] text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -266,18 +282,20 @@ export default function Auth() {
               )}
 
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
-                  Email Address *
+                <label htmlFor="auth-email" className="block text-xs font-medium text-[#e4dcd1] mb-1.5">
+                  Email address *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
+                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b2a290]" aria-hidden="true" />
                   <input
+                    id="auth-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
+                    className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white placeholder-[#8f8171] text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -285,7 +303,7 @@ export default function Auth() {
               {mode !== "forgot" && (
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-medium text-gray-300 uppercase tracking-wider">
+                    <label htmlFor="auth-password" className="block text-xs font-medium text-[#e4dcd1]">
                       Password *
                     </label>
                     {mode === "signin" && (
@@ -296,27 +314,30 @@ export default function Auth() {
                           setErrorMessage(null);
                           setSuccessMessage(null);
                         }}
-                        className="text-[11px] text-[var(--color-primary)] hover:underline"
+                        className="text-xs text-[var(--color-primary)] hover:underline"
                       >
                         Forgot password?
                       </button>
                     )}
                   </div>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b2a290]" aria-hidden="true" />
                     <input
+                      id="auth-password"
                       type={showPassword ? "text" : "password"}
+                      autoComplete={mode === "signin" ? "current-password" : "new-password"}
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white text-sm pl-10 pr-10 py-2.5 rounded-lg focus:outline-none transition-colors"
+                      className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white placeholder-[#8f8171] text-sm pl-10 pr-11 py-2.5 rounded-lg focus:outline-none transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
-                      aria-label="Toggle password visibility"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#b2a290] hover:text-white rounded"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-pressed={showPassword}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -326,18 +347,20 @@ export default function Auth() {
 
               {mode === "signup" && (
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
-                    Confirm Password *
+                  <label htmlFor="auth-confirm-password" className="block text-xs font-medium text-[#e4dcd1] mb-1.5">
+                    Confirm password *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b2a290]" aria-hidden="true" />
                     <input
+                      id="auth-confirm-password"
                       type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
                       required
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
+                      className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white placeholder-[#8f8171] text-sm pl-10 pr-4 py-2.5 rounded-lg focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -350,16 +373,16 @@ export default function Auth() {
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                    <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" aria-hidden="true" />
                     Processing...
                   </span>
                 ) : mode === "signin" ? (
                   <span className="flex items-center justify-center gap-1.5">
-                    Sign In <ArrowRight className="w-4 h-4" />
+                    Sign In <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
                 ) : mode === "signup" ? (
                   <span className="flex items-center justify-center gap-1.5">
-                    Create Account <ArrowRight className="w-4 h-4" />
+                    Create Account <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
                 ) : (
                   <span>Send Reset Link</span>
@@ -377,7 +400,7 @@ export default function Auth() {
                     setErrorMessage(null);
                     setSuccessMessage(null);
                   }}
-                  className="text-xs text-gray-400 hover:text-[var(--color-primary)] transition-colors underline"
+                  className="text-xs text-[#b2a290] hover:text-[var(--color-primary)] transition-colors underline"
                 >
                   ← Back to Sign In
                 </button>
@@ -385,25 +408,24 @@ export default function Auth() {
             )}
 
             {/* Trust badge */}
-            <div className="mt-8 pt-6 border-t border-[var(--color-border)]/60 flex items-center justify-center gap-2 text-[11px] text-gray-400">
-              <ShieldCheck className="w-4 h-4 text-[var(--color-primary)]" />
-              <span>Encrypted with Supabase 256-bit Row Level Security</span>
+            <div className="mt-8 pt-6 border-t border-[var(--color-border)]/60 flex items-center justify-center gap-2 text-xs text-[#b2a290]">
+              <ShieldCheck className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
+              <span>Encrypted with Supabase Row Level Security</span>
             </div>
-
-          </div>
+            </div>
+          </BezelCard>
 
           {/* Quick guest checkout link if arrived from checkout */}
           {searchParams.get("redirect")?.includes("checkout") && (
             <div className="text-center mt-4">
               <Link
                 to="/checkout"
-                className="text-xs text-gray-400 hover:text-[var(--color-primary)] transition-colors"
+                className="text-xs text-[#b2a290] hover:text-[var(--color-primary)] transition-colors"
               >
                 Continue as Guest Checkout →
               </Link>
             </div>
           )}
-
         </div>
       </div>
     </>

@@ -6,31 +6,24 @@ import { getProductBySlug as getOfflineFallbackProductBySlug, type Product } fro
 import { getStoreProductBySlug } from "@/lib/supabase";
 import { useCartStore } from "@/store/cartStore";
 import { Button } from "@/components/ui/Button";
-import { 
-  Star, 
-  ShieldCheck, 
-  Truck, 
-  Package, 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowRight, 
+import { BezelCard } from "@/components/ui/BezelCard";
+import {
+  Star,
+  ShieldCheck,
+  Truck,
+  Package,
+  Sparkle as Sparkles,
+  ArrowUpRight as ArrowRight,
   Compass,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  ChevronUp,
-  Activity,
-  Heart,
-  Droplets,
-  Flame,
-  Award,
-  BookOpen,
-  Users,
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  Pulse as Activity,
   Check,
-  Zap,
   CreditCard,
-  HelpCircle
-} from "lucide-react";
+  Question as HelpCircle
+} from "@phosphor-icons/react";
 import { SEO } from "@/components/common/SEO";
 
 // Carousel slides matching spec descriptions
@@ -304,14 +297,11 @@ export default function ProductDetails() {
           description="The requested Himalayan formulation could not be found. Explore our pure Sea Buckthorn pulp and softgels."
           noindex={true}
         />
-        <div className="py-24 sm:py-32 px-4 bg-black min-h-[70vh] flex items-center justify-center">
+        <div className="py-24 sm:py-32 px-4 bg-[var(--color-background)] min-h-[70vh] flex items-center justify-center">
           <div className="max-w-md w-full text-center">
             <div className="w-16 h-16 rounded-full bg-[#0a0a0a] border border-[var(--color-border-gold)] flex items-center justify-center mx-auto mb-6 shadow-xl">
               <Compass className="w-8 h-8 text-[var(--color-primary)]" />
             </div>
-            <span className="text-xs uppercase font-bold tracking-[0.25em] text-[var(--color-primary)] block mb-2">
-              Himalayan Collection
-            </span>
             <h1 className="text-2xl sm:text-3xl font-bold font-serif text-white mb-3">Formulation Not Found</h1>
             <p className="text-gray-300 text-sm mb-8 leading-relaxed font-light">
               The formulation you are searching for does not exist or may have been updated.
@@ -547,145 +537,142 @@ export default function ProductDetails() {
         structuredData={[productStructuredData]}
       />
 
-      <div className="bg-black text-gray-200">
+      <div className="bg-[var(--color-background)] text-gray-200">
         
         {/* ============================================================== */}
         {/* SECTION 1: PROMO ANNOUNCEMENT BAR (Product-Specific Offer)    */}
         {/* ============================================================== */}
-        <div className="bg-[#050505] border-b border-[#1f1f1f] py-2 px-4 text-center">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-300">
-            <span className="bg-[var(--color-primary)] text-black font-extrabold text-[10px] sm:text-xs px-2 py-0.5 rounded uppercase tracking-wider">
-              Special Offer
+        <div className="bg-[#050505] border-b border-[var(--color-border)] py-2 px-4 text-center">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#e4dcd1]">
+            <span className="bg-[var(--color-primary)] text-black font-semibold text-[11px] px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap leading-none">
+              Direct Harvest
             </span>
             <span className="font-medium text-white">
-              Get 10% OFF on all Himalayan Formulations
+              <span className="sm:hidden">Free delivery above ₹2,000</span>
+              <span className="hidden sm:inline">Free Express Delivery on Orders Above ₹2,000</span>
             </span>
-            <span className="text-gray-400 hidden sm:inline">• Free Express Delivery Nationwide</span>
+            <span className="text-[#b2a290] hidden sm:inline">• Wild-Harvested in Ladakh &amp; Spiti</span>
           </div>
         </div>
 
         {/* Breadcrumb Navigation Bar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-5 pb-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-gray-400">
+        <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-3 pb-2 sm:pt-4 sm:pb-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div className="flex items-center gap-2 text-[#b2a290]">
               <Link to="/" className="hover:text-[var(--color-primary)]">Home</Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <Link to="/shop" className="hover:text-[var(--color-primary)]">Shop</Link>
-              <span>/</span>
-              <span className="text-gray-200 truncate max-w-[220px] sm:max-w-none font-medium">
+              <span aria-hidden="true">/</span>
+              <span className="text-[#ebe3d7] truncate max-w-[200px] sm:max-w-none font-medium">
                 {product.name}
               </span>
             </div>
             <Link
               to="/about-sea-buckthorn"
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--color-primary)] hover:text-white font-medium bg-[#0a0a0a] px-3 py-1 rounded border border-[#1f1f1f]"
+              className="group inline-flex items-center gap-1.5 text-xs text-[var(--color-primary)] hover:text-white font-medium bg-white/[0.04] px-3 py-1 rounded-full ring-1 ring-white/15"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Scientific Monograph</span>
-              <ArrowRight className="w-3 h-3 ml-0.5" />
+              <ArrowRight className="w-3.5 h-3.5 ml-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true" />
             </Link>
           </div>
-        </div>
+        </nav>
 
         {/* ============================================================== */}
-        {/* SECTION 3: PRODUCT HERO SECTION (Above The Fold)               */}
+        {/* SECTION 3: PRODUCT HERO SECTION (Balanced Two-Column Layout)   */}
         {/* ============================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            {/* LEFT: 18-Slide Image Carousel */}
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              
-              {/* Main Slide Viewer */}
-              <div className="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-square bg-[#050505] rounded-2xl overflow-hidden border border-[#1f1f1f] shadow-2xl flex items-center justify-center p-4">
-                
-                {/* Visual Content: Real Product Detail Image */}
-                <img
-                  src={currentSlide.image}
-                  alt={currentSlide.title}
-                  className="w-full h-full object-contain"
-                />
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
+            {/* LEFT: Double-Bezel Image Carousel */}
+            <div className="lg:col-span-6 flex flex-col gap-3 sm:gap-4 lg:sticky lg:top-24">
+              <BezelCard variant="gold">
+                <div className="relative w-full aspect-[4/3] lg:aspect-square bg-[#050505] flex items-center justify-center p-3 sm:p-4">
+                  <img
+                    src={currentSlide.image}
+                    alt={currentSlide.title}
+                    className="w-full h-full object-contain"
+                  />
 
-                {/* Overlaid Badges */}
-                <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
-                  <span className="bg-black/90 border border-[var(--color-border-gold)] text-[var(--color-primary)] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                    {currentSlide.badge || "Cold Pressed"}
+                  {/* Overlaid Badges */}
+                  <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 pointer-events-none">
+                    <span className="bg-black/90 ring-1 ring-[rgba(223,183,108,0.4)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                      {currentSlide.badge || "Cold Pressed"}
+                    </span>
+                  </div>
+
+                  <span className="absolute top-3.5 right-3.5 bg-[var(--color-accent)] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider pointer-events-none">
+                    {isJuice ? "25% OFF" : "28% OFF"}
                   </span>
-                  <span className="bg-black/90 border border-[#1f1f1f] text-gray-300 text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                    {isJuice ? "Unfiltered Pulp" : "Vegan Softgel"}
-                  </span>
+
+                  {/* Carousel Prev / Next Controls */}
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous slide"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/85 ring-1 ring-white/15 hover:ring-[var(--color-primary)] text-white flex items-center justify-center"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next slide"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/85 ring-1 ring-white/15 hover:ring-[var(--color-primary)] text-white flex items-center justify-center"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+
+                  {/* Bottom Slide Label (solid dark scrim — zero backdrop-blur on scrolling media) */}
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-black/90 ring-1 ring-white/10 px-3.5 py-2 rounded-2xl flex items-center justify-between text-xs">
+                    <span className="text-white font-medium truncate mr-2">
+                      {currentSlide.title}
+                    </span>
+                    <span className="text-[#b2a290] font-mono text-xs shrink-0 tabular-nums">
+                      {activeSlideIndex + 1} / {slides.length}
+                    </span>
+                  </div>
                 </div>
-
-                <div className="absolute top-3 right-3 bg-[var(--color-accent)] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider pointer-events-none">
-                  {isJuice ? "25% OFF" : "28% OFF"}
-                </div>
-
-                {/* Carousel Prev / Next Controls */}
-                <button
-                  onClick={prevSlide}
-                  aria-label="Previous Slide"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/80 border border-[#1f1f1f] hover:border-[var(--color-primary)] text-white flex items-center justify-center shadow-lg"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={nextSlide}
-                  aria-label="Next Slide"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/80 border border-[#1f1f1f] hover:border-[var(--color-primary)] text-white flex items-center justify-center shadow-lg"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-
-                {/* Bottom Slide Label */}
-                <div className="absolute bottom-3 left-3 right-3 bg-black/90 backdrop-blur-sm border border-[#1f1f1f] px-3 py-1.5 rounded-lg flex items-center justify-between text-xs">
-                  <span className="text-white font-medium truncate mr-2">
-                    {currentSlide.title}
-                  </span>
-                  <span className="text-gray-400 font-mono text-[10px] shrink-0">
-                    {activeSlideIndex + 1} / {slides.length}
-                  </span>
-                </div>
-
-              </div>
+              </BezelCard>
 
               {/* Thumbnail Strip */}
-              <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+              <div className="flex gap-2.5 overflow-x-auto pb-2">
                 {slides.map((slide, idx) => (
                   <button
                     key={slide.id}
+                    type="button"
                     onClick={() => setActiveSlideIndex(idx)}
-                    className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg overflow-hidden border p-0.5 bg-[#050505] text-left relative ${
+                    aria-label={`View slide ${idx + 1}: ${slide.title}`}
+                    aria-pressed={activeSlideIndex === idx}
+                    className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl overflow-hidden ring-1 p-0.5 bg-[#050505] text-left relative transition-[opacity,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                       activeSlideIndex === idx
-                        ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]"
-                        : "border-[#1f1f1f] opacity-50 hover:opacity-100"
+                        ? "ring-[var(--color-primary)] opacity-100"
+                        : "ring-white/10 opacity-60 hover:opacity-100"
                     }`}
                     title={slide.title}
                   >
-                    <img src={slide.image} alt={slide.title} className="w-full h-full object-cover rounded" />
+                    <img src={slide.image} alt="" className="w-full h-full object-cover rounded-[calc(1rem-0.125rem)]" />
                   </button>
                 ))}
               </div>
-
             </div>
 
             {/* RIGHT: Product Buy Block & Info */}
             <div className="lg:col-span-6 flex flex-col">
-              
               {/* Category & Rating */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)]">
+                <span className="text-xs font-semibold text-[var(--color-primary)]">
                   {product.category || "Wild Himalayan Superfood"}
                 </span>
-                
+
                 {/* Rating */}
-                <div className="flex items-center gap-1.5 bg-[#0a0a0a] border border-[#1f1f1f] px-2.5 py-1 rounded-full text-xs">
-                  <div className="flex text-[var(--color-primary)]">
+                <div className="flex items-center gap-1.5 bg-[#0a0a0a] border border-[var(--color-border)] px-2.5 py-1 rounded-full text-xs tabular-nums">
+                  <div className="flex text-[var(--color-primary)]" aria-hidden="true">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                      <Star key={i} weight="fill" className="w-3.5 h-3.5" />
                     ))}
                   </div>
                   <span className="font-bold text-white">{product.rating}</span>
-                  <span className="text-gray-400">/ 5 ({product.reviews} reviews)</span>
+                  <span className="text-[#b2a290]">/ 5 ({product.reviews} reviews)</span>
                 </div>
               </div>
 
@@ -695,818 +682,452 @@ export default function ProductDetails() {
               </h1>
 
               {/* Tagline from product */}
-              <p className="text-sm font-medium text-[var(--color-primary-light)] mb-4">
+              <p className="text-sm sm:text-base font-medium text-[var(--color-primary-light)] mb-4">
                 {product.tagline}
               </p>
 
               {/* Inventory Notice */}
-              <div className="flex items-center gap-2 mb-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/60 border border-red-800/80 text-red-300 text-xs font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              <div className="flex items-center gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/60 border border-red-800/80 text-red-200 text-xs font-semibold tabular-nums">
+                  <span className="w-2 h-2 rounded-full bg-red-400" aria-hidden="true" />
                   Only {product.stock} left
                 </span>
-                <span className="text-xs text-gray-400">• High Demand</span>
+                <span className="text-xs text-[#b2a290]">• Small-Batch Harvest</span>
               </div>
 
-              {/* Pricing Box */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#050505] border border-[#1f1f1f] mb-6">
-                
-                {/* Variant Selector: Pack of 1 vs Pack of 2 */}
-                <div className="mb-4">
-                  <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2.5">
-                    Select Pack Size
-                  </label>
-                  <div className="grid grid-cols-2 gap-3">
-                    
-                    {/* Pack of 1 */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedVariant("pack-1")}
-                      className={`p-3 rounded-xl border text-left flex flex-col justify-between relative ${
-                        selectedVariant === "pack-1"
-                          ? "border-[var(--color-primary)] bg-[#0a0a0a]"
-                          : "border-[#1f1f1f] bg-black hover:border-gray-700"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold text-white">Pack of 1</span>
-                        {selectedVariant === "pack-1" && (
-                          <div className="w-4 h-4 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center">
-                            <Check className="w-3 h-3 stroke-[3]" />
-                          </div>
-                        )}
-                      </div>
-                      <span className="text-xs text-gray-400 mb-2">
-                        {isJuice ? "500ml bottle (25 days)" : "60 Softgels (30-60 days)"}
-                      </span>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-lg font-bold text-white">
-                          ₹{isJuice ? "899" : (product.price || 1199)}
+              {/* Pricing Double-Bezel Box */}
+              <BezelCard variant="gold" className="mb-5">
+                <div className="p-4 sm:p-5">
+                  {/* Variant Selector: Pack of 1 vs Pack of 2 */}
+                  <div className="mb-4">
+                    <span className="block text-xs font-semibold text-[#d6cbbe] mb-2.5">
+                      Select pack size
+                    </span>
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      {/* Pack of 1 */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVariant("pack-1")}
+                        aria-pressed={selectedVariant === "pack-1"}
+                        className={`p-3 sm:p-4 rounded-2xl ring-1 text-left flex flex-col justify-between relative transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                          selectedVariant === "pack-1"
+                            ? "ring-[var(--color-primary)] bg-white/[0.04]"
+                            : "ring-white/10 bg-black hover:ring-white/25"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-bold text-white">Pack of 1</span>
+                          {selectedVariant === "pack-1" && (
+                            <span className="w-4 h-4 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center shrink-0">
+                              <Check weight="bold" className="w-3 h-3" aria-hidden="true" />
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs text-[#b2a290] mb-2">
+                          {isJuice ? "500ml bottle (25 days)" : "60 Softgels (30–60 days)"}
                         </span>
-                        <span className="text-xs text-gray-500 line-through">
-                          ₹{isJuice ? "1,199" : (product.originalPrice || 1499)}
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                          <span className="text-base sm:text-lg font-bold text-white">
+                            ₹{isJuice ? "899" : (product.price || 1199).toLocaleString("en-IN")}
+                          </span>
+                          <span className="text-xs text-[#b2a290] line-through">
+                            ₹{isJuice ? "1,199" : (product.originalPrice || 1499).toLocaleString("en-IN")}
+                          </span>
+                          <span className="text-xs font-bold text-[var(--color-accent-light)]">
+                            {isJuice ? "25% off" : "20% off"}
+                          </span>
+                        </div>
+                        <span className="text-xs text-[#b2a290] mt-1 font-mono">
+                          SKU: {isJuice ? "SBP-500" : "SBC-60"}
                         </span>
-                        <span className="text-[10px] font-bold text-[var(--color-accent)]">
-                          {isJuice ? "25% off" : "20% off"}
-                        </span>
-                      </div>
-                      <span className="text-[10px] text-gray-500 mt-1 font-mono">
-                        SKU: {isJuice ? "SBP-500" : "SBC-60"}
-                      </span>
-                    </button>
+                      </button>
 
-                    {/* Pack of 2 */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedVariant("pack-2")}
-                      className={`p-3 rounded-xl border text-left flex flex-col justify-between relative ${
-                        selectedVariant === "pack-2"
-                          ? "border-[var(--color-primary)] bg-[#0a0a0a]"
-                          : "border-[#1f1f1f] bg-black hover:border-gray-700"
-                      }`}
-                    >
-                      <div className="absolute -top-2.5 right-3 bg-[var(--color-primary)] text-black font-extrabold text-[9px] uppercase px-2 py-0.5 rounded-full tracking-wider shadow">
-                        Best Value
-                      </div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold text-white">Pack of 2</span>
-                        {selectedVariant === "pack-2" && (
-                          <div className="w-4 h-4 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center">
-                            <Check className="w-3 h-3 stroke-[3]" />
-                          </div>
-                        )}
-                      </div>
-                      <span className="text-xs text-gray-400 mb-2">
-                        {isJuice ? "2 x 500ml (50 days course)" : "2 x 60 Softgels (120 Softgels)"}
-                      </span>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-lg font-bold text-white">
-                          ₹{isJuice ? "1,798" : "2,158"}
+                      {/* Pack of 2 */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVariant("pack-2")}
+                        aria-pressed={selectedVariant === "pack-2"}
+                        className={`p-3 sm:p-4 rounded-2xl ring-1 text-left flex flex-col justify-between relative transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                          selectedVariant === "pack-2"
+                            ? "ring-[var(--color-primary)] bg-white/[0.04]"
+                            : "ring-white/10 bg-black hover:ring-white/25"
+                        }`}
+                      >
+                        <span className="absolute -top-2.5 right-2.5 sm:right-3 bg-[var(--color-primary)] text-black font-bold text-[11px] px-2 py-0.5 rounded-full">
+                          Best Value
                         </span>
-                        <span className="text-xs text-gray-500 line-through">
-                          ₹{isJuice ? "2,398" : "2,998"}
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-bold text-white">Pack of 2</span>
+                          {selectedVariant === "pack-2" && (
+                            <span className="w-4 h-4 rounded-full bg-[var(--color-primary)] text-black flex items-center justify-center shrink-0">
+                              <Check weight="bold" className="w-3 h-3" aria-hidden="true" />
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs text-[#b2a290] mb-2">
+                          {isJuice ? "2 × 500ml (50 days)" : "2 × 60 Softgels (120 count)"}
                         </span>
-                        <span className="text-[10px] font-bold text-[var(--color-accent)]">
-                          {isJuice ? "25% off" : "28% off"}
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                          <span className="text-base sm:text-lg font-bold text-white">
+                            ₹{isJuice ? "1,798" : "2,158"}
+                          </span>
+                          <span className="text-xs text-[#b2a290] line-through">
+                            ₹{isJuice ? "2,398" : "2,998"}
+                          </span>
+                          <span className="text-xs font-bold text-[var(--color-accent-light)]">
+                            {isJuice ? "25% off" : "28% off"}
+                          </span>
+                        </div>
+                        <span className="text-xs text-[#b2a290] mt-1 font-mono">
+                          SKU: {isJuice ? "SBP-500-2" : "SBC-60-2"}
                         </span>
-                      </div>
-                      <span className="text-[10px] text-gray-500 mt-1 font-mono">
-                        SKU: {isJuice ? "SBP-500-2" : "SBC-60-2"}
-                      </span>
-                    </button>
-
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                {/* EMI & Cashback Offers */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
-                  <div className="p-3 rounded-xl bg-[#0a0a0a] border border-[#1f1f1f] flex items-center gap-2.5">
-                    <CreditCard className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
-                    <div>
-                      <span className="text-xs font-bold text-white block">0% EMI Available</span>
-                      <span className="text-[11px] text-gray-400">
+                  {/* Offer details as clean hairline rows */}
+                  <div className="divide-y divide-white/[0.08] border-t border-white/[0.08] text-xs">
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="flex items-center gap-2 text-[#e4dcd1] font-medium">
+                        <CreditCard className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                        <span>0% EMI Available</span>
+                      </span>
+                      <span className="text-[#b2a290] tabular-nums">
                         {isJuice ? "₹1 now + ₹449/mo (2 months)" : "₹1 now + ₹599/mo (2 months)"}
                       </span>
                     </div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-[#0a0a0a] border border-[#1f1f1f] flex items-center gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
-                    <div>
-                      <span className="text-xs font-bold text-white block">Cashback Offer</span>
-                      <span className="text-[11px] text-gray-400">Flat 10% up to ₹250</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Member Subscription Price Banner */}
-                <div className="p-3 rounded-xl bg-gradient-to-r from-[var(--color-primary)]/10 via-[var(--color-primary)]/5 to-transparent border border-[var(--color-border-gold)]/60 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
-                    <div>
-                      <span className="text-xs font-bold text-white block">
-                        Member Price: ₹{isJuice ? (selectedVariant === "pack-1" ? "854" : "1,708") : (selectedVariant === "pack-1" ? "1,139" : "2,050")}
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="flex items-center gap-2 text-[#e4dcd1] font-medium">
+                        <Sparkles className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                        <span>Member Price</span>
                       </span>
-                      <span className="text-[11px] text-gray-400">
-                        Save additional on recurring deliveries
+                      <span className="text-[var(--color-primary-light)] font-semibold tabular-nums">
+                        ₹{isJuice ? (selectedVariant === "pack-1" ? "854" : "1,708") : (selectedVariant === "pack-1" ? "1,139" : "2,050")}
                       </span>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-[var(--color-primary)] uppercase tracking-wider border border-[var(--color-border-gold)] px-2 py-1 rounded">
-                    Subscribe
-                  </span>
+
+                  {/* Tax & Shipping Note */}
+                  <div className="text-xs text-[#b2a290] mt-3 pt-2.5 border-t border-white/[0.08] flex items-center gap-2">
+                    <Truck className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                    <span>Free shipping on orders above ₹2,000 • MRP inclusive of all taxes</span>
+                  </div>
                 </div>
+              </BezelCard>
 
-                {/* Tax & Shipping Note */}
-                <div className="text-[11px] text-gray-400 mt-3 flex items-center gap-2">
-                  <Truck className="w-3.5 h-3.5 text-[var(--color-primary)]" />
-                  <span>Free shipping across India • MRP is inclusive of all taxes</span>
-                </div>
-
-              </div>
-
-              {/* Quantity Selector & Action Buttons */}
+              {/* Quantity Selector & Pill CTAs */}
               <div className="space-y-4 mb-6">
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center border border-[#1f1f1f] rounded-xl overflow-hidden bg-[#050505]">
+                  <div className="flex items-center ring-1 ring-white/15 rounded-full overflow-hidden bg-white/[0.04]">
                     <button
+                      type="button"
+                      aria-label="Decrease quantity"
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-10 h-11 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#111] text-base"
+                      className="w-11 h-11 flex items-center justify-center text-[#d6cbbe] hover:text-white hover:bg-white/[0.06] text-base"
                     >
                       -
                     </button>
-                    <span className="w-12 h-11 flex items-center justify-center font-bold text-white text-sm">
+                    <span className="w-12 h-11 flex items-center justify-center font-bold text-white text-sm tabular-nums">
                       {quantity}
                     </span>
                     <button
+                      type="button"
+                      aria-label="Increase quantity"
                       onClick={() => setQuantity(quantity + 1)}
-                      className="w-10 h-11 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#111] text-base"
+                      className="w-11 h-11 flex items-center justify-center text-[#d6cbbe] hover:text-white hover:bg-white/[0.06] text-base"
                     >
                       +
                     </button>
                   </div>
 
-                  <div className="text-xs text-gray-400">
-                    Total: <span className="font-bold text-white text-sm">₹{currentPricing.price * quantity}</span>
+                  <div className="text-xs text-[#b2a290] tabular-nums">
+                    Total: <span className="font-bold text-white text-sm">₹{(currentPricing.price * quantity).toLocaleString("en-IN")}</span>
                   </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Button
-                    size="lg"
+                  <button
+                    type="button"
                     onClick={handleAddToCart}
-                    className="flex-1 uppercase tracking-widest text-xs font-bold bg-gold-gradient text-black hover:opacity-95 shadow-lg shadow-[var(--color-primary)]/20 h-12"
+                    className="group flex-1 uppercase tracking-widest text-xs font-bold bg-gold-gradient text-black h-12 rounded-full inline-flex items-center justify-between pl-6 pr-2"
                   >
-                    Add to Cart
-                  </Button>
+                    <span>Add to Cart</span>
+                    <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-[1px] group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+                      <ArrowRight className="w-4 h-4 text-black" aria-hidden="true" />
+                    </span>
+                  </button>
                   <Button
                     size="lg"
                     variant="outline"
                     onClick={handleBuyNow}
-                    className="flex-1 uppercase tracking-widest text-xs font-bold border-[var(--color-border-gold)] hover:bg-[var(--color-primary)]/10 text-white h-12"
+                    className="flex-1 uppercase tracking-widest text-xs font-bold text-white h-12 rounded-full"
                   >
                     Buy Now
                   </Button>
                 </div>
               </div>
 
-              {/* Guarantees Box */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 bg-[#050505] border border-[#1f1f1f] rounded-xl text-xs text-gray-300 mb-6">
+              {/* Guarantees Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 bg-[#050505] border border-[var(--color-border)] rounded-xl text-xs text-[#e4dcd1]">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
                   <span>Wild-Harvested Purity</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Package className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
+                  <Package className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
                   <span>Gold Foil Sealed</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
+                  <Truck className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
                   <span>Express Dispatched</span>
                 </div>
               </div>
+            </div>
+          </div>
 
-              {/* Expandable Tabs Accordion */}
-              <div className="space-y-2 border-t border-[#1f1f1f] pt-4">
-                
-                {/* Description Accordion */}
-                <div className="border border-[#1f1f1f] rounded-xl overflow-hidden bg-[#050505]">
-                  <button
-                    onClick={() => toggleAccordion("description")}
-                    className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
-                  >
-                    <span>Product Description</span>
-                    {openAccordion === "description" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
-                  </button>
-                  {openAccordion === "description" && (
-                    <div className="px-4 pb-4 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1f1f1f] pt-3">
-                      {product.description}
-                    </div>
-                  )}
+          {/* Detailed Product Accordions (below opening row so hero columns stay balanced) */}
+          <div className="mt-10 pt-8 border-t border-[var(--color-border)] grid grid-cols-1 lg:grid-cols-2 gap-3">
+            {/* Description Accordion */}
+            <div className="border border-[var(--color-border)] rounded-xl overflow-hidden bg-[#050505]">
+              <button
+                type="button"
+                aria-expanded={openAccordion === "description"}
+                onClick={() => toggleAccordion("description")}
+                className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
+              >
+                <span>Product Description</span>
+                {openAccordion === "description" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-[#b2a290]" />}
+              </button>
+              {openAccordion === "description" && (
+                <div className="px-4 pb-4 text-sm text-[#d6cbbe] leading-relaxed border-t border-[var(--color-border)] pt-3">
+                  {product.description}
                 </div>
+              )}
+            </div>
 
-                {/* Ingredients Accordion */}
-                <div className="border border-[#1f1f1f] rounded-xl overflow-hidden bg-[#050505]">
-                  <button
-                    onClick={() => toggleAccordion("ingredients")}
-                    className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
-                  >
-                    <span>Ingredients & Formulation</span>
-                    {openAccordion === "ingredients" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
-                  </button>
-                  {openAccordion === "ingredients" && (
-                    <div className="px-4 pb-4 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1f1f1f] pt-3 space-y-3">
-                      {product.detailedIngredients && product.detailedIngredients.length > 0 ? (
-                        product.detailedIngredients.map((ing) => (
-                          <div key={ing.name}>
-                            <strong className="text-white block mb-0.5">{ing.name} ({ing.percentage}):</strong>
-                            <span className="text-gray-400">{ing.benefits.join(" • ")}</span>
-                          </div>
-                        ))
-                      ) : (
-                        product.ingredients.map((ing, idx) => (
-                          <div key={idx} className="text-gray-300">• {ing}</div>
-                        ))
-                      )}
-                      <div className="text-[11px] text-gray-400 border-t border-[#1f1f1f] pt-2">
-                        {product.certifications.join(" • ")}
+            {/* Ingredients Accordion */}
+            <div className="border border-[var(--color-border)] rounded-xl overflow-hidden bg-[#050505]">
+              <button
+                type="button"
+                aria-expanded={openAccordion === "ingredients"}
+                onClick={() => toggleAccordion("ingredients")}
+                className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
+              >
+                <span>Ingredients &amp; Formulation</span>
+                {openAccordion === "ingredients" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-[#b2a290]" />}
+              </button>
+              {openAccordion === "ingredients" && (
+                <div className="px-4 pb-4 text-sm text-[#d6cbbe] leading-relaxed border-t border-[var(--color-border)] pt-3 space-y-3">
+                  {product.detailedIngredients && product.detailedIngredients.length > 0 ? (
+                    product.detailedIngredients.map((ing) => (
+                      <div key={ing.name}>
+                        <strong className="text-white block mb-0.5">{ing.name} ({ing.percentage}):</strong>
+                        <span className="text-[#c7baa9]">{ing.benefits.join(" • ")}</span>
                       </div>
-                    </div>
+                    ))
+                  ) : (
+                    product.ingredients.map((ing, idx) => (
+                      <div key={idx} className="text-[#d6cbbe]">• {ing}</div>
+                    ))
                   )}
-                </div>
-
-                {/* How to Take Accordion */}
-                <div className="border border-[#1f1f1f] rounded-xl overflow-hidden bg-[#050505]">
-                  <button
-                    onClick={() => toggleAccordion("usage")}
-                    className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
-                  >
-                    <span>Directions for Use</span>
-                    {openAccordion === "usage" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
-                  </button>
-                  {openAccordion === "usage" && (
-                    <div className="px-4 pb-4 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1f1f1f] pt-3 space-y-2">
-                      {product.directions.map((dir, idx) => (
-                        <p key={idx} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5" />
-                          <span>{dir}</span>
-                        </p>
-                      ))}
-                      {isJuice && (
-                        <div className="p-3 rounded-lg bg-[#0a0a0a] border border-[#1f1f1f] text-xs text-gray-300 mt-2">
-                          <strong className="text-[var(--color-primary)] block mb-1">Important Note on Sediment:</strong>
-                          Natural separation and berry sediment are the hallmarks of cold-pressed, unfiltered sea buckthorn pulp containing pure essential fruit lipids. Shake vigorously before each pour.
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* Storage & Shelf Life Accordion */}
-                <div className="border border-[#1f1f1f] rounded-xl overflow-hidden bg-[#050505]">
-                  <button
-                    onClick={() => toggleAccordion("storage")}
-                    className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
-                  >
-                    <span>Shelf Life & Storage</span>
-                    {openAccordion === "storage" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
-                  </button>
-                  {openAccordion === "storage" && (
-                    <div className="px-4 pb-4 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1f1f1f] pt-3 space-y-2">
-                      <p>
-                        <strong className="text-white">Shelf Life:</strong> 12 months from date of manufacture.
-                      </p>
-                      <p>
-                        Store in a cool, dry, and dark place away from direct sunlight. Once opened, refrigerate the bottle and consume within 60 days to preserve optimal freshness and bioactive potency.
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-
-        {/* ============================================================== */}
-        {/* SECTION 4: PRODUCT FEATURES BANNER (Iconography USPs)          */}
-        {/* ============================================================== */}
-        <section className="bg-[#050505] border-y border-[#1f1f1f] py-8 my-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-            <div className="text-center mb-6">
-              <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block">
-                Pure Formulation Standards
-              </span>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mt-1">
-                Zero Compromise Clean Nutrition
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-              
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f] text-center flex flex-col items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#222] flex items-center justify-center text-[var(--color-primary)] mb-2">
-                  <Droplets className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-bold text-white block">Cold Pressed</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">Heat-free extraction</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f] text-center flex flex-col items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#222] flex items-center justify-center text-[var(--color-primary)] mb-2">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-bold text-white block">Unfiltered</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">Retains natural berry pulp</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f] text-center flex flex-col items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#222] flex items-center justify-center text-[var(--color-primary)] mb-2">
-                  <Check className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-bold text-white block">Zero Added Sugar</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">100% natural fruit sugars</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f] text-center flex flex-col items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#222] flex items-center justify-center text-[var(--color-primary)] mb-2">
-                  <Package className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-bold text-white block">Liquid Pulp</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">Concentrated elixir</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f] text-center flex flex-col items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#222] flex items-center justify-center text-[var(--color-primary)] mb-2">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-bold text-white block">Heavy Metal Free</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">Certified pure</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f] text-center flex flex-col items-center justify-center">
-                <div className="w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#222] flex items-center justify-center text-[var(--color-primary)] mb-2">
-                  <Award className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-bold text-white block">Contaminant Free</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">Strict ISO batch testing</span>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================== */}
-        {/* SECTION 5: CLAIMS & BENEFITS GRID                             */}
-        {/* ============================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block">
-              Multi-System Efficacy
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1 mb-2">
-              Key Claims & Targeted Benefits
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 italic mb-6">
-              *(Claims based on clinically studied ingredients, not the finished product)*
-            </p>
-
-            {/* Featured Clinical Data Point Callout */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[var(--color-primary)]/15 via-[#0a0a0a] to-[#050505] border border-[var(--color-border-gold)] flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-gold-gradient flex items-center justify-center text-black shrink-0 shadow-lg">
-                  <Activity className="w-6 h-6 text-black" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-primary)]">
-                    Featured Clinical Data Point
+                  <div className="text-xs text-[#b2a290] border-t border-[var(--color-border)] pt-2">
+                    {product.certifications.join(" • ")}
                   </div>
-                  <div className="text-base sm:text-lg font-serif font-bold text-white">
-                    82.8% Increase in Antioxidant Activity
-                  </div>
-                  <p className="text-xs text-gray-300">
-                    Demonstrated in cited clinical research after 12 weeks of regular consumption.
+                </div>
+              )}
+            </div>
+
+            {/* How to Take Accordion */}
+            <div className="border border-[var(--color-border)] rounded-xl overflow-hidden bg-[#050505]">
+              <button
+                type="button"
+                aria-expanded={openAccordion === "usage"}
+                onClick={() => toggleAccordion("usage")}
+                className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
+              >
+                <span>Directions for Use</span>
+                {openAccordion === "usage" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-[#b2a290]" />}
+              </button>
+              {openAccordion === "usage" && (
+                <div className="px-4 pb-4 text-sm text-[#d6cbbe] leading-relaxed border-t border-[var(--color-border)] pt-3 space-y-2">
+                  {product.directions.map((dir, idx) => (
+                    <p key={idx} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{dir}</span>
+                    </p>
+                  ))}
+                  {isJuice && (
+                    <div className="p-3 rounded-lg bg-[#0a0a0a] border border-[var(--color-border)] text-xs text-[#d6cbbe] mt-2">
+                      <strong className="text-[var(--color-primary)] block mb-1">Important Note on Sediment:</strong>
+                      Natural separation and berry sediment are the hallmarks of cold-pressed, unfiltered sea buckthorn pulp containing pure essential fruit lipids. Shake vigorously before each pour.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Storage & Shelf Life Accordion */}
+            <div className="border border-[var(--color-border)] rounded-xl overflow-hidden bg-[#050505]">
+              <button
+                type="button"
+                aria-expanded={openAccordion === "storage"}
+                onClick={() => toggleAccordion("storage")}
+                className="w-full p-4 flex items-center justify-between text-left font-bold text-sm text-white hover:text-[var(--color-primary)]"
+              >
+                <span>Shelf Life &amp; Storage</span>
+                {openAccordion === "storage" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-[#b2a290]" />}
+              </button>
+              {openAccordion === "storage" && (
+                <div className="px-4 pb-4 text-sm text-[#d6cbbe] leading-relaxed border-t border-[var(--color-border)] pt-3 space-y-2">
+                  <p>
+                    <strong className="text-white">Shelf Life:</strong> {product.shelfLife || "12 months from date of manufacture."}
+                  </p>
+                  <p>
+                    Store in a cool, dry, and dark place away from direct sunlight. Once opened, refrigerate and consume within 60 days to preserve freshness and bioactive potency.
                   </p>
                 </div>
-              </div>
-              <span className="text-[10px] uppercase font-bold tracking-widest bg-black border border-[var(--color-border-gold)] text-[var(--color-primary)] px-3 py-1.5 rounded-full shrink-0">
-                12-Week Study
-              </span>
+              )}
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] hover:border-[var(--color-border-gold)]">
-              <div className="w-11 h-11 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/60 flex items-center justify-center text-[var(--color-primary)] mb-4">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Helps Support Energy & Vitality</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Rich in natural B-complex vitamins, amino acids, and iron to combat cellular fatigue and fuel all-day mitochondrial energy without caffeine crashes.
-              </p>
-            </div>
-
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] hover:border-[var(--color-border-gold)]">
-              <div className="w-11 h-11 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/60 flex items-center justify-center text-[var(--color-primary)] mb-4">
-                <Flame className="w-6 h-6" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Helps Reduce Inflammation</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Synergistic Curcumin Extract paired with natural berry lipids accelerates cellular uptake, neutralizing chronic low-grade systemic inflammation.
-              </p>
-            </div>
-
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] hover:border-[var(--color-border-gold)]">
-              <div className="w-11 h-11 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/60 flex items-center justify-center text-[var(--color-primary)] mb-4">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Helps Promote Skin Health</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Rare Omega-7 (palmitoleic acid) deeply hydrates dermal layers, reinforces the stratum corneum barrier, and supports natural pro-collagen production.
-              </p>
-            </div>
-
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] hover:border-[var(--color-border-gold)]">
-              <div className="w-11 h-11 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/60 flex items-center justify-center text-[var(--color-primary)] mb-4">
-                <Heart className="w-6 h-6" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Helps Aid Gut & Digestive Health</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Unfiltered pectin fibers and fatty acids soothe gastric mucous membranes, facilitating comfortable motility and nurturing beneficial gut flora.
-              </p>
-            </div>
-
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] hover:border-[var(--color-border-gold)]">
-              <div className="w-11 h-11 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/60 flex items-center justify-center text-[var(--color-primary)] mb-4">
-                <Activity className="w-6 h-6" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Helps Support Liver Function</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                High concentrations of bioactive flavonoids (quercetin and isorhamnetin) assist in phase II liver detoxification and healthy lipid metabolism.
-              </p>
-            </div>
-
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] hover:border-[var(--color-border-gold)]">
-              <div className="w-11 h-11 rounded-xl bg-[#0a0a0a] border border-[var(--color-border-gold)]/60 flex items-center justify-center text-[var(--color-primary)] mb-4">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Helps Reduce Oxidative Stress</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Up to 28x more concentrated Vitamin C than citrus fruit provides extraordinary radical-scavenging power against environmental toxins.
-              </p>
-            </div>
-
           </div>
         </section>
 
         {/* ============================================================== */}
-        {/* SECTION 6: DETAILED BENEFIT COPY (Omega Profile & Vitamin C)   */}
+        {/* SECTION 4: OMEGA 3-6-7-9 PROFILE & BIOACTIVE HIGHLIGHTS         */}
         {/* ============================================================== */}
-        <section className="bg-[#050505] border-y border-[#1f1f1f] py-12 sm:py-16">
+        <section className="bg-[#0c0b0a] border-y border-white/[0.08] py-10 sm:py-12 mt-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <div className="lg:col-span-6 space-y-4">
-                <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block">
-                  Nutritional Architecture
-                </span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
-                  Full-Spectrum Omegas & Nature's Most Concentrated Vitamin C
+              <div className="lg:col-span-5 space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white leading-tight">
+                  Full-Spectrum Omegas &amp; Concentrated Vitamin C
                 </h2>
-                <div className="space-y-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  <p>
-                    Himroots Himalayan Sea Buckthorn delivers a rare full-spectrum omega profile of <strong>Omega 3, 6, 7 & 9</strong>. Omega-7 helps support skin hydration and barrier function, Omega-3 supports heart health and a healthy inflammatory response, Omega-6 helps reinforce the skin barrier, while Omega-9 contributes to metabolic wellness and digestive balance.
-                  </p>
-                  <p>
-                    Naturally rich in <strong>190+ bioactive compounds</strong>, Sea Buckthorn is one of nature's most concentrated sources of Vitamin C, providing up to <strong>28x more Vitamin C than oranges</strong>. Unlike synthetic ascorbic acid, these active nutrients exist alongside bioflavonoids, carotenoids, and natural lipids that drastically enhance absorption.
-                  </p>
-                  <p>
-                    Enhanced with <strong>Standardized Curcumin Extract</strong>, this unique formulation works in synergy with Sea Buckthorn's naturally occurring phytonutrients to neutralise oxidative stress and reinforce daily immunoprotection.
-                  </p>
+                <p className="text-sm text-[#d6cbbe] leading-relaxed max-w-[54ch]">
+                  Delivers wild-foraged <strong>Omegas 3, 6, 7 &amp; 9</strong>, <strong>190+ bioactives</strong>, and up to <strong>28× more Vitamin C than oranges</strong>—supported by berry lipids and standardized Curcumin for bio-absorption.
+                </p>
+
+                <div className="p-4 rounded-2xl bg-white/[0.03] ring-1 ring-[rgba(223,183,108,0.28)] flex items-center gap-3.5">
+                  <Activity className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                  <div className="text-xs sm:text-sm">
+                    <span className="font-semibold text-white block tabular-nums">
+                      82.8% Increase in Antioxidant Activity (12-Week Cited Research)
+                    </span>
+                    <span className="text-[#b2a290]">Based on clinically studied raw Sea Buckthorn ingredients.</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Graphic cards for Omega breakdown */}
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                
-                <div className="p-4 rounded-xl bg-black border border-[var(--color-border-gold)]/60">
-                  <div className="flex items-center justify-between mb-2">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="p-4 rounded-2xl bg-[var(--color-card)] ring-1 ring-[rgba(223,183,108,0.3)]">
+                  <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-bold text-white font-serif">Omega-7</span>
-                    <span className="text-[10px] bg-[var(--color-primary)] text-black font-bold px-2 py-0.5 rounded">Palmitoleic Acid</span>
+                    <span className="text-[11px] bg-[var(--color-primary)] text-black font-bold px-2 py-0.5 rounded-full">Palmitoleic Acid</span>
                   </div>
-                  <p className="text-xs text-gray-400">
-                    Hydrates mucous membranes (dry eyes, mouth, gut) and restores youthful skin elasticity from deep within.
+                  <p className="text-xs sm:text-sm text-[#c7baa9]">
+                    Hydrates mucous membranes (eyes, mouth, gut) and supports skin elasticity.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                  <div className="flex items-center justify-between mb-2">
+                <div className="p-4 rounded-2xl bg-[var(--color-card)] ring-1 ring-white/10">
+                  <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-bold text-white font-serif">Omega-3</span>
-                    <span className="text-[10px] bg-[#1a1a1a] text-gray-300 font-bold px-2 py-0.5 rounded">ALA</span>
+                    <span className="text-[11px] bg-white/[0.06] text-[#e4dcd1] font-semibold px-2 py-0.5 rounded-full">ALA</span>
                   </div>
-                  <p className="text-xs text-gray-400">
-                    Vital essential fatty acid supporting cardiovascular rhythm and modulating healthy inflammatory cytokines.
+                  <p className="text-xs sm:text-sm text-[#c7baa9]">
+                    Supports cardiovascular rhythm and balanced cellular inflammatory response.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                  <div className="flex items-center justify-between mb-2">
+                <div className="p-4 rounded-2xl bg-[var(--color-card)] ring-1 ring-white/10">
+                  <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-bold text-white font-serif">Omega-6</span>
-                    <span className="text-[10px] bg-[#1a1a1a] text-gray-300 font-bold px-2 py-0.5 rounded">Linoleic Acid</span>
+                    <span className="text-[11px] bg-white/[0.06] text-[#e4dcd1] font-semibold px-2 py-0.5 rounded-full">Linoleic Acid</span>
                   </div>
-                  <p className="text-xs text-gray-400">
-                    Reinforces outer epidermal barriers against moisture evaporation, pollution particles, and dryness.
+                  <p className="text-xs sm:text-sm text-[#c7baa9]">
+                    Reinforces epidermal skin barriers against transepidermal moisture loss.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                  <div className="flex items-center justify-between mb-2">
+                <div className="p-4 rounded-2xl bg-[var(--color-card)] ring-1 ring-white/10">
+                  <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-bold text-white font-serif">Omega-9</span>
-                    <span className="text-[10px] bg-[#1a1a1a] text-gray-300 font-bold px-2 py-0.5 rounded">Oleic Acid</span>
+                    <span className="text-[11px] bg-white/[0.06] text-[#e4dcd1] font-semibold px-2 py-0.5 rounded-full">Oleic Acid</span>
                   </div>
-                  <p className="text-xs text-gray-400">
-                    Promotes healthy glycemic balance, smooth arterial flexibility, and systemic metabolic wellness.
+                  <p className="text-xs sm:text-sm text-[#c7baa9]">
+                    Supports arterial flexibility and steady metabolic equilibrium.
                   </p>
                 </div>
-
               </div>
-
             </div>
           </div>
         </section>
 
         {/* ============================================================== */}
-        {/* BANNER & LIFESTYLE GRAPHICS (Card_1, Card_2, Card_3 & Banner)  */}
+        {/* SECTION 5: PEER-REVIEWED CLINICAL EVIDENCE (2-Card Active Slide)*/}
         {/* ============================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            
-            {/* Card 1 */}
-            <div className="rounded-2xl bg-[#050505] border border-[#1f1f1f] overflow-hidden flex flex-col justify-between p-6">
-              <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-primary)] block mb-2">
-                  Heritage & Provenance
-                </span>
-                <h3 className="text-lg font-serif font-bold text-white mb-2">
-                  Ladakh Wild Harvest at 12,000 ft
-                </h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  Surviving sub-zero Himalayan winters, our berries produce an exceptionally high density of protective polyphenols and lipid compounds found nowhere else in the plant kingdom.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#1f1f1f] flex items-center justify-between text-xs text-gray-300">
-                <span>Hand-foraged in Ladakh</span>
-                <span className="text-[var(--color-primary)] font-bold">12,000 ft Altitude</span>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="rounded-2xl bg-[#050505] border border-[#1f1f1f] overflow-hidden flex flex-col justify-between p-6">
-              <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-primary)] block mb-2">
-                  Processing Integrity
-                </span>
-                <h3 className="text-lg font-serif font-bold text-white mb-2">
-                  Raw Unfiltered Liquid Pulp
-                </h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  We never pasteurize at destructive high temperatures or filter out the seed lipids. Every spoonful carries the authentic tart berry taste and golden lipid froth of raw nature.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#1f1f1f] flex items-center justify-between text-xs text-gray-300">
-                <span>Zero Fillers or Sugar</span>
-                <span className="text-[var(--color-primary)] font-bold">Cold-Pressed Purity</span>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="rounded-2xl bg-[#050505] border border-[#1f1f1f] overflow-hidden flex flex-col justify-between p-6">
-              <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-primary)] block mb-2">
-                  Modern Alchemy
-                </span>
-                <h3 className="text-lg font-serif font-bold text-white mb-2">
-                  Enhanced with Curcumin Extract
-                </h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  Curcuminoids require dietary lipids for systemic absorption. The natural Omegas in our sea buckthorn pulp form a biological carrier, maximizing cellular anti-inflammatory uptake.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#1f1f1f] flex items-center justify-between text-xs text-gray-300">
-                <span>Standardized Extract</span>
-                <span className="text-[var(--color-primary)] font-bold">Bioactive Synergy</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Web_Banner_2 & Mob_Banner_2: Full-width Lifestyle Banner */}
-          <div className="p-5 sm:p-12 rounded-3xl bg-gradient-to-r from-[#0a0a0a] via-[#050505] to-black border border-[var(--color-border-gold)] text-center relative overflow-hidden">
-            <div className="max-w-3xl mx-auto space-y-4">
-              <span className="text-xs uppercase font-bold tracking-[0.25em] text-[var(--color-primary)] block">
-                The Himalayan Philosophy
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white leading-tight">
-                "Modern Lifestyles create a gap. Sea Buckthorn was built to fill it."
-              </h2>
-              <p className="text-sm sm:text-base text-gray-300 max-w-xl mx-auto font-light">
-                Where ancient Tibetan wisdom meets modern cellular science. Innovation meets integrity.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================== */}
-        {/* SECTION 7: BRAND TRUST BADGES                                  */}
-        {/* ============================================================== */}
-        <section className="bg-[#050505] border-y border-[#1f1f1f] py-12">
+        <section className="py-10 sm:py-12 border-b border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              
-              <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] flex items-center justify-center text-[var(--color-primary)] mx-auto mb-3">
-                  <Users className="w-6 h-6" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-black text-white font-serif">5 Million</div>
-                <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider font-semibold">Satisfied Global Customers</div>
-              </div>
-
-              <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] flex items-center justify-center text-[var(--color-primary)] mx-auto mb-3">
-                  <BookOpen className="w-6 h-6" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-black text-white font-serif">20+</div>
-                <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider font-semibold">Clinical Studies</div>
-              </div>
-
-              <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] flex items-center justify-center text-[var(--color-primary)] mx-auto mb-3">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-black text-white font-serif">US FDA</div>
-                <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider font-semibold">Registered Manufacturing</div>
-              </div>
-
-              <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] flex items-center justify-center text-[var(--color-primary)] mx-auto mb-3">
-                  <Award className="w-6 h-6" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-black text-white font-serif">GMP & FSSAI</div>
-                <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider font-semibold">Quality Certified</div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================== */}
-        {/* SECTION 8: INGREDIENTS BREAKDOWN                              */}
-        {/* ============================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block">
-              Botanical Profiling
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1 mb-3">
-              Complete Formulation Integrity
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
-              Full transparency down to every drop. Zero added sugar, zero fillers, non-GMO, and third-party verified.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {product.detailedIngredients && product.detailedIngredients.length > 0 ? (
-              product.detailedIngredients.map((item, idx) => (
-                <div
-                  key={item.name}
-                  className={`p-6 rounded-2xl bg-[#050505] flex flex-col justify-between ${
-                    idx === 0 ? "border border-[var(--color-border-gold)]" : "border border-[#1f1f1f]"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)]">
-                        {idx === 0 ? "Primary Botanical" : idx === 1 ? "Bioactive Synergy" : "Purity & Stability"}
-                      </span>
-                      <span className={`text-xs font-extrabold px-2.5 py-0.5 rounded ${
-                        idx === 0 ? "bg-gold-gradient text-black" : "bg-[#1a1a1a] text-gray-200 border border-[#222]"
-                      }`}>
-                        {item.percentage}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-serif font-bold text-white mb-2">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs text-gray-300 leading-relaxed mb-5">
-                      {item.benefits[0]}
-                    </p>
-                    <div className="space-y-2 text-xs text-gray-300">
-                      {item.benefits.slice(1).map((b, bIdx) => (
-                        <div key={bIdx} className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
-                          <span>{b}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))
-            ) : null}
-          </div>
-        </section>
-
-        {/* ============================================================== */}
-        {/* SECTION 9: SCIENTIFIC EVIDENCE SLIDER                         */}
-        {/* ============================================================== */}
-        <section className="bg-[#050505] border-y border-[#1f1f1f] py-12 sm:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-            
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block">
-                  Science Behind Our Ingredients
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
                   Peer-Reviewed Clinical Evidence
                 </h2>
+                <p className="text-sm text-[#b2a290] mt-1">
+                  Published studies supporting our active botanical ingredients.
+                </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
+                  type="button"
                   onClick={() => setActiveStudyIndex((prev) => (prev - 1 + clinicalStudies.length) % clinicalStudies.length)}
-                  className="w-10 h-10 rounded-full bg-black border border-[#1f1f1f] hover:border-[var(--color-primary)] text-white flex items-center justify-center"
+                  className="w-9 h-9 rounded-full bg-white/[0.04] ring-1 ring-white/15 hover:ring-[var(--color-primary)] text-white flex items-center justify-center"
                   aria-label="Previous Study"
                 >
-                  <ChevronLeft className="w-5 h-5" />
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
+                <span className="text-xs font-mono text-[#b2a290] px-1.5 tabular-nums">
+                  {activeStudyIndex + 1} / {clinicalStudies.length}
+                </span>
                 <button
+                  type="button"
                   onClick={() => setActiveStudyIndex((prev) => (prev + 1) % clinicalStudies.length)}
-                  className="w-10 h-10 rounded-full bg-black border border-[#1f1f1f] hover:border-[var(--color-primary)] text-white flex items-center justify-center"
+                  className="w-9 h-9 rounded-full bg-white/[0.04] ring-1 ring-white/15 hover:ring-[var(--color-primary)] text-white flex items-center justify-center"
                   aria-label="Next Study"
                 >
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Active Study Highlight & Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {clinicalStudies.map((study, idx) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                clinicalStudies[activeStudyIndex],
+                clinicalStudies[(activeStudyIndex + 1) % clinicalStudies.length],
+              ].map((study) => (
                 <div
                   key={study.id}
-                  className={`p-6 rounded-2xl bg-black border transition-colors flex flex-col justify-between ${
-                    activeStudyIndex === idx
-                      ? "border-[var(--color-primary)] shadow-xl shadow-[var(--color-primary)]/10"
-                      : "border-[#1f1f1f]"
-                  }`}
+                  className="p-5 sm:p-6 rounded-2xl bg-[var(--color-card)] ring-1 ring-white/10 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs mb-3">
-                      <span className="text-[var(--color-primary)] font-mono font-bold">
+                    <div className="flex items-center justify-between text-xs mb-2.5">
+                      <span className="text-[var(--color-primary)] font-mono font-semibold">
                         {study.journal}
                       </span>
-                      <span className="text-gray-500 font-mono">({study.year})</span>
+                      <span className="text-[#b2a290] font-mono tabular-nums">({study.year})</span>
                     </div>
-                    <span className="text-[10px] bg-[#111] text-gray-300 font-semibold px-2 py-0.5 rounded uppercase tracking-wider block w-fit mb-2">
-                      Focus: {study.focus}
-                    </span>
-                    <h3 className="text-sm font-bold text-white mb-2 leading-snug">
+                    <h3 className="text-base font-bold text-white mb-2 leading-snug font-serif">
                       {study.title}
                     </h3>
-                    <p className="text-xs text-gray-400 leading-relaxed">
+                    <p className="text-sm text-[#c7baa9] leading-relaxed">
                       {study.summary}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#1f1f1f] flex items-center justify-between text-[11px] text-gray-500">
-                    <span>Study #{idx + 1} of 6</span>
+                  <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-[#b2a290]">
+                    <span>Focus: {study.focus}</span>
                     <span className="text-[var(--color-primary)] font-medium">Peer Reviewed</span>
                   </div>
                 </div>
               ))}
             </div>
-
           </div>
         </section>
 
@@ -1515,146 +1136,140 @@ export default function ProductDetails() {
         {/* ============================================================== */}
         <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
             {/* Left: Aggregated Ratings & Score Bars */}
-            <div className="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-[#050505] border border-[#1f1f1f]">
-              <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block mb-2">
-                Social Proof & Verification
-              </span>
+            <div className="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-[#050505] border border-[var(--color-border)]">
               <h2 className="text-2xl font-serif font-bold text-white mb-4">Customer Reviews</h2>
-              
-              <div className="flex items-baseline gap-3 mb-3">
-                <span className="text-5xl font-black text-white font-serif">4.73</span>
-                <span className="text-gray-400 text-sm">out of 5</span>
+
+              <div className="flex items-baseline gap-3 mb-3 tabular-nums">
+                <span className="text-5xl font-black text-white font-serif">{product.rating}</span>
+                <span className="text-[#b2a290] text-sm">out of 5</span>
               </div>
 
-              <div className="flex text-[var(--color-primary)] mb-2">
+              <div className="flex text-[var(--color-primary)] mb-2" aria-hidden="true">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-current" />
+                  <Star key={i} weight="fill" className="w-5 h-5" />
                 ))}
               </div>
 
-              <p className="text-xs text-gray-400 mb-6">
-                Based on 11 verified customer reviews across India
+              <p className="text-xs text-[#b2a290] mb-6 tabular-nums">
+                Based on {product.reviews} verified customer reviews across India
               </p>
 
-              {/* Score Bars from summary: 73% 5-star, 27% 4-star */}
-              <div className="space-y-2.5 text-xs text-gray-300">
+              {/* Score Bars */}
+              <div className="space-y-2.5 text-xs text-[#e4dcd1] tabular-nums">
                 <div className="flex items-center gap-2">
                   <span className="w-12">5 Star</span>
-                  <div className="flex-1 h-2 bg-[#111] rounded-full overflow-hidden">
-                    <div className="h-full bg-[var(--color-primary)] w-[73%]"></div>
+                  <div className="flex-1 h-2 bg-[#141210] rounded-full overflow-hidden">
+                    <div className="h-full bg-[var(--color-primary)] w-[73%]" />
                   </div>
-                  <span className="w-8 text-right font-mono text-gray-400">73%</span>
+                  <span className="w-8 text-right font-mono text-[#b2a290]">73%</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-12">4 Star</span>
-                  <div className="flex-1 h-2 bg-[#111] rounded-full overflow-hidden">
-                    <div className="h-full bg-[var(--color-primary)] w-[27%]"></div>
+                  <div className="flex-1 h-2 bg-[#141210] rounded-full overflow-hidden">
+                    <div className="h-full bg-[var(--color-primary)] w-[27%]" />
                   </div>
-                  <span className="w-8 text-right font-mono text-gray-400">27%</span>
+                  <span className="w-8 text-right font-mono text-[#b2a290]">27%</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-500">
+                <div className="flex items-center gap-2 text-[#b2a290]">
                   <span className="w-12">3 Star</span>
-                  <div className="flex-1 h-2 bg-[#111] rounded-full overflow-hidden">
-                    <div className="h-full bg-[var(--color-primary)] w-[0%]"></div>
-                  </div>
+                  <div className="flex-1 h-2 bg-[#141210] rounded-full overflow-hidden" />
                   <span className="w-8 text-right font-mono">0%</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-500">
+                <div className="flex items-center gap-2 text-[#b2a290]">
                   <span className="w-12">2 Star</span>
-                  <div className="flex-1 h-2 bg-[#111] rounded-full overflow-hidden">
-                    <div className="h-full bg-[var(--color-primary)] w-[0%]"></div>
-                  </div>
+                  <div className="flex-1 h-2 bg-[#141210] rounded-full overflow-hidden" />
                   <span className="w-8 text-right font-mono">0%</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-500">
+                <div className="flex items-center gap-2 text-[#b2a290]">
                   <span className="w-12">1 Star</span>
-                  <div className="flex-1 h-2 bg-[#111] rounded-full overflow-hidden">
-                    <div className="h-full bg-[var(--color-primary)] w-[0%]"></div>
-                  </div>
+                  <div className="flex-1 h-2 bg-[#141210] rounded-full overflow-hidden" />
                   <span className="w-8 text-right font-mono">0%</span>
                 </div>
               </div>
 
               {/* Review Filter Buttons */}
-              <div className="mt-8 pt-6 border-t border-[#1f1f1f] flex gap-2">
+              <div className="mt-8 pt-6 border-t border-[var(--color-border)] flex flex-wrap gap-2">
                 <button
+                  type="button"
                   onClick={() => setActiveReviewFilter("all")}
-                  className={`text-xs px-3 py-1.5 rounded-lg border font-medium ${
+                  aria-pressed={activeReviewFilter === "all"}
+                  className={`text-xs px-3 py-2 rounded-lg border font-medium ${
                     activeReviewFilter === "all"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-white"
-                      : "border-[#1f1f1f] text-gray-400 hover:text-white"
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/15 text-white"
+                      : "border-[var(--color-border)] text-[#c7baa9] hover:text-white"
                   }`}
                 >
-                  All (11)
+                  All ({customerReviews.length})
                 </button>
                 <button
+                  type="button"
                   onClick={() => setActiveReviewFilter("5star")}
-                  className={`text-xs px-3 py-1.5 rounded-lg border font-medium ${
+                  aria-pressed={activeReviewFilter === "5star"}
+                  className={`text-xs px-3 py-2 rounded-lg border font-medium ${
                     activeReviewFilter === "5star"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-white"
-                      : "border-[#1f1f1f] text-gray-400 hover:text-white"
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/15 text-white"
+                      : "border-[var(--color-border)] text-[#c7baa9] hover:text-white"
                   }`}
                 >
-                  5 Star (8)
+                  5 Star ({customerReviews.filter((r) => r.rating === 5).length})
                 </button>
                 <button
+                  type="button"
                   onClick={() => setActiveReviewFilter("4star")}
-                  className={`text-xs px-3 py-1.5 rounded-lg border font-medium ${
+                  aria-pressed={activeReviewFilter === "4star"}
+                  className={`text-xs px-3 py-2 rounded-lg border font-medium ${
                     activeReviewFilter === "4star"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-white"
-                      : "border-[#1f1f1f] text-gray-400 hover:text-white"
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/15 text-white"
+                      : "border-[var(--color-border)] text-[#c7baa9] hover:text-white"
                   }`}
                 >
-                  4 Star (3)
+                  4 Star ({customerReviews.filter((r) => r.rating === 4).length})
                 </button>
               </div>
-
             </div>
 
-            {/* Right: Review Cards from summary */}
+            {/* Right: Review Cards */}
             <div className="lg:col-span-8 space-y-4">
               {filteredReviews.map((rev, idx) => (
-                <div key={idx} className="p-6 rounded-2xl bg-[#050505] border border-[#1f1f1f] space-y-3">
-                  <div className="flex items-center justify-between">
+                <div key={idx} className="p-6 rounded-2xl bg-[#050505] border border-[var(--color-border)] space-y-3">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-bold text-white text-sm">{rev.name}</span>
                         {rev.verified && (
-                          <span className="text-[10px] bg-green-950/80 border border-green-800 text-green-300 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                            <Check className="w-2.5 h-2.5" /> Verified Buyer
+                          <span className="text-[11px] bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                            <Check className="w-3 h-3" aria-hidden="true" /> Verified Buyer
                           </span>
                         )}
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
                           rev.sentiment === "Positive"
                             ? "bg-[var(--color-primary)]/10 border-[var(--color-border-gold)] text-[var(--color-primary)]"
-                            : "bg-[#1a1a1a] border-gray-700 text-gray-300"
+                            : "bg-[#1a1815] border-[var(--color-border)] text-[#e4dcd1]"
                         }`}>
                           {rev.sentiment} • {rev.sentimentNote}
                         </span>
                       </div>
-                      <span className="text-[11px] text-gray-500 font-mono">{rev.date}</span>
+                      <span className="text-[11px] text-[#b2a290] font-mono block mt-1 tabular-nums">{rev.date}</span>
                     </div>
 
-                    <div className="flex text-[var(--color-primary)]">
+                    <div className="flex text-[var(--color-primary)] shrink-0" aria-label={`${rev.rating} out of 5 stars`}>
                       {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                        <Star key={i} weight="fill" className="w-3.5 h-3.5" aria-hidden="true" />
                       ))}
                     </div>
                   </div>
 
-                  <h3 className="text-sm font-bold text-gray-100">
+                  <h3 className="text-sm sm:text-base font-bold text-white">
                     "{rev.headline}"
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
+                  <p className="text-sm text-[#d6cbbe] leading-relaxed">
                     "{rev.text}"
                   </p>
                 </div>
               ))}
             </div>
-
           </div>
         </section>
 
@@ -1663,15 +1278,11 @@ export default function ProductDetails() {
         {/* ============================================================== */}
         <section className="max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
           <div className="text-center mb-10">
-            <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block mb-2">
-              Common Questions
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white flex items-center justify-center gap-2.5">
-              <HelpCircle className="w-6 h-6 text-[var(--color-primary)]" />
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white flex items-center justify-center gap-2.5 mb-2">
+              <HelpCircle className="w-6 h-6 text-[var(--color-primary)]" aria-hidden="true" />
               Frequently Asked Questions
             </h2>
-            <div className="w-16 h-0.5 bg-gold-gradient mx-auto mt-3 mb-3" />
-            <p className="text-xs sm:text-sm text-gray-400">
+            <p className="text-sm text-[#b2a290]">
               Essential questions on {product.name}.
             </p>
           </div>
@@ -1682,11 +1293,12 @@ export default function ProductDetails() {
               return (
                 <div
                   key={faq.question}
-                  className="bg-[#050505] border border-[#1f1f1f] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[var(--color-primary)]/40"
+                  className="bg-[#050505] border border-[var(--color-border)] rounded-2xl overflow-hidden transition-colors duration-300 hover:border-[var(--color-primary)]/40"
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4"
                     aria-expanded={isOpen}
                   >
                     <span className="font-serif font-bold text-white text-sm sm:text-base">
@@ -1699,8 +1311,8 @@ export default function ProductDetails() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1f1f1f]">
-                      {faq.answer}
+                    <div className="px-4 sm:px-5 pb-5 pt-2 text-sm text-[#d6cbbe] leading-relaxed border-t border-[var(--color-border)]">
+                      <p className="max-w-[46ch]">{faq.answer}</p>
                     </div>
                   )}
                 </div>
@@ -1710,46 +1322,22 @@ export default function ProductDetails() {
         </section>
 
         {/* ============================================================== */}
-        {/* SECTION 11: CERTIFICATIONS & LAB REPORTS                       */}
+        {/* COMPACT REGULATORY STANDARDS STRIP                              */}
         {/* ============================================================== */}
-        <section className="bg-[#050505] border-t border-[#1f1f1f] py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
-            
-            <span className="text-xs uppercase font-bold tracking-[0.2em] text-[var(--color-primary)] block mb-2">
-              Quality Assurance & Certifications
-            </span>
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mb-8">
-              Certified by Leading Regulatory Standards
-            </h2>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mb-8">
-              
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                <span className="text-lg font-black text-white font-serif block">GMP</span>
-                <span className="text-xs text-gray-400 mt-1 block">Good Manufacturing Practice</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                <span className="text-lg font-black text-white font-serif block">FSSAI</span>
-                <span className="text-xs text-gray-400 mt-1 block">Food Safety Authority India</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                <span className="text-lg font-black text-white font-serif block">US FDA</span>
-                <span className="text-xs text-gray-400 mt-1 block">Registered Facility</span>
-              </div>
-
-              <div className="p-4 rounded-xl bg-black border border-[#1f1f1f]">
-                <span className="text-lg font-black text-white font-serif block">FSSC 22000</span>
-                <span className="text-xs text-gray-400 mt-1 block">Food Safety Management</span>
-              </div>
-
+        <section className="bg-[#0c0b0a] border-t border-white/[0.08] py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#b2a290]">
+            <div className="flex flex-wrap items-center justify-center gap-3 font-mono font-semibold text-white">
+              <span>GMP</span>
+              <span aria-hidden="true" className="text-[#6b5e4f]">•</span>
+              <span>FSSAI</span>
+              <span aria-hidden="true" className="text-[#6b5e4f]">•</span>
+              <span>US FDA REGISTERED</span>
+              <span aria-hidden="true" className="text-[#6b5e4f]">•</span>
+              <span>FSSC 22000</span>
             </div>
-
-            <p className="text-xs text-gray-500 max-w-2xl mx-auto leading-relaxed">
-              Every batch undergoes independent laboratory testing for heavy metals (lead, cadmium, arsenic, mercury), microbiological contaminants, and active botanical compound verification before dispatch.
+            <p className="text-center md:text-right max-w-[54ch]">
+              Independent batch screening for heavy metals (lead, cadmium, arsenic, mercury) and microbiological purity before dispatch.
             </p>
-
           </div>
         </section>
 

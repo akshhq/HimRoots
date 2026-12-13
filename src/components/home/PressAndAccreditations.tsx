@@ -1,4 +1,6 @@
-import { ShieldCheck, ArrowRight } from "lucide-react";
+import { ShieldCheck } from "@phosphor-icons/react";
+import { BezelCard } from "@/components/ui/BezelCard";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function PressAndAccreditations() {
   const pressArticles = [
@@ -34,82 +36,70 @@ export function PressAndAccreditations() {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-[#040404] border-b border-[var(--color-border)]">
+    <section className="py-24 sm:py-28 lg:py-32 bg-[#040404] border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Quality Certifications Grid */}
-        <div className="mb-14 pb-12 border-b border-[var(--color-border-gold)]/30">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-1.5 block">
-              Certified Safety & Regulatory Compliance
-            </span>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-white">
-              Institutional Quality Accreditations
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-            {certifications.map((cert, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-xl bg-black/60 border border-[var(--color-border-gold)]/40 flex flex-col items-center text-center hover:border-[var(--color-primary)] transition-all group"
-              >
-                <div className="w-8 h-8 rounded-full bg-[var(--color-secondary)] border border-[var(--color-border-gold)]/30 flex items-center justify-center text-[var(--color-primary)] mb-2.5 group-hover:scale-110 transition-transform">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <h4 className="text-xs font-bold text-white mb-0.5 leading-tight">
-                  {cert.label}
-                </h4>
-                <span className="text-[10px] text-gray-400 font-light leading-tight">
-                  {cert.sub}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Media & Press Section */}
-        <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-1.5 block">
-                Editorial Mentions
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
-                In The Press
-              </h3>
+        <Reveal>
+          <div className="mb-16 pb-14 border-b border-white/[0.08]">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">
+                Institutional Quality Accreditations
+              </h2>
+              <p className="text-sm text-[#b2a290]">
+                Certified safety, clean processing, and regulatory compliance across every harvest batch.
+              </p>
             </div>
-            <span className="text-xs text-gray-400 font-mono">
-              Independent Editorial Coverage
-            </span>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {pressArticles.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border-gold)]/40 flex flex-col justify-between hover:border-[var(--color-primary)] transition-all group shadow-lg"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[var(--color-primary-light)] mb-2.5 font-bold uppercase tracking-wider">
-                    <span>{item.publisher}</span>
-                    <span className="text-gray-500">{item.readTime}</span>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              {certifications.map((cert, idx) => (
+                <BezelCard key={idx} variant="neutral">
+                  <div className="p-4 flex flex-col items-center text-center h-full">
+                    <ShieldCheck weight="light" className="w-5 h-5 text-[var(--color-primary)] mb-2.5" aria-hidden="true" />
+                    <h3 className="text-xs sm:text-sm font-bold text-white mb-1 leading-tight font-sans">
+                      {cert.label}
+                    </h3>
+                    <span className="text-xs text-[#b2a290] leading-snug">
+                      {cert.sub}
+                    </span>
                   </div>
-
-                  <h4 className="text-sm font-serif font-bold text-white group-hover:text-[var(--color-primary)] transition-colors leading-snug mb-3">
-                    "{item.headline}"
-                  </h4>
-                </div>
-
-                <div className="pt-3 border-t border-white/10 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--color-primary)] group-hover:translate-x-1 transition-transform">
-                  <span>Read Feature</span>
-                  <ArrowRight className="w-3 h-3" />
-                </div>
-              </div>
-            ))}
+                </BezelCard>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
 
+        <Reveal delayMs={80}>
+          <div>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  In The Press
+                </h2>
+                <p className="text-sm text-[#b2a290] mt-1.5">
+                  Editorial mentions covering Himalayan sourcing, Omega-7 science, and cooperative trade.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {pressArticles.map((item, idx) => (
+                <BezelCard key={idx} variant="neutral" className="h-full">
+                  <article className="p-6 flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--color-primary-light)] mb-3.5 font-semibold uppercase tracking-wider">
+                        <span>{item.publisher}</span>
+                        <span className="text-[#b2a290] shrink-0">{item.readTime}</span>
+                      </div>
+
+                      <h3 className="text-sm sm:text-base font-serif font-bold text-white leading-snug">
+                        "{item.headline}"
+                      </h3>
+                    </div>
+                  </article>
+                </BezelCard>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

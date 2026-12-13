@@ -1,5 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, RotateCcw, Clock, AlertTriangle, ShieldCheck, Mail, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowCounterClockwise as RotateCcw,
+  Clock,
+  Warning as AlertTriangle,
+  ShieldCheck,
+  Envelope as Mail,
+  Phone,
+} from "@phosphor-icons/react";
 import { SEO } from "@/components/common/SEO";
 
 export default function RefundPolicy() {
@@ -23,14 +31,10 @@ export default function RefundPolicy() {
 
           {/* Header */}
           <header className="mb-10 sm:mb-14">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Customer Assurance & Protections
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
-              Cancellation & <span className="text-gold-gradient">Refund Policy</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-3">
+              Cancellation &amp; <span className="text-[var(--color-primary)]">Refund Policy</span>
             </h1>
-            <div className="w-16 h-1 bg-gold-gradient mb-6" />
-            <p className="text-gray-400 text-xs sm:text-sm">
+            <p className="text-[#b2a290] text-xs sm:text-sm">
               Last updated: September 2026 • Effective for all orders placed via himroots.in
             </p>
           </header>

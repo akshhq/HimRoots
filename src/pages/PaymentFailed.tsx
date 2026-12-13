@@ -1,5 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { AlertCircle, RefreshCw, ShoppingCart, HelpCircle } from "lucide-react";
+import {
+  WarningCircle as AlertCircle,
+  ArrowsClockwise as RefreshCw,
+  ShoppingCart,
+  Question as HelpCircle,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/Button";
 import { SEO } from "@/components/common/SEO";
 
@@ -22,37 +27,33 @@ export default function PaymentFailed() {
           
           {/* Warning Status Icon */}
           <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-amber-500/30">
-            <AlertCircle className="w-10 h-10 text-amber-400" />
+            <AlertCircle className="w-10 h-10 text-amber-400" aria-hidden="true" />
           </div>
-
-          <span className="text-xs uppercase font-bold tracking-[0.25em] text-[var(--color-primary)] block mb-2">
-            Checkout Status
-          </span>
 
           <h1 className="text-2xl sm:text-3xl font-bold font-serif text-white mb-4">
             Payment Not Completed
           </h1>
 
-          <p className="text-gray-300 text-sm leading-relaxed mb-6 font-light max-w-md mx-auto">
+          <p className="text-[#d6cbbe] text-sm leading-relaxed mb-6 max-w-md mx-auto">
             {reason}
           </p>
 
           {orderNumber && (
-            <div className="inline-block bg-[var(--color-secondary)]/80 border border-[var(--color-border-gold)]/40 rounded-xl px-4 py-2 text-xs text-gray-300 mb-6">
-              Reference: <span className="font-mono text-white font-bold">{orderNumber}</span>
+            <div className="inline-block bg-[var(--color-secondary)]/80 border border-[var(--color-border-gold)]/40 rounded-xl px-4 py-2 text-xs text-[#e4dcd1] mb-6">
+              Reference: <span className="font-mono text-white font-bold tabular-nums">{orderNumber}</span>
             </div>
           )}
 
           {/* Reassurance Callout */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)] text-left text-xs text-gray-300 leading-relaxed mb-8 space-y-2">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)] text-left text-xs text-[#d6cbbe] leading-relaxed mb-8 space-y-2">
             <div className="font-bold text-white flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
               Your Cart is Preserved
             </div>
-            <p className="text-gray-400">
+            <p className="text-[#c7baa9]">
               No items were removed from your bag. You can safely return to checkout and retry using UPI, Credit/Debit card, or NetBanking.
             </p>
-            <p className="text-gray-400 pt-1 border-t border-[var(--color-border)] text-[11px]">
+            <p className="text-[#b2a290] pt-2 border-t border-[var(--color-border)] text-xs">
               If money was debited from your bank account, it will automatically be refunded by your bank within 3–5 working days.
             </p>
           </div>

@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { CaretDown, Question } from "@phosphor-icons/react";
+import { BezelCard } from "@/components/ui/BezelCard";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface FaqItem {
   id: string;
@@ -11,51 +13,33 @@ export function FaqAccordion() {
   const faqs: FaqItem[] = [
     {
       id: "faq-1",
-      question: "Are your products really wild-harvested at 12,000+ feet in the Himalayas?",
+      question: "Where are Himroots berries harvested?",
       answer:
-        "Yes, absolutely. Every single batch is sourced directly from wild thorny shrubs (Hippophae rhamnoides) growing natively in the sub-zero glacial valleys of Ladakh and Spiti. These bushes brave extreme cold deserts (-30°C) and high UV exposure, forcing them to concentrate far higher antioxidant and Omega-7 levels than lowland commercial farms. There are zero synthetic pesticides or commercial fertilizers.",
+        "Every batch comes from wild Hippophae rhamnoides shrubs hand-foraged at 12,000+ feet across Ladakh and Spiti by partnered mountain collectives without chemical fertilizers.",
     },
     {
       id: "faq-2",
-      question: "What does HimRoots Sea Buckthorn taste like, and is there any added sugar?",
+      question: "Does the pulp contain added sugar or preservatives?",
       answer:
-        "Our Sea Buckthorn Pulp is 100% natural with ZERO added sugar, syrups, or artificial sweeteners. It has an authentic, invigorating citrus-tangy flavour with rich natural astringency from its high Vitamin C and bioflavonoid density. Diluting 10ml to 20ml in a glass of water creates a refreshingly tart morning elixir.",
+        "Zero added sugar, fruit concentrates, or artificial sweeteners. Diluted 10 ml in 200 ml water, it tastes briskly tart from natural Vitamin C and flavonoids.",
     },
     {
       id: "faq-3",
-      question: "What is rare Omega-7 (Palmitoleic Acid) and why is it so essential?",
+      question: "Why does Omega-7 matter for skin and dry eyes?",
       answer:
-        "Omega-7 is one of nature’s rarest plant-derived fatty acids. Unlike common Omegas, Omega-7 is a vital structural component of human cellular membranes, skin epithelium, and mucosal linings (eyes, digestive tract, respiratory system, and intimate tissues). It deeply nourishes from within, soothing dry eyes, restoring skin elasticity, and rejuvenating internal mucous barriers.",
+        "Omega-7 (palmitoleic acid) is a rare botanical lipid that supports epithelial cell membranes, skin barrier hydration, and mucosal tissue moisture.",
     },
     {
       id: "faq-4",
-      question: "How should I consume the Sea Buckthorn Pulp daily?",
+      question: "Are batches lab-tested for heavy metals and microbes?",
       answer:
-        "For optimal cellular absorption, shake the bottle thoroughly, take 10ml to 20ml of pulp, and mix it with 200ml of ambient or lukewarm water. Drink it first thing in the morning on an empty stomach. You can also mix it with a drizzle of raw honey if you prefer a gentler citrus flavor. Because our pulp is raw and unfiltered, natural separation is normal—shake well before every pour.",
+        "Yes. Independent ISO/NABL-accredited labs screen each batch for heavy metals, microbial safety, and active bioactive potency before dispatch.",
     },
     {
       id: "faq-5",
-      question: "Do you test for heavy metals, pesticides, and microbial safety?",
+      question: "How should products be stored after opening?",
       answer:
-        "Yes. High-altitude adaptogens and botanical resins must be rigorously screened. Every batch of HimRoots products is tested by independent ISO/NABL-accredited third-party laboratories to verify compliance with strict safety parameters (Lead, Arsenic, Cadmium, Mercury, aflatoxins, and microbial pathogens) as well as active compound potency before approval for shipment.",
-    },
-    {
-      id: "faq-6",
-      question: "Is HimRoots suitable for long-term daily consumption?",
-      answer:
-        "Yes. Himalayan Sea Buckthorn is a time-tested adaptogenic food revered for centuries in traditional Tibetan Sowa-Rigpa and Himalayan wellness systems. Its benefits are cumulative—daily consistent consumption over 4 to 8 weeks supports enduring immune defense, radiant skin vitality, healthy cholesterol balance, and digestive comfort.",
-    },
-    {
-      id: "faq-7",
-      question: "How are the local mountain harvesters supported?",
-      answer:
-        "We eliminate commercial middlemen brokers and work directly with rural women self-help collectives (SHGs) and foraging families across Ladakh and Spiti. Harvesters are compensated with fair living wages, and harvesting is conducted using non-destructive traditional pruning methods that protect wild shrubs for future generations.",
-    },
-    {
-      id: "faq-8",
-      question: "How should the products be stored once opened?",
-      answer:
-        "Because our pulp is minimally processed without synthetic preservatives or excess sugar, it should be refrigerated after opening and consumed within 60 days. Keep the bottle tightly capped and away from direct sunlight. The oil softgels can be stored in a cool, dry place inside their UV-protective apothecary amber bottle.",
+        "Refrigerate liquid pulp after opening and finish within 60 days (shake before each pour). Keep softgel amber bottles in a cool, dry cabinet.",
     },
   ];
 
@@ -66,59 +50,65 @@ export function FaqAccordion() {
   };
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-[#050505] border-b border-[var(--color-border)]">
+    <section className="py-12 sm:py-16 bg-[#0c0b0a] border-b border-white/[0.08]">
       <div className="max-w-4xl mx-auto px-4 sm:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-            Knowledge Base & Guidance
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-serif text-white mb-3 sm:mb-4">
-            Things People Ask Us
-          </h2>
-          <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-          <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed font-light">
-            Everything you need to know about high-altitude harvesting, bio-absorption, and our purity standards.
-          </p>
-        </div>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
+                Common Questions
+              </h2>
+              <p className="text-[#d6cbbe] text-sm mt-1">
+                Sourcing, dosage, storage, and lab testing basics.
+              </p>
+            </div>
+          </div>
+        </Reveal>
 
-        {/* Accordion List */}
-        <div className="space-y-3.5">
-          {faqs.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div
-                key={faq.id}
-                className="rounded-xl border border-[var(--color-border-gold)]/40 bg-[var(--color-card)] overflow-hidden transition-all duration-300"
-              >
-                <button
-                  onClick={() => toggleFaq(faq.id)}
-                  className="w-full py-4 sm:py-5 px-5 sm:px-6 flex items-center justify-between text-left gap-4 hover:bg-white/[0.02] transition-colors"
-                >
-                  <span className="text-sm sm:text-base font-serif font-bold text-white flex items-center gap-2.5">
-                    <HelpCircle className="w-4 h-4 text-[var(--color-primary)] flex-shrink-0" />
-                    <span>{faq.question}</span>
-                  </span>
-                  <div
-                    className={`w-7 h-7 rounded-lg bg-[var(--color-secondary)] border border-[var(--color-border-gold)]/40 flex items-center justify-center text-[var(--color-primary)] flex-shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 bg-[var(--color-primary)] text-black" : ""
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
+        <Reveal delayMs={50}>
+          <BezelCard variant="neutral">
+            <div className="divide-y divide-white/[0.08]">
+              {faqs.map((faq) => {
+                const isOpen = openId === faq.id;
+                const panelId = `${faq.id}-panel`;
+                return (
+                  <div key={faq.id}>
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(faq.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="w-full py-4 px-5 sm:px-6 flex items-center justify-between text-left gap-4 hover:bg-white/[0.02] transition-colors duration-300"
+                    >
+                      <span className="text-sm sm:text-base font-serif font-bold text-white flex items-center gap-2.5">
+                        <Question weight="light" className="w-4 h-4 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                        <span>{faq.question}</span>
+                      </span>
+                      <span
+                        className={`w-7 h-7 rounded-full ring-1 flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isOpen
+                            ? "rotate-180 bg-[var(--color-primary)] text-black ring-[var(--color-primary)]"
+                            : "bg-white/[0.04] text-[var(--color-primary)] ring-white/15"
+                        }`}
+                      >
+                        <CaretDown weight="light" className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    {isOpen && (
+                      <div
+                        id={panelId}
+                        className="px-5 sm:px-6 pb-5 pt-2 text-sm text-[#d6cbbe] leading-relaxed bg-black/25"
+                      >
+                        <p className="pl-6 max-w-[54ch]">{faq.answer}</p>
+                      </div>
+                    )}
                   </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-gray-300 font-light leading-relaxed border-t border-[var(--color-border)] bg-black/40">
-                    <p className="pl-6.5">{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
+                );
+              })}
+            </div>
+          </BezelCard>
+        </Reveal>
       </div>
     </section>
   );

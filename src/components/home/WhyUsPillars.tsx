@@ -1,90 +1,96 @@
-import { Mountain, Users, Eye, FlaskConical } from "lucide-react";
+import { Mountains, Users, Eye, Flask } from "@phosphor-icons/react";
+import { BezelCard } from "@/components/ui/BezelCard";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function WhyUsPillars() {
   const pillars = [
     {
       id: "pure",
+      index: "01",
       title: "Pure",
       subtitle: "100% Wild Botanicals",
-      icon: Mountain,
+      icon: Mountains,
       description:
-        "Sourced from the pristine peaks of the Himalayas at 12,000+ feet, unadulterated and untouched by chemical fertilizers or factory processing — exactly the way nature intended.",
+        "Sourced from the pristine peaks of the Himalayas at 12,000+ feet, untouched by chemical fertilizers or heavy factory processing.",
     },
     {
       id: "authentic",
+      index: "02",
       title: "Authentic",
       subtitle: "Traditional Heritage",
       icon: Users,
       description:
-        "We bring you what mountain locals and Sowa-Rigpa herbal practitioners have used for centuries — zero commercial dilution, no synthetic concentrates, and no shortcuts.",
+        "We bring you what mountain communities and Sowa-Rigpa herbal practitioners have used for centuries — zero commercial dilution or shortcuts.",
     },
     {
       id: "transparency",
+      index: "03",
       title: "Transparency",
       subtitle: "Source to Shelf",
       description:
-        "From high-altitude berry harvest in Ladakh to your morning ritual cup, we show you every detail — because genuine wellness and consumer trust aren't built on secrets.",
+        "From high-altitude berry harvest in Ladakh to your morning cup, we show every batch detail because consumer trust is built on openness.",
       icon: Eye,
     },
     {
       id: "lab-tested",
+      index: "04",
       title: "Lab Tested",
       subtitle: "Verified Science",
-      icon: FlaskConical,
+      icon: Flask,
       description:
-        "Every production batch undergoes independent accredited laboratory testing for heavy metals, microbial safety, and active Omega-7 potency — purity you can verify, not just believe.",
+        "Every production batch undergoes accredited laboratory screening for heavy metals, microbial safety, and active Omega-7 potency.",
     },
   ];
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-[#040404] border-b border-[var(--color-border)]">
+    <section className="py-24 sm:py-28 lg:py-32 bg-[#040404] border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-            Our Uncompromising Standard
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-serif text-white mb-3 sm:mb-4">
-            Why Us?
-          </h2>
-          <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-          <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed font-light">
-            Built on four unshakeable pillars connecting raw Himalayan terrain with modern laboratory verification.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Sticky Editorial Left Manifesto */}
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-serif text-white mb-5 leading-tight">
+              Our Uncompromising Standard
+            </h2>
+            <p className="text-[#d6cbbe] text-sm sm:text-base leading-relaxed max-w-[46ch]">
+              Built on four unshakeable pillars connecting raw Himalayan terrain with modern laboratory verification.
+            </p>
+          </Reveal>
+
+          {/* 2x2 Machined Double-Bezel Pillars Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {pillars.map((pillar, idx) => {
+              const IconComp = pillar.icon;
+              return (
+                <Reveal key={pillar.id} delayMs={idx * 75}>
+                  <BezelCard variant={idx === 0 || idx === 3 ? "gold" : "neutral"} className="h-full group">
+                    <div className="p-6 sm:p-7 flex flex-col justify-between h-full">
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="font-mono text-xs text-[#b2a290] tracking-widest tabular-nums">
+                            {pillar.index}
+                          </span>
+                          <IconComp weight="light" className="w-5 h-5 text-[var(--color-primary)] shrink-0" aria-hidden="true" />
+                        </div>
+
+                        <h3 className="text-xl font-bold font-serif text-white mb-1 group-hover:text-[var(--color-primary)] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+                          {pillar.title}
+                        </h3>
+
+                        <span className="text-xs font-semibold text-[var(--color-primary-light)] block mb-3 uppercase tracking-wider">
+                          {pillar.subtitle}
+                        </span>
+
+                        <p className="text-sm text-[#c7baa9] leading-relaxed">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    </div>
+                  </BezelCard>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
-
-        {/* 4 Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {pillars.map((pillar) => {
-            const IconComp = pillar.icon;
-            return (
-              <div
-                key={pillar.id}
-                className="p-6 sm:p-7 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border-gold)]/60 flex flex-col justify-between shadow-xl hover:border-[var(--color-primary)] transition-all duration-300 group"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border-gold)]/40 flex items-center justify-center text-[var(--color-primary)] group-hover:scale-110 group-hover:border-[var(--color-primary)] transition-all mb-5">
-                    <IconComp className="w-6 h-6" />
-                  </div>
-
-                  <h3 className="text-xl font-bold font-serif text-white mb-1 group-hover:text-[var(--color-primary)] transition-colors">
-                    {pillar.title}
-                  </h3>
-
-                  <span className="text-xs font-medium text-[var(--color-primary-light)] block mb-3 uppercase tracking-wider">
-                    {pillar.subtitle}
-                  </span>
-
-                  <p className="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
       </div>
     </section>
   );

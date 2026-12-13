@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowUpRight, Clock } from "@phosphor-icons/react";
+import { BezelCard } from "@/components/ui/BezelCard";
+import { IslandCta } from "@/components/ui/IslandCta";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface Article {
   id: string;
@@ -61,80 +64,73 @@ export function LatestJournal() {
   ];
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-black border-b border-[var(--color-border)]">
+    <section className="py-24 sm:py-28 lg:py-32 bg-black border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14">
-          <div>
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Editorial Science & Terroir
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white">
-              Himalayan Wellness Journal
-            </h2>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 sm:mb-16">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold font-serif text-white">
+                Himalayan Wellness Journal
+              </h2>
+              <p className="text-sm text-[#b2a290] mt-2">
+                Research notes on Omega-7 lipids, morning rituals, and 12,000+ ft terroir.
+              </p>
+            </div>
+
+            <IslandCta to="/about-sea-buckthorn" label="Explore All Research" variant="secondary" />
           </div>
+        </Reveal>
 
-          <Link
-            to="/about-sea-buckthorn"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] hover:text-[var(--color-primary-light)] transition-colors group"
-          >
-            <span>Explore All Research</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+          {articles.map((art, idx) => (
+            <Reveal key={art.id} delayMs={idx * 70}>
+              <BezelCard variant="gold" className="h-full group">
+                <Link
+                  to={art.link}
+                  className="flex flex-col justify-between h-full"
+                >
+                  <div>
+                    <div className="relative h-44 overflow-hidden bg-black/60">
+                      <img
+                        src={art.image}
+                        alt={art.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
+                      />
+                      <span className="absolute top-3.5 left-3.5 bg-black/85 px-3 py-0.5 rounded-full text-xs uppercase font-bold tracking-wider text-[var(--color-primary)] ring-1 ring-white/15">
+                        {art.category}
+                      </span>
+                    </div>
 
-        {/* 4 Article Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {articles.map((art) => (
-            <Link
-              key={art.id}
-              to={art.link}
-              className="rounded-2xl bg-[var(--color-card)] border border-[var(--color-border-gold)]/50 overflow-hidden flex flex-col justify-between hover:border-[var(--color-primary)] transition-all duration-300 group shadow-xl"
-            >
-              <div>
-                {/* Visual Header */}
-                <div className="relative h-44 overflow-hidden bg-black/60">
-                  <img
-                    src={art.image}
-                    alt={art.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[9px] uppercase font-bold tracking-wider text-[var(--color-primary)] border border-white/10">
-                    {art.category}
+                    <div className="p-5 sm:p-6">
+                      <div className="flex items-center gap-2.5 text-xs text-[#b2a290] font-mono mb-2.5 tabular-nums">
+                        <span className="flex items-center gap-1">
+                          <Clock weight="light" className="w-3.5 h-3.5 text-[var(--color-primary)]" aria-hidden="true" />
+                          <span>{art.readTime}</span>
+                        </span>
+                        <span aria-hidden="true">•</span>
+                        <span>{art.date}</span>
+                      </div>
+
+                      <h3 className="text-base font-bold font-serif text-white mb-2 group-hover:text-[var(--color-primary)] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] leading-snug line-clamp-2">
+                        {art.title}
+                      </h3>
+
+                      <p className="text-sm text-[#c7baa9] leading-relaxed line-clamp-3">
+                        {art.excerpt}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Article Info */}
-                <div className="p-5">
-                  <div className="flex items-center gap-3 text-[10px] text-gray-400 font-mono mb-2">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[var(--color-primary)]" />
-                      <span>{art.readTime}</span>
-                    </span>
-                    <span>•</span>
-                    <span>{art.date}</span>
+                  <div className="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-[var(--color-primary)]">
+                    <span>Read Research</span>
+                    <ArrowUpRight weight="light" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true" />
                   </div>
-
-                  <h3 className="text-sm sm:text-base font-bold font-serif text-white mb-2 group-hover:text-[var(--color-primary)] transition-colors leading-snug line-clamp-2">
-                    {art.title}
-                  </h3>
-
-                  <p className="text-xs text-gray-400 font-light leading-relaxed line-clamp-3">
-                    {art.excerpt}
-                  </p>
-                </div>
-              </div>
-
-              {/* Bottom Read Link */}
-              <div className="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-[var(--color-primary)] group-hover:translate-x-0.5 transition-transform">
-                <span>Read Research</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </Link>
+                </Link>
+              </BezelCard>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   );

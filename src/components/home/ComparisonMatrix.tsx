@@ -1,108 +1,89 @@
-import { Check, X } from "lucide-react";
+import { Check, X } from "@phosphor-icons/react";
+import { BezelCard } from "@/components/ui/BezelCard";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function ComparisonMatrix() {
   const criteria = [
     {
-      parameter: "Sourced Direct from Mountain Harvesters",
-      himroots: "YES — Hand-gathered by rural women SHGs & cooperatives",
-      commercial: "NO — Bought from multi-tier commodity brokers",
+      parameter: "Source & Harvest Elevation",
+      himroots: "Direct from Ladakhi & Spiti SHGs at 12,000+ ft wild terrain",
+      commercial: "Broker-sourced or lowland commercial plantations",
     },
     {
-      parameter: "Harvest Terroir & Elevation",
-      himroots: "12,000+ Ft Trans-Himalayan Sub-Zero Peaks",
-      commercial: "Lowland or commercial pesticide monocultures",
+      parameter: "Purity & Added Sugar",
+      himroots: "Zero added sugar, concentrates, or synthetic acidifiers",
+      commercial: "Frequently diluted with apple juice or sugar syrup",
     },
     {
-      parameter: "Sugar, Syrups & Artificial Fillers",
-      himroots: "ZERO Added Sugar — 95% pure raw berry pulp",
-      commercial: "Diluted with apple juice, corn syrups & artificial citric acid",
+      parameter: "Omega-7 Lipid Retention",
+      himroots: "Cold-pressed unrefined pulp preserving rare palmitoleic acid",
+      commercial: "Reduced through thermal pasteurization",
     },
     {
-      parameter: "Rare Omega-7 (Palmitoleic Acid) Potency",
-      himroots: "Peak Active Concentration — Verified natural lipids",
-      commercial: "Stripped or degraded through thermal pasteurization",
-    },
-    {
-      parameter: "Published 3rd-Party Lab Certificates",
-      himroots: "YES — Screened for heavy metals, microbials & active bioactives",
-      commercial: "Rarely tested; unverified marketing claims",
-    },
-    {
-      parameter: "Fair Living Wage Paid to Growers",
-      himroots: "YES — Direct ethical compensation supporting 150+ families",
-      commercial: "Suppressed farm-gate margins; industrial exploitation",
+      parameter: "Independent Lab Testing",
+      himroots: "ISO/NABL batch screening for heavy metals and microbes",
+      commercial: "Unpublished or batchless claims",
     },
   ];
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-black border-b border-[var(--color-border)]">
+    <section className="py-12 sm:py-16 bg-[var(--color-background)] border-b border-white/[0.08]">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-            Transparency Benchmark
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-serif text-white mb-3 sm:mb-4">
-            Why Choose HimRoots?
-          </h2>
-          <div className="w-16 sm:w-20 h-1 bg-gold-gradient mx-auto mb-4" />
-          <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed font-light">
-            Compare our uncompromising high-altitude standards against conventional commercial alternatives.
-          </p>
-        </div>
-
-        {/* Comparison Table Container */}
-        <div className="rounded-2xl border border-[var(--color-border-gold)]/60 bg-[var(--color-card)] overflow-hidden shadow-2xl">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-[var(--color-border-gold)]/40 bg-black/80">
-                  <th className="py-5 px-6 text-xs sm:text-sm font-serif font-bold text-gray-300 uppercase tracking-wider w-2/5">
-                    Evaluation Parameter
-                  </th>
-                  <th className="py-5 px-6 text-xs sm:text-sm font-serif font-bold text-black uppercase tracking-wider w-3/10 bg-gold-gradient text-center">
-                    HimRoots Standard
-                  </th>
-                  <th className="py-5 px-6 text-xs sm:text-sm font-serif font-bold text-gray-400 uppercase tracking-wider w-3/10 text-center">
-                    Conventional Supermarket Brands
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--color-border)] text-xs sm:text-sm">
-                {criteria.map((item, idx) => (
-                  <tr
-                    key={idx}
-                    className="hover:bg-white/[0.02] transition-colors"
-                  >
-                    <td className="py-4 sm:py-5 px-6 font-medium text-white">
-                      {item.parameter}
-                    </td>
-
-                    {/* HimRoots Column */}
-                    <td className="py-4 sm:py-5 px-6 bg-[var(--color-primary)]/5 border-x border-[var(--color-border-gold)]/20 text-gray-200">
-                      <div className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
-                        <span className="font-semibold text-white">
-                          {item.himroots}
-                        </span>
-                      </div>
-                    </td>
-
-                    {/* Conventional Column */}
-                    <td className="py-4 sm:py-5 px-6 text-gray-400">
-                      <div className="flex items-start gap-2.5">
-                        <X className="w-4 h-4 text-red-500/80 flex-shrink-0 mt-0.5" />
-                        <span>{item.commercial}</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white">
+                How Himroots Compares
+              </h2>
+              <p className="text-[#d6cbbe] text-sm mt-1">
+                High-altitude wild purity versus standard retail concentrates.
+              </p>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
+        <Reveal delayMs={60}>
+          <BezelCard variant="gold">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-white/[0.08] bg-black/50">
+                    <th scope="col" className="py-4 px-5 text-xs font-serif font-bold text-[#e4dcd1] uppercase tracking-wider w-2/5">
+                      Standard
+                    </th>
+                    <th scope="col" className="py-4 px-5 text-xs font-serif font-bold text-black uppercase tracking-wider w-3/10 bg-gold-gradient">
+                      Himroots
+                    </th>
+                    <th scope="col" className="py-4 px-5 text-xs font-serif font-bold text-[#c7baa9] uppercase tracking-wider w-3/10">
+                      Conventional Brands
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.07] text-xs sm:text-sm">
+                  {criteria.map((item, idx) => (
+                    <tr key={idx} className="hover:bg-white/[0.02] transition-colors duration-300">
+                      <th scope="row" className="py-3.5 px-5 font-medium text-white text-left">
+                        {item.parameter}
+                      </th>
+                      <td className="py-3.5 px-5 bg-[var(--color-primary)]/5 border-x border-[rgba(223,183,108,0.16)] text-[#ebe3d7]">
+                        <div className="flex items-start gap-2">
+                          <Check className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span className="font-medium text-white">{item.himroots}</span>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-5 text-[#c7baa9]">
+                        <div className="flex items-start gap-2">
+                          <X className="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{item.commercial}</span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </BezelCard>
+        </Reveal>
       </div>
     </section>
   );

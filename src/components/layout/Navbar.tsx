@@ -2,23 +2,20 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ShoppingBag,
-  Menu,
-  X,
-  Sparkles,
+  Sparkle,
   User,
   Package,
   MapPin,
-  LogOut,
-  ArrowRight,
-  CheckCircle2
-} from "lucide-react";
+  SignOut,
+  ArrowUpRight,
+  CheckCircle,
+} from "@phosphor-icons/react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { useCartStore } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
 import { AnnouncementBar } from "../home/AnnouncementBar";
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
@@ -28,14 +25,6 @@ export function Navbar() {
   const { getTotals } = useCartStore();
   const { itemsCount } = getTotals();
   const { user, profile, signOut } = useAuthStore();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Close menus on outside click or Escape key
   useEffect(() => {
@@ -63,6 +52,16 @@ export function Navbar() {
     };
   }, []);
 
+  // Lock body scroll while full-screen mobile overlay is open
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
   // Close menus on route change
   const [prevPath, setPrevPath] = useState(location.pathname);
   if (location.pathname !== prevPath) {
@@ -88,70 +87,64 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Rotating Security & Operational Announcement Ticker */}
       <AnnouncementBar />
 
-      <header
-        className={`sticky top-0 w-full z-50 transition-colors duration-200 ${
-          isScrolled 
-            ? "bg-black/95 backdrop-blur-md shadow-xl shadow-black/50 border-b border-[var(--color-border-gold)]" 
-            : "bg-black border-b border-[var(--color-border)]"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-1 sm:py-1.5">
-          <div className="flex items-center justify-between gap-3 sm:gap-4">
-            
-            {/* Prominent Navbar Logo - ~1.5x rendered size, sitting close to top & bottom borders */}
-            <div className="flex items-center">
-              <Link 
-                to="/" 
-                aria-label="Himroots Home"
-                className="flex items-center group py-0.5"
-              >
-                <img
-                  src="/images/himroots-logo.png"
-                  alt="Himroots Wellness"
-                  className="h-[68px] sm:h-[74px] md:h-[80px] lg:h-[84px] w-auto object-contain filter drop-shadow-[0_2px_8px_rgba(223,183,108,0.25)]"
-                />
-              </Link>
-            </div>
+      {/* Detached Fluid Island Sticky Header */}
+      <header className="sticky top-3 z-50 px-3 sm:px-6 lg:px-10 pointer-events-none">
+        <div className="pointer-events-auto mx-auto max-w-6xl rounded-full bg-[#0a0908]/80 backdrop-blur-2xl ring-1 ring-white/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] px-4 sm:px-6 lg:px-7 py-1.5 transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+          <div className="flex items-center justify-between gap-3 sm:gap-5">
+            {/* Brand Emblem */}
+            <Link
+              to="/"
+              aria-label="Himroots Home"
+              className="flex items-center shrink-0 py-0.5 rounded-full focus-visible:outline-none"
+            >
+              <img
+                src="/images/himroots-logo.png"
+                alt="Himroots Wellness"
+                className="h-[46px] sm:h-[52px] md:h-[56px] w-auto object-contain"
+              />
+            </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+            {/* Desktop Pill Navigation */}
+            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`text-xs font-semibold uppercase tracking-[0.2em] relative py-1 hover:text-[var(--color-primary)] ${
-                      isActive ? "text-[var(--color-primary)]" : "text-gray-300"
+                    aria-current={isActive ? "page" : undefined}
+                    className={`relative text-xs font-semibold uppercase tracking-[0.16em] py-2 px-1 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-[var(--color-primary)] ${
+                      isActive ? "text-[var(--color-primary)]" : "text-[#e4dcd1]"
                     }`}
                   >
                     {link.name}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[var(--color-primary)] to-transparent" />
-                    )}
+                    <span
+                      className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-[var(--color-primary)] transition-[width,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                        isActive ? "w-5 opacity-100" : "w-0 opacity-0"
+                      }`}
+                    />
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Right Icons: Instagram + Account + Cart + Mobile Hamburger */}
-            <div className="flex items-center gap-2.5 sm:gap-4 md:gap-5">
-              {/* Instagram Profile */}
+            {/* Right Island Actions */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {/* Instagram */}
               <a
                 href="https://www.instagram.com/himroots.wellness/"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Follow Himroots on Instagram (@himroots.wellness)"
                 aria-label="Follow Himroots on Instagram"
-                className="text-gray-300 hover:text-[var(--color-primary)] p-1.5 sm:p-2 rounded-full hover:bg-[var(--color-secondary)] transition-colors"
+                className="w-10 h-10 flex items-center justify-center text-[#e4dcd1] hover:text-[var(--color-primary)] rounded-full hover:bg-white/[0.06] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
               >
-                <InstagramIcon className="w-5 h-5" />
+                <InstagramIcon className="w-[18px] h-[18px]" />
               </a>
 
-              {/* User Account Button with Interactive Dropdown */}
+              {/* User Account Dropdown */}
               <div className="relative" ref={userMenuRef}>
                 <button
                   type="button"
@@ -160,151 +153,154 @@ export function Navbar() {
                   aria-label="User Account"
                   aria-expanded={isUserMenuOpen}
                   aria-haspopup="true"
-                  className={`relative text-gray-300 hover:text-[var(--color-primary)] p-1.5 sm:p-2 rounded-full hover:bg-[var(--color-secondary)] transition-colors focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]/50 ${
-                    isUserMenuOpen ? "text-[var(--color-primary)] bg-[var(--color-secondary)]" : ""
+                  className={`relative w-10 h-10 flex items-center justify-center text-[#e4dcd1] hover:text-[var(--color-primary)] rounded-full hover:bg-white/[0.06] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    isUserMenuOpen ? "text-[var(--color-primary)] bg-white/[0.08]" : ""
                   }`}
                 >
                   {user ? (
-                    <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[var(--color-primary)] text-black font-bold text-[10px] sm:text-xs flex items-center justify-center border border-[var(--color-primary-light)] shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-[var(--color-primary)] text-black font-bold text-xs flex items-center justify-center ring-1 ring-[var(--color-primary-light)]">
                       {(profile?.full_name || user.email || "U").charAt(0).toUpperCase()}
                     </div>
                   ) : (
-                    <User className="w-5 h-5" />
+                    <User weight="light" className="w-5 h-5" />
                   )}
                 </button>
 
-                {/* Dropdown Menu */}
                 {isUserMenuOpen && (
                   <div
-                    className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-[#0a0a0a]/95 backdrop-blur-xl border border-[var(--color-border-gold)] rounded-2xl shadow-2xl p-4 sm:p-5 gold-glow-sm z-50 animate-dropdown"
+                    className="absolute right-0 top-full mt-3 w-72 sm:w-80 bg-[#0b0a09]/95 backdrop-blur-2xl ring-1 ring-[rgba(223,183,108,0.3)] rounded-[1.5rem] p-4 sm:p-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.95)] z-50"
                     role="menu"
                     aria-orientation="vertical"
                   >
                     {user ? (
                       <div>
-                        {/* Member Header */}
-                        <div className="flex items-center gap-3 pb-3 border-b border-[var(--color-border)]">
-                          <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] text-black font-bold text-sm flex items-center justify-center border border-[var(--color-primary-light)] shadow-sm shrink-0">
+                        <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+                          <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] text-black font-bold text-sm flex items-center justify-center shrink-0">
                             {(profile?.full_name || user.email || "U").charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-xs sm:text-sm font-bold text-white truncate">
                               {profile?.full_name || "Himroots Member"}
                             </p>
-                            <p className="text-[11px] text-gray-400 truncate">
+                            <p className="text-[11px] text-[#b2a290] truncate">
                               {user.email}
                             </p>
-                            <span className="inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-primary)]/15 text-[var(--color-primary)] border border-[var(--color-primary)]/30 mt-1">
+                            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)] mt-1">
                               Verified Member
                             </span>
                           </div>
                         </div>
 
-                        {/* Navigation Links */}
                         <div className="py-2 space-y-1">
                           <Link
                             to="/account?tab=orders"
+                            role="menuitem"
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-gray-200 hover:text-[var(--color-primary)] transition-colors group"
+                            className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.05] text-gray-200 hover:text-[var(--color-primary)] transition-colors duration-300 group"
                           >
                             <span className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider">
-                              <Package className="w-4 h-4 text-[var(--color-primary)]" />
+                              <Package weight="light" className="w-4 h-4 text-[var(--color-primary)]" />
                               My Orders
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-[var(--color-primary)] transition-colors" />
+                            <ArrowUpRight weight="light" className="w-3.5 h-3.5 text-[#b2a290] group-hover:text-[var(--color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" />
                           </Link>
 
                           <Link
                             to="/account?tab=addresses"
+                            role="menuitem"
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-gray-200 hover:text-[var(--color-primary)] transition-colors group"
+                            className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.05] text-gray-200 hover:text-[var(--color-primary)] transition-colors duration-300 group"
                           >
                             <span className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider">
-                              <MapPin className="w-4 h-4 text-[var(--color-primary)]" />
+                              <MapPin weight="light" className="w-4 h-4 text-[var(--color-primary)]" />
                               Saved Addresses
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-[var(--color-primary)] transition-colors" />
+                            <ArrowUpRight weight="light" className="w-3.5 h-3.5 text-[#b2a290] group-hover:text-[var(--color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" />
                           </Link>
 
                           <Link
                             to="/account?tab=profile"
+                            role="menuitem"
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-gray-200 hover:text-[var(--color-primary)] transition-colors group"
+                            className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.05] text-gray-200 hover:text-[var(--color-primary)] transition-colors duration-300 group"
                           >
                             <span className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider">
-                              <User className="w-4 h-4 text-[var(--color-primary)]" />
+                              <User weight="light" className="w-4 h-4 text-[var(--color-primary)]" />
                               Profile Settings
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-[var(--color-primary)] transition-colors" />
+                            <ArrowUpRight weight="light" className="w-3.5 h-3.5 text-[#b2a290] group-hover:text-[var(--color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" />
                           </Link>
 
                           <Link
                             to="/cart"
+                            role="menuitem"
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-gray-200 hover:text-[var(--color-primary)] transition-colors group"
+                            className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.05] text-gray-200 hover:text-[var(--color-primary)] transition-colors duration-300 group"
                           >
                             <span className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider">
-                              <ShoppingBag className="w-4 h-4 text-[var(--color-primary)]" />
-                              Cart & Saved Items
+                              <ShoppingBag weight="light" className="w-4 h-4 text-[var(--color-primary)]" />
+                              Cart &amp; Saved Items
                             </span>
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--color-primary)] text-black">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--color-primary)] text-black tabular-nums">
                               {itemsCount}
                             </span>
                           </Link>
                         </div>
 
-                        {/* Sign Out Button */}
-                        <div className="pt-2 border-t border-[var(--color-border)]">
+                        <div className="pt-2 border-t border-white/10">
                           <button
                             type="button"
+                            role="menuitem"
                             onClick={handleSignOut}
-                            className="w-full flex items-center justify-center gap-2 py-2 text-xs font-bold uppercase tracking-wider text-red-400 hover:text-red-300 hover:bg-red-950/30 rounded-lg transition-colors"
+                            className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-bold uppercase tracking-wider text-red-400 hover:text-red-300 hover:bg-red-950/30 rounded-full transition-colors"
                           >
-                            <LogOut className="w-4 h-4" />
+                            <SignOut weight="light" className="w-4 h-4" />
                             Sign Out
                           </button>
                         </div>
                       </div>
                     ) : (
                       <div>
-                        {/* Guest Header */}
-                        <div className="text-center pb-3 border-b border-[var(--color-border)]">
-                          <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--color-primary)]/10 border border-[var(--color-border-gold)] text-[var(--color-primary)] mb-2">
-                            <Sparkles className="w-4 h-4" />
+                        <div className="text-center pb-3 border-b border-white/10">
+                          <div className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--color-primary)]/10 ring-1 ring-[rgba(223,183,108,0.3)] text-[var(--color-primary)] mb-2">
+                            <Sparkle weight="light" className="w-4 h-4" />
                           </div>
-                          <h4 className="font-serif text-sm font-bold text-white">Welcome to Himroots</h4>
-                          <p className="text-[11px] text-gray-400 mt-0.5">
-                            Sign in to track orders, manage saved addresses, and access member benefits.
+                          <h3 className="font-serif text-sm font-bold text-white">Welcome to Himroots</h3>
+                          <p className="text-xs text-[#b2a290] mt-0.5">
+                            Sign in to track orders, manage addresses, and access member benefits.
                           </p>
                         </div>
 
-                        {/* Action Buttons */}
                         <div className="pt-3 space-y-2">
                           <Link
                             to="/account/login?mode=signin"
+                            role="menuitem"
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="w-full h-10 bg-gold-gradient text-black font-bold uppercase tracking-wider text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition-opacity"
+                            className="group w-full h-10 bg-gold-gradient text-black font-bold uppercase tracking-wider text-xs rounded-full flex items-center justify-between pl-5 pr-2 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
                           >
-                            Sign In <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                            <span>Sign In</span>
+                            <span className="w-7 h-7 rounded-full bg-black/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+                              <ArrowUpRight weight="light" className="w-3.5 h-3.5 text-black" />
+                            </span>
                           </Link>
 
                           <Link
                             to="/account/login?mode=signup"
+                            role="menuitem"
                             onClick={() => setIsUserMenuOpen(false)}
-                            className="w-full h-9 bg-black border border-[var(--color-border-gold)] text-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 font-bold uppercase tracking-wider text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors"
+                            className="w-full h-10 bg-white/[0.04] ring-1 ring-white/15 text-[var(--color-primary)] hover:bg-white/[0.08] font-bold uppercase tracking-wider text-xs rounded-full flex items-center justify-center transition-colors"
                           >
                             Create Account
                           </Link>
                         </div>
 
-                        {/* Guest Benefits */}
-                        <div className="pt-3 mt-3 border-t border-[var(--color-border)]/60 text-[10px] text-gray-400 space-y-1">
+                        <div className="pt-3 mt-3 border-t border-white/10 text-[11px] text-[#b2a290] space-y-1.5">
                           <div className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-                            <span>Track live order delivery & invoices</span>
+                            <CheckCircle weight="light" className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                            <span>Track live order delivery &amp; invoices</span>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+                            <CheckCircle weight="light" className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
                             <span>Save delivery addresses for fast checkout</span>
                           </div>
                         </div>
@@ -315,121 +311,144 @@ export function Navbar() {
               </div>
 
               {/* Cart */}
-              <Link 
-                to="/cart" 
-                aria-label="Shopping Cart"
-                className="relative text-gray-300 hover:text-[var(--color-primary)] p-1.5 sm:p-2 rounded-full hover:bg-[var(--color-secondary)] transition-colors"
+              <Link
+                to="/cart"
+                aria-label={itemsCount > 0 ? `Shopping Cart (${itemsCount} items)` : "Shopping Cart"}
+                className="relative w-10 h-10 flex items-center justify-center text-[#e4dcd1] hover:text-[var(--color-primary)] rounded-full hover:bg-white/[0.06] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <ShoppingBag weight="light" className="w-5 h-5" />
                 {itemsCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[var(--color-primary)] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-md">
+                  <span className="absolute top-0.5 right-0.5 bg-[var(--color-primary)] text-black text-[11px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center tabular-nums">
                     {itemsCount}
                   </span>
                 )}
               </Link>
-              
-              {/* Mobile Menu Toggle */}
-              <button 
-                className="md:hidden text-gray-300 hover:text-[var(--color-primary)] p-1.5 rounded-md"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+
+              {/* Morphing Hamburger Button */}
+              <button
+                type="button"
+                className="md:hidden relative w-10 h-10 flex items-center justify-center text-[#e4dcd1] hover:text-[var(--color-primary)] rounded-full hover:bg-white/[0.06]"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
               >
-                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                <span className="sr-only">{isMobileMenuOpen ? "Close menu" : "Open menu"}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute w-5 h-[1.5px] bg-current rounded-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    isMobileMenuOpen ? "translate-y-0 rotate-45" : "-translate-y-[4px] rotate-0"
+                  }`}
+                />
+                <span
+                  aria-hidden="true"
+                  className={`absolute w-5 h-[1.5px] bg-current rounded-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    isMobileMenuOpen ? "translate-y-0 -rotate-45" : "translate-y-[4px] rotate-0"
+                  }`}
+                />
               </button>
             </div>
-
           </div>
         </div>
+      </header>
 
-        {/* Mobile Menu Drawer */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-black border-t border-[var(--color-border)] px-6 py-6 flex flex-col gap-6 shadow-2xl max-h-[calc(100dvh-80px)] overflow-y-auto">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-base font-medium uppercase tracking-[0.2em] py-2 border-b border-[var(--color-border)]/50 ${
-                      isActive ? "text-[var(--color-primary)] font-bold" : "text-gray-200 hover:text-[var(--color-primary)]"
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                );
-              })}
+      {/* Full-Screen Staggered Glass Mobile Drawer */}
+      <div
+        id="mobile-nav-drawer"
+        aria-hidden={!isMobileMenuOpen}
+        className={`md:hidden fixed inset-0 z-40 bg-black/88 backdrop-blur-3xl flex flex-col justify-between px-6 pt-28 pb-10 overflow-y-auto transition-[opacity,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        }`}
+      >
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+          {navLinks.map((link, idx) => {
+            const isActive = location.pathname === link.path;
+            return (
+              <div key={link.path} className="overflow-hidden border-b border-white/10">
+                <Link
+                  to={link.path}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  style={{ transitionDelay: isMobileMenuOpen ? `${75 + idx * 45}ms` : "0ms" }}
+                  className={`flex items-center justify-between py-4 text-xl font-serif transition-[transform,opacity,color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    isMobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                  } ${
+                    isActive ? "text-[var(--color-primary)] font-bold" : "text-[#f6f1ea] hover:text-[var(--color-primary)]"
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  <ArrowUpRight weight="light" className="w-5 h-5 text-[var(--color-primary)]" />
+                </Link>
+              </div>
+            );
+          })}
 
-              {/* Mobile Account Links */}
-              {user ? (
-                <div className="pt-2 border-t border-[var(--color-border)]/50 space-y-2">
-                  <div className="flex items-center justify-between py-1 text-xs text-gray-400">
-                    <span className="font-semibold text-white uppercase tracking-wider">{profile?.full_name || "My Account"}</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)] border border-[var(--color-primary)]/30">
-                      Active
-                    </span>
-                  </div>
+          <div
+            style={{ transitionDelay: isMobileMenuOpen ? "320ms" : "0ms" }}
+            className={`pt-4 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              isMobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+          >
+            {user ? (
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center justify-between text-xs text-[#b2a290]">
+                  <span className="font-semibold text-white uppercase tracking-wider">{profile?.full_name || "My Account"}</span>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)]">
+                    Active
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
                   <Link
                     to="/account?tab=orders"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-sm uppercase tracking-[0.15em] text-gray-300 hover:text-[var(--color-primary)] py-1.5"
+                    className="py-2.5 px-4 rounded-full bg-white/[0.04] ring-1 ring-white/10 text-xs uppercase tracking-wider text-[#e4dcd1] text-center"
                   >
-                    • My Orders
-                  </Link>
-                  <Link
-                    to="/account?tab=addresses"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-sm uppercase tracking-[0.15em] text-gray-300 hover:text-[var(--color-primary)] py-1.5"
-                  >
-                    • Saved Addresses
+                    My Orders
                   </Link>
                   <Link
                     to="/account?tab=profile"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-sm uppercase tracking-[0.15em] text-gray-300 hover:text-[var(--color-primary)] py-1.5"
+                    className="py-2.5 px-4 rounded-full bg-white/[0.04] ring-1 ring-white/10 text-xs uppercase tracking-wider text-[#e4dcd1] text-center"
                   >
-                    • Profile Settings
+                    Account Info
                   </Link>
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    className="text-left w-full text-sm uppercase tracking-[0.15em] text-red-400 hover:text-red-300 py-1.5"
-                  >
-                    • Sign Out
-                  </button>
                 </div>
-              ) : (
-                <Link
-                  to="/account/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-base font-medium uppercase tracking-[0.2em] py-2 border-b border-[var(--color-border)]/50 flex items-center justify-between ${
-                    location.pathname.startsWith("/account")
-                      ? "text-[var(--color-primary)] font-bold"
-                      : "text-gray-200 hover:text-[var(--color-primary)]"
-                  }`}
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="w-full py-2.5 text-xs uppercase tracking-wider text-red-400 hover:text-red-300"
                 >
-                  <span>Sign In / Register</span>
-                </Link>
-              )}
-            </div>
-
-            {/* Mobile Social Link */}
-            <div className="pt-2 flex items-center justify-between text-xs text-gray-400">
-              <a
-                href="https://www.instagram.com/himroots.wellness/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-gray-300 hover:text-[var(--color-primary)] transition-colors py-2"
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/account/login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="inline-flex items-center justify-between w-full rounded-full bg-gold-gradient text-black font-bold uppercase text-xs tracking-widest pl-6 pr-2 py-2.5 mt-2"
               >
-                <InstagramIcon className="w-5 h-5 flex-shrink-0" />
-                <span className="tracking-wider">@himroots.wellness</span>
-              </a>
-              <span className="text-[10px] uppercase tracking-widest text-[var(--color-muted-foreground)]">HimRoots Wellness</span>
-            </div>
+                <span>Sign In / Register</span>
+                <span className="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center">
+                  <ArrowUpRight weight="light" className="w-4 h-4 text-black" />
+                </span>
+              </Link>
+            )}
           </div>
-        )}
-      </header>
+        </nav>
+
+        <div className="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#b2a290]">
+          <a
+            href="https://www.instagram.com/himroots.wellness/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-[#e4dcd1] hover:text-[var(--color-primary)] py-1"
+          >
+            <InstagramIcon className="w-4 h-4" />
+            <span>@himroots.wellness</span>
+          </a>
+          <span className="text-[11px] uppercase tracking-widest text-[var(--color-muted-foreground)]">12,000+ Ft</span>
+        </div>
+      </div>
     </>
   );
 }

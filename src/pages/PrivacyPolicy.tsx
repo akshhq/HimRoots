@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Lock, ShieldCheck, Database, Eye, Mail } from "lucide-react";
+import {
+  ArrowLeft,
+  Lock,
+  ShieldCheck,
+  Database,
+  Eye,
+  Envelope as Mail,
+} from "@phosphor-icons/react";
 import { SEO } from "@/components/common/SEO";
 
 export default function PrivacyPolicy() {
@@ -23,14 +30,10 @@ export default function PrivacyPolicy() {
 
           {/* Header */}
           <header className="mb-10 sm:mb-14">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Data Protection & Privacy
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
-              Privacy <span className="text-gold-gradient">Policy</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-3">
+              Privacy <span className="text-[var(--color-primary)]">Policy</span>
             </h1>
-            <div className="w-16 h-1 bg-gold-gradient mb-6" />
-            <p className="text-gray-400 text-xs sm:text-sm">
+            <p className="text-[#b2a290] text-xs sm:text-sm">
               Last updated: September 2026 • Applies to customer data collected on himroots.in
             </p>
           </header>

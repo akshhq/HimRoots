@@ -77,12 +77,16 @@ export async function getVerifiedProductsByIds(
 ): Promise<Map<string, Product>> {
   const productMap = new Map<string, Product>();
 
-  if (supabaseAdmin && ids.length > 0) {
+  const isPack2Request = (id: string) => id.endsWith('-pack2');
+  const stripPack2 = (id: string) => (isPack2Request(id) ? id.slice(0, -6) : id);
+  const baseIds = Array.from(new Set(ids.map(stripPack2)));
+
+  if (supabaseAdmin && baseIds.length > 0) {
     try {
       const { data, error } = await supabaseAdmin
         .from('products')
         .select('*')
-        .in('id', ids);
+        .in('id', baseIds);
 
       if (!error && data && data.length > 0) {
         for (const row of data as unknown as ProductRow[]) {
@@ -94,10 +98,11 @@ export async function getVerifiedProductsByIds(
     }
   }
 
-  // Fill any remaining from fallback
+  // Fill any remaining from fallback and synthesize pack-2 variants server-side
   for (const id of ids) {
-    if (!productMap.has(id)) {
-      const normalizedId = id === 'sea-buckthorn-juice' ? 'sea-buckthorn-pulp' : id;
+    const baseId = stripPack2(id);
+    if (!productMap.has(baseId)) {
+      const normalizedId = baseId === 'sea-buckthorn-juice' ? 'sea-buckthorn-pulp' : baseId;
       const fallback = fallbackProducts.find(
         (p) =>
           p.id === normalizedId ||
@@ -106,7 +111,24 @@ export async function getVerifiedProductsByIds(
           (normalizedId === 'prod_sea_buckthorn_oil_capsules' && (p.id === 'prod_002' || p.slug === 'sea-buckthorn-capsules'))
       );
       if (fallback) {
-        productMap.set(id, fallback);
+        productMap.set(baseId, fallback);
+      }
+    }
+
+    if (isPack2Request(id) && !productMap.has(id)) {
+      const base = productMap.get(baseId);
+      if (base) {
+        const isJuiceBase = base.id === 'prod_001' || base.slug.includes('pulp');
+        const pack2Price = isJuiceBase ? base.price * 2 : Math.round(base.price * 2 * 0.9);
+        productMap.set(id, {
+          ...base,
+          id,
+          name: `${base.name} (Pack of 2)`,
+          price: pack2Price,
+          originalPrice: base.originalPrice ? base.originalPrice * 2 : undefined,
+          volume: `2 x ${base.volume}`,
+          stock: Math.floor(base.stock / 2),
+        });
       }
     }
   }
@@ -122,7 +144,10 @@ export async function decrementProductStock(
 ): Promise<void> {
   for (const item of items) {
     if (!item.productId || item.quantity <= 0) continue;
-    const targetId = item.productId === 'sea-buckthorn-juice' ? 'sea-buckthorn-pulp' : item.productId;
+    const isPack2 = item.productId.endsWith('-pack2');
+    const rawId = isPack2 ? item.productId.slice(0, -6) : item.productId;
+    const unitsToDecrement = isPack2 ? item.quantity * 2 : item.quantity;
+    const targetId = rawId === 'sea-buckthorn-juice' ? 'sea-buckthorn-pulp' : rawId;
 
     // 1. Decrement in Supabase if configured
     if (supabaseAdmin) {
@@ -135,7 +160,7 @@ export async function decrementProductStock(
 
         if (prod) {
           const currentStock = typeof prod.stock_quantity === 'number' ? prod.stock_quantity : 50;
-          const newStock = Math.max(0, currentStock - item.quantity);
+          const newStock = Math.max(0, currentStock - unitsToDecrement);
           const newStatus = newStock === 0 ? 'out_of_stock' : newStock <= 10 ? 'low_stock' : 'in_stock';
 
           await (supabaseAdmin as any)
@@ -160,7 +185,7 @@ export async function decrementProductStock(
         (targetId === 'prod_sea_buckthorn_oil_capsules' && p.id === 'prod_002')
     );
     if (fallback && typeof fallback.stock === 'number') {
-      fallback.stock = Math.max(0, fallback.stock - item.quantity);
+      fallback.stock = Math.max(0, fallback.stock - unitsToDecrement);
     }
   }
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
@@ -6,22 +6,28 @@ import { addressService } from "@/services/addressService";
 import { userOrderService, type UserOrderWithItems } from "@/services/userOrderService";
 import type { AddressRow, AddressInsert } from "@/types/database.types";
 import { Button } from "@/components/ui/Button";
+import { BezelCard } from "@/components/ui/BezelCard";
+import {
+  DashboardSkeleton,
+  OrdersListSkeleton,
+  AddressesGridSkeleton,
+} from "@/components/ui/Skeleton";
 import { SEO } from "@/components/common/SEO";
 import {
   User as UserIcon,
   Package,
   MapPin,
   ShoppingBag,
-  LogOut,
+  SignOut as LogOut,
   Plus,
-  Trash2,
-  Edit2,
-  CheckCircle2,
-  AlertCircle,
+  Trash as Trash2,
+  PencilSimple as Edit2,
+  CheckCircle as CheckCircle2,
+  WarningCircle as AlertCircle,
   FileText,
   X,
-  Sparkles
-} from "lucide-react";
+  Sparkle as Sparkles,
+} from "@phosphor-icons/react";
 
 export default function Account() {
   const navigate = useNavigate();
@@ -64,6 +70,7 @@ export default function Account() {
   });
 
   // Profile form state: local user edits override profile from store
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [editedName, setEditedName] = useState<string | null>(null);
   const [editedPhone, setEditedPhone] = useState<string | null>(null);
   const profileName = editedName ?? (profile?.full_name || user?.user_metadata?.full_name || "");
@@ -180,12 +187,42 @@ export default function Account() {
   };
 
   const handleDeleteAddress = async (addressId: string) => {
-    if (!confirm("Are you sure you want to remove this address?")) return;
     const res = await addressService.deleteUserAddress(addressId);
     if (res.success) {
       setAddresses((prev) => prev.filter((a) => a.id !== addressId));
+      setConfirmDeleteId(null);
     }
   };
+
+  const addressDialogRef = useRef<HTMLDivElement>(null);
+  const receiptDialogRef = useRef<HTMLDivElement>(null);
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const isDialogOpen = showAddressModal || Boolean(selectedReceiptOrder);
+    if (isDialogOpen) {
+      lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+      if (showAddressModal) {
+        addressDialogRef.current?.focus();
+      } else if (selectedReceiptOrder) {
+        receiptDialogRef.current?.focus();
+      }
+    } else if (lastFocusedElementRef.current) {
+      lastFocusedElementRef.current.focus();
+      lastFocusedElementRef.current = null;
+    }
+  }, [showAddressModal, selectedReceiptOrder]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowAddressModal(false);
+        setSelectedReceiptOrder(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const handleSetDefaultAddress = async (addressId: string) => {
     if (!user) return;
@@ -202,8 +239,8 @@ export default function Account() {
 
   if (authLoading || !user) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
+      <div className="ui-technical bg-[var(--color-background)] min-h-[100dvh]">
+        <DashboardSkeleton />
       </div>
     );
   }
@@ -221,11 +258,12 @@ export default function Account() {
         noindex={true}
       />
 
-      <div className="py-10 sm:py-16 md:py-20 bg-[var(--color-background)] min-h-[90vh]">
+      <div className="ui-technical py-12 sm:py-16 md:py-20 bg-[var(--color-background)] min-h-[100dvh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           {/* Header Banner */}
-          <div className="bg-[#0a0a0a] border border-[var(--color-border-gold)] rounded-2xl p-6 sm:p-8 mb-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 gold-glow-sm">
+          <BezelCard variant="gold" className="mb-8">
+            <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#1a1a1a] to-black border border-[var(--color-border-gold)] flex items-center justify-center text-[var(--color-primary)] font-serif text-2xl sm:text-3xl font-bold shadow-lg">
                 {(profile?.full_name || user.email || "H").charAt(0).toUpperCase()}
@@ -235,12 +273,12 @@ export default function Account() {
                   <h1 className="font-serif text-xl sm:text-2xl font-bold text-white">
                     {profile?.full_name || "Himroots Patron"}
                   </h1>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)] border border-[var(--color-primary)]/30">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--color-primary)]/15 text-[var(--color-primary)] border border-[var(--color-primary)]/30">
                     Verified
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-400 mt-0.5">{user.email}</p>
-                <p className="text-[11px] text-gray-500 mt-1">
+                <p className="text-xs sm:text-sm text-[#c7baa9] mt-0.5">{user.email}</p>
+                <p className="text-[11px] text-[#b2a290] mt-1">
                   Patron since {memberSince} • Encrypted Supabase Profile
                 </p>
               </div>
@@ -252,99 +290,115 @@ export default function Account() {
                 variant="outline"
                 size="sm"
                 onClick={handleSignOut}
-                className="text-xs uppercase tracking-wider text-gray-400 hover:text-white border-[var(--color-border)] hover:border-red-500/50 hover:bg-red-950/20"
+                className="text-xs uppercase tracking-wider text-gray-300 hover:text-white rounded-full"
               >
                 <LogOut className="w-3.5 h-3.5 mr-1.5" /> Sign Out
               </Button>
             </div>
-          </div>
+            </div>
+          </BezelCard>
 
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+          {/* Hairline Divided Metrics Strip (Visual Density Dashboard Hardening — Anti-Card Overuse) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-white/[0.08] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] mb-10">
             <button
+              type="button"
               onClick={() => setActiveTab("orders")}
-              className="bg-[#0a0a0a] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-4 rounded-xl text-left transition-all"
+              className="py-5 sm:px-6 first:sm:pl-0 text-left hover:bg-white/[0.02] transition-colors"
             >
-              <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
+              <div className="flex items-center justify-between text-xs text-[#b2a290] uppercase tracking-wider mb-1">
                 <span>Orders</span>
-                <Package className="w-4 h-4 text-[var(--color-primary)]" />
+                <Package className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
               </div>
-              <div className="text-xl sm:text-2xl font-serif font-bold text-white">
+              <div className="text-2xl font-mono font-bold text-white tabular-nums">
                 {orders.length}
               </div>
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("addresses")}
-              className="bg-[#0a0a0a] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-4 rounded-xl text-left transition-all"
+              className="py-5 sm:px-6 text-left hover:bg-white/[0.02] transition-colors"
             >
-              <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
+              <div className="flex items-center justify-between text-xs text-[#b2a290] uppercase tracking-wider mb-1">
                 <span>Addresses</span>
-                <MapPin className="w-4 h-4 text-[var(--color-primary)]" />
+                <MapPin className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
               </div>
-              <div className="text-xl sm:text-2xl font-serif font-bold text-white">
+              <div className="text-2xl font-mono font-bold text-white tabular-nums">
                 {addresses.length}
               </div>
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("cart")}
-              className="bg-[#0a0a0a] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] p-4 rounded-xl text-left transition-all"
+              className="py-5 sm:px-6 last:sm:pr-0 text-left hover:bg-white/[0.02] transition-colors"
             >
-              <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
+              <div className="flex items-center justify-between text-xs text-[#b2a290] uppercase tracking-wider mb-1">
                 <span>Cart Items</span>
-                <ShoppingBag className="w-4 h-4 text-[var(--color-primary)]" />
+                <ShoppingBag className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
               </div>
-              <div className="text-xl sm:text-2xl font-serif font-bold text-gold-gradient">
+              <div className="text-2xl font-mono font-bold text-[var(--color-primary)] tabular-nums">
                 {cartItems.reduce((acc, i) => acc + i.quantity, 0)}
               </div>
             </button>
           </div>
 
           {/* Dashboard Navigation Tabs */}
-          <div className="flex items-center border-b border-[var(--color-border)] mb-8 overflow-x-auto">
+          <div role="tablist" aria-label="Account sections" className="flex items-center border-b border-[var(--color-border)] mb-8 overflow-x-auto">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "orders"}
               onClick={() => setActiveTab("orders")}
-              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-all shrink-0 ${
+              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-colors shrink-0 ${
                 activeTab === "orders"
                   ? "border-[var(--color-primary)] text-[var(--color-primary)]"
-                  : "border-transparent text-gray-400 hover:text-white"
+                  : "border-transparent text-[#b2a290] hover:text-white"
               }`}
             >
-              <Package className="w-4 h-4" /> Order History ({orders.length})
+              <Package className="w-4 h-4" aria-hidden="true" /> Order History ({orders.length})
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "addresses"}
               onClick={() => setActiveTab("addresses")}
-              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-all shrink-0 ${
+              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-colors shrink-0 ${
                 activeTab === "addresses"
                   ? "border-[var(--color-primary)] text-[var(--color-primary)]"
-                  : "border-transparent text-gray-400 hover:text-white"
+                  : "border-transparent text-[#b2a290] hover:text-white"
               }`}
             >
-              <MapPin className="w-4 h-4" /> Saved Addresses ({addresses.length})
+              <MapPin className="w-4 h-4" aria-hidden="true" /> Saved Addresses ({addresses.length})
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "profile"}
               onClick={() => setActiveTab("profile")}
-              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-all shrink-0 ${
+              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-colors shrink-0 ${
                 activeTab === "profile"
                   ? "border-[var(--color-primary)] text-[var(--color-primary)]"
-                  : "border-transparent text-gray-400 hover:text-white"
+                  : "border-transparent text-[#b2a290] hover:text-white"
               }`}
             >
-              <UserIcon className="w-4 h-4" /> Account Info
+              <UserIcon className="w-4 h-4" aria-hidden="true" /> Account Info
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "cart"}
               onClick={() => setActiveTab("cart")}
-              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-all shrink-0 ${
+              className={`flex items-center gap-2 py-3 px-4 sm:px-6 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 transition-colors shrink-0 ${
                 activeTab === "cart"
                   ? "border-[var(--color-primary)] text-[var(--color-primary)]"
-                  : "border-transparent text-gray-400 hover:text-white"
+                  : "border-transparent text-[#b2a290] hover:text-white"
               }`}
             >
-              <ShoppingBag className="w-4 h-4" /> Synced Cart
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" /> Synced Cart
             </button>
           </div>
 
@@ -352,17 +406,14 @@ export default function Account() {
           {activeTab === "orders" && (
             <div className="space-y-6">
               {loadingOrders ? (
-                <div className="py-16 text-center text-gray-400 flex flex-col items-center justify-center gap-3">
-                  <div className="w-6 h-6 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
-                  <p className="text-xs uppercase tracking-wider">Retrieving authenticated orders...</p>
-                </div>
+                <OrdersListSkeleton />
               ) : orders.length === 0 ? (
                 <div className="bg-[#0a0a0a] border border-[var(--color-border)] rounded-2xl p-8 sm:p-12 text-center max-w-lg mx-auto">
                   <div className="w-14 h-14 rounded-full bg-[var(--color-secondary)] text-[var(--color-primary)] mx-auto flex items-center justify-center mb-4">
                     <Package className="w-7 h-7" />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-white mb-2">No Orders Placed Yet</h3>
-                  <p className="text-xs sm:text-sm text-gray-400 mb-6">
+                  <h2 className="font-serif text-lg font-bold text-white mb-2">No Orders Placed Yet</h2>
+                  <p className="text-xs sm:text-sm text-[#b2a290] mb-6">
                     Your wild-harvested Himalayan wellness journey begins here. Experience authentic sea buckthorn pulp and berry oils.
                   </p>
                   <Button asChild className="bg-gold-gradient text-black font-bold uppercase tracking-wider text-xs">
@@ -390,9 +441,9 @@ export default function Account() {
                               <span className="font-serif font-bold text-white text-sm sm:text-base">
                                 {order.order_number}
                               </span>
-                              <span className="text-xs text-gray-500">• {orderDate}</span>
+                              <span className="text-xs text-[#b2a290]">• {orderDate}</span>
                             </div>
-                            <p className="text-[11px] text-gray-400 mt-0.5">
+                            <p className="text-[11px] text-[#b2a290] mt-0.5">
                               Shipping to {order.city}, {order.state}
                             </p>
                           </div>
@@ -400,7 +451,7 @@ export default function Account() {
                           <div className="flex items-center gap-2">
                             {/* Payment Status Pill */}
                             <span
-                              className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                              className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
                                 order.payment_status === "paid"
                                   ? "bg-emerald-950/60 text-emerald-400 border border-emerald-500/40"
                                   : order.payment_status === "failed"
@@ -412,7 +463,7 @@ export default function Account() {
                             </span>
 
                             {/* Order Fulfillment Status */}
-                            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary-light)] border border-[var(--color-primary)]/30">
+                            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary-light)] border border-[var(--color-primary)]/30">
                               Status: {order.order_status}
                             </span>
                           </div>
@@ -432,21 +483,21 @@ export default function Account() {
                                     <span className="text-gray-400 ml-2">x {item.quantity}</span>
                                   </div>
                                 </div>
-                                <span className="text-gray-300 font-semibold">
+                                <span className="text-gray-300 font-semibold tabular-nums">
                                   ₹{Number(item.subtotal).toLocaleString("en-IN")}
                                 </span>
                               </div>
                             ))
                           ) : (
-                            <p className="text-xs text-gray-500">Item details secured on transaction record.</p>
+                            <p className="text-xs text-[#b2a290]">Item details secured on transaction record.</p>
                           )}
                         </div>
 
                         {/* Bottom Total & Receipt Action */}
                         <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]/60 text-xs sm:text-sm">
                           <div className="flex items-baseline gap-2">
-                            <span className="text-gray-400">Total Paid:</span>
-                            <span className="font-bold text-gold-gradient text-base sm:text-lg">
+                            <span className="text-[#b2a290]">Total Paid:</span>
+                            <span className="font-bold text-[var(--color-primary)] text-base sm:text-lg tabular-nums">
                               ₹{Number(order.total).toLocaleString("en-IN")}
                             </span>
                           </div>
@@ -474,8 +525,8 @@ export default function Account() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-white">Delivery Destinations</h3>
-                  <p className="text-xs text-gray-400">
+                  <h2 className="font-serif text-lg font-bold text-white">Delivery Destinations</h2>
+                  <p className="text-xs text-[#b2a290]">
                     Saved shipping destinations used for quick 1-click checkout.
                   </p>
                 </div>
@@ -488,15 +539,12 @@ export default function Account() {
               </div>
 
               {loadingAddresses ? (
-                <div className="py-16 text-center text-gray-400 flex flex-col items-center justify-center gap-3">
-                  <div className="w-6 h-6 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
-                  <p className="text-xs uppercase tracking-wider">Loading saved addresses...</p>
-                </div>
+                <AddressesGridSkeleton />
               ) : addresses.length === 0 ? (
                 <div className="bg-[#0a0a0a] border border-[var(--color-border)] rounded-2xl p-8 sm:p-12 text-center max-w-lg mx-auto">
                   <MapPin className="w-10 h-10 text-[var(--color-primary)] mx-auto mb-3 opacity-80" />
-                  <h4 className="font-serif text-base font-bold text-white mb-2">No Saved Addresses</h4>
-                  <p className="text-xs text-gray-400 mb-6">
+                  <h3 className="font-serif text-base font-bold text-white mb-2">No Saved Addresses</h3>
+                  <p className="text-xs text-[#b2a290] mb-6">
                     Add your home or office address to expedite your orders and delivery coordination.
                   </p>
                   <Button
@@ -523,7 +571,7 @@ export default function Account() {
                             {address.label}
                           </span>
                           {address.is_default && (
-                            <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/40">
+                            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/40">
                               DEFAULT
                             </span>
                           )}
@@ -531,24 +579,45 @@ export default function Account() {
 
                         <div className="flex items-center gap-1.5">
                           <button
+                            type="button"
                             onClick={() => handleOpenAddressModal(address)}
-                            className="p-1.5 text-gray-400 hover:text-white rounded hover:bg-white/5"
-                            title="Edit Address"
+                            className="w-9 h-9 flex items-center justify-center text-[#b2a290] hover:text-white rounded-lg hover:bg-white/5"
+                            aria-label={`Edit ${address.label} address`}
                           >
-                            <Edit2 className="w-3.5 h-3.5" />
+                            <Edit2 className="w-4 h-4" aria-hidden="true" />
                           </button>
-                          <button
-                            onClick={() => handleDeleteAddress(address.id)}
-                            className="p-1.5 text-gray-400 hover:text-red-400 rounded hover:bg-red-950/20"
-                            title="Delete Address"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          {confirmDeleteId === address.id ? (
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteAddress(address.id)}
+                                className="px-2.5 py-1.5 text-[11px] font-bold uppercase bg-red-600 hover:bg-red-500 text-white rounded-lg"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="px-2.5 py-1.5 text-[11px] font-semibold text-[#b2a290] hover:text-white rounded-lg border border-[var(--color-border)]"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(address.id)}
+                              className="w-9 h-9 flex items-center justify-center text-[#b2a290] hover:text-red-400 rounded-lg hover:bg-red-950/20"
+                              aria-label={`Delete ${address.label} address`}
+                            >
+                              <Trash2 className="w-4 h-4" aria-hidden="true" />
+                            </button>
+                          )}
                         </div>
                       </div>
 
-                      <h4 className="text-sm font-bold text-white mb-1">{address.name}</h4>
-                      <p className="text-xs text-gray-400 mb-2">{address.phone}</p>
+                      <h3 className="text-sm font-bold text-white mb-1">{address.name}</h3>
+                      <p className="text-xs text-[#b2a290] mb-2 tabular-nums">{address.phone}</p>
                       
                       <div className="text-xs text-gray-300 leading-relaxed mb-4">
                         <p>{address.address_line1}</p>
@@ -577,13 +646,14 @@ export default function Account() {
           {/* TAB 3: ACCOUNT & PROFILE INFO */}
           {activeTab === "profile" && (
             <div className="max-w-2xl bg-[#0a0a0a] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 shadow-xl">
-              <h3 className="font-serif text-lg font-bold text-white mb-1">Personal Profile Details</h3>
-              <p className="text-xs text-gray-400 mb-6">
+              <h2 className="font-serif text-lg font-bold text-white mb-1">Personal Profile Details</h2>
+              <p className="text-xs text-[#b2a290] mb-6">
                 Update your contact information linked to your orders and invoices.
               </p>
 
               {profileStatus && (
                 <div
+                  role={profileStatus.type === "error" ? "alert" : "status"}
                   className={`mb-6 p-3.5 rounded-lg flex items-center gap-3 text-xs sm:text-sm ${
                     profileStatus.type === "success"
                       ? "bg-emerald-950/40 border border-emerald-500/50 text-emerald-200"
@@ -591,9 +661,9 @@ export default function Account() {
                   }`}
                 >
                   {profileStatus.type === "success" ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0" aria-hidden="true" />
                   )}
                   <span>{profileStatus.message}</span>
                 </div>
@@ -601,12 +671,14 @@ export default function Account() {
 
               <form onSubmit={handleSaveProfile} className="space-y-5">
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
+                  <label htmlFor="profile-full-name" className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
                     Full Name
                   </label>
                   <input
+                    id="profile-full-name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={profileName}
                     onChange={(e) => setEditedName(e.target.value)}
                     className="w-full bg-black border border-[var(--color-border)] focus:border-[var(--color-primary)] text-white text-sm px-4 py-2.5 rounded-lg focus:outline-none transition-colors"
@@ -614,11 +686,13 @@ export default function Account() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
+                  <label htmlFor="profile-phone" className="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">
                     Phone Number
                   </label>
                   <input
+                    id="profile-phone"
                     type="tel"
+                    autoComplete="tel"
                     value={profilePhone}
                     onChange={(e) => setEditedPhone(e.target.value)}
                     placeholder="+91 98765 43210"
@@ -627,16 +701,17 @@ export default function Account() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider">
+                  <label htmlFor="profile-email" className="block text-xs font-medium text-[#b2a290] mb-1.5 uppercase tracking-wider">
                     Email Address (Account Identifier)
                   </label>
                   <input
+                    id="profile-email"
                     type="email"
                     disabled
                     value={user.email || ""}
-                    className="w-full bg-black/50 border border-[var(--color-border)] text-gray-400 text-sm px-4 py-2.5 rounded-lg cursor-not-allowed"
+                    className="w-full bg-black/50 border border-[var(--color-border)] text-[#b2a290] text-sm px-4 py-2.5 rounded-lg cursor-not-allowed"
                   />
-                  <span className="text-[11px] text-gray-500 mt-1 block">
+                  <span className="text-[11px] text-[#b2a290] mt-1 block">
                     Email address is securely authenticated with Supabase.
                   </span>
                 </div>
@@ -659,14 +734,14 @@ export default function Account() {
             <div className="max-w-3xl bg-[#0a0a0a] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 shadow-xl">
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--color-border)]">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-white">Active Synced Cart</h3>
-                  <p className="text-xs text-gray-400">
+                  <h2 className="font-serif text-lg font-bold text-white">Active Synced Cart</h2>
+                  <p className="text-xs text-[#b2a290]">
                     This cart is synced to your Supabase account across all devices.
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-gray-400 block">Subtotal</span>
-                  <span className="text-lg font-serif font-black text-gold-gradient">
+                  <span className="text-xs text-[#b2a290] block">Subtotal</span>
+                  <span className="text-lg font-serif font-bold text-[var(--color-primary)] tabular-nums">
                     ₹{subtotal.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -726,18 +801,29 @@ export default function Account() {
 
       {/* MODAL: ADD / EDIT ADDRESS */}
       {showAddressModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f0f0f] border border-[var(--color-border-gold)] rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="address-modal-title"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            ref={addressDialogRef}
+            tabIndex={-1}
+            className="bg-[#0f0f0f] border border-[var(--color-border-gold)] rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+          >
             <button
+              type="button"
               onClick={() => setShowAddressModal(false)}
-              className="absolute top-5 right-5 text-gray-400 hover:text-white"
+              aria-label="Close address dialog"
+              className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-lg text-[#b2a290] hover:text-white hover:bg-white/5"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <h3 className="font-serif text-xl font-bold text-white mb-2">
+            <h2 id="address-modal-title" className="font-serif text-xl font-bold text-white mb-2">
               {editingAddress ? "Edit Delivery Address" : "Add Delivery Address"}
-            </h3>
+            </h2>
             <p className="text-xs text-gray-400 mb-6">
               Saved destinations are encrypted and available across checkout sessions.
             </p>
@@ -762,12 +848,14 @@ export default function Account() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                  <label htmlFor="addr-name" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                     Recipient Name *
                   </label>
                   <input
+                    id="addr-name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={addressForm.name}
                     onChange={(e) => setAddressForm((prev) => ({ ...prev, name: e.target.value }))}
                     placeholder="Full name"
@@ -776,12 +864,14 @@ export default function Account() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                  <label htmlFor="addr-phone" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                     Phone Number *
                   </label>
                   <input
+                    id="addr-phone"
                     type="tel"
                     required
+                    autoComplete="tel"
                     value={addressForm.phone}
                     onChange={(e) => setAddressForm((prev) => ({ ...prev, phone: e.target.value }))}
                     placeholder="+91 98765 43210"
@@ -791,12 +881,14 @@ export default function Account() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                <label htmlFor="addr-line1" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                   Street Address (Line 1) *
                 </label>
                 <input
+                  id="addr-line1"
                   type="text"
                   required
+                  autoComplete="address-line1"
                   value={addressForm.address_line1}
                   onChange={(e) => setAddressForm((prev) => ({ ...prev, address_line1: e.target.value }))}
                   placeholder="House/Flat No., Building, Street"
@@ -805,11 +897,13 @@ export default function Account() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                <label htmlFor="addr-line2" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                   Landmark / Line 2 (Optional)
                 </label>
                 <input
+                  id="addr-line2"
                   type="text"
+                  autoComplete="address-line2"
                   value={addressForm.address_line2 || ""}
                   onChange={(e) => setAddressForm((prev) => ({ ...prev, address_line2: e.target.value }))}
                   placeholder="Near Mall Road, Opposite Post Office"
@@ -819,12 +913,14 @@ export default function Account() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                  <label htmlFor="addr-city" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                     City *
                   </label>
                   <input
+                    id="addr-city"
                     type="text"
                     required
+                    autoComplete="address-level2"
                     value={addressForm.city}
                     onChange={(e) => setAddressForm((prev) => ({ ...prev, city: e.target.value }))}
                     placeholder="Shimla"
@@ -833,12 +929,14 @@ export default function Account() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                  <label htmlFor="addr-state" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                     State *
                   </label>
                   <input
+                    id="addr-state"
                     type="text"
                     required
+                    autoComplete="address-level1"
                     value={addressForm.state}
                     onChange={(e) => setAddressForm((prev) => ({ ...prev, state: e.target.value }))}
                     placeholder="Himachal Pradesh"
@@ -847,12 +945,14 @@ export default function Account() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
+                  <label htmlFor="addr-pincode" className="block text-[11px] font-medium text-gray-300 mb-1 uppercase tracking-wider">
                     PIN Code *
                   </label>
                   <input
+                    id="addr-pincode"
                     type="text"
                     required
+                    autoComplete="postal-code"
                     value={addressForm.pincode}
                     onChange={(e) => setAddressForm((prev) => ({ ...prev, pincode: e.target.value }))}
                     placeholder="171001"
@@ -898,17 +998,28 @@ export default function Account() {
 
       {/* MODAL: ORDER RECEIPT */}
       {selectedReceiptOrder && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f0f0f] border border-[var(--color-border-gold)] rounded-2xl w-full max-w-xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="receipt-modal-title"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            ref={receiptDialogRef}
+            tabIndex={-1}
+            className="bg-[#0f0f0f] border border-[var(--color-border-gold)] rounded-2xl w-full max-w-xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+          >
             <button
+              type="button"
               onClick={() => setSelectedReceiptOrder(null)}
-              className="absolute top-5 right-5 text-gray-400 hover:text-white"
+              aria-label="Close receipt dialog"
+              className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-lg text-[#b2a290] hover:text-white hover:bg-white/5"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
             <div className="text-center pb-6 border-b border-[var(--color-border)]">
-              <h3 className="font-serif text-2xl font-bold text-gold-gradient">HIMROOTS</h3>
+              <h2 id="receipt-modal-title" className="font-serif text-2xl font-bold text-[var(--color-primary)]">HIMROOTS</h2>
               <p className="text-[11px] uppercase tracking-widest text-gray-400 mt-0.5">
                 High-Altitude Himalayan Botanicals
               </p>
@@ -920,13 +1031,13 @@ export default function Account() {
             <div className="py-4 space-y-4">
               <div className="grid grid-cols-2 text-xs gap-3">
                 <div>
-                  <span className="text-gray-500 uppercase tracking-wider block">Customer</span>
+                  <span className="text-[#b2a290] uppercase tracking-wider block">Customer</span>
                   <span className="text-white font-medium">{selectedReceiptOrder.customer_name}</span>
-                  <span className="text-gray-400 block">{selectedReceiptOrder.email}</span>
-                  <span className="text-gray-400 block">{selectedReceiptOrder.phone}</span>
+                  <span className="text-[#c7baa9] block">{selectedReceiptOrder.email}</span>
+                  <span className="text-[#c7baa9] block tabular-nums">{selectedReceiptOrder.phone}</span>
                 </div>
                 <div>
-                  <span className="text-gray-500 uppercase tracking-wider block">Delivering To</span>
+                  <span className="text-[#b2a290] uppercase tracking-wider block">Delivering To</span>
                   <span className="text-gray-300 block">{selectedReceiptOrder.shipping_address}</span>
                   <span className="text-gray-300 block">
                     {selectedReceiptOrder.city}, {selectedReceiptOrder.state} {selectedReceiptOrder.pincode}
@@ -937,15 +1048,15 @@ export default function Account() {
               {/* Items Table */}
               <div className="border border-[var(--color-border)] rounded-xl overflow-hidden">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-black/80 text-gray-400 uppercase tracking-wider">
+                  <thead className="bg-black/80 text-[#b2a290] uppercase tracking-wider">
                     <tr>
-                      <th className="py-2.5 px-3">Item</th>
-                      <th className="py-2.5 px-3 text-center">Qty</th>
-                      <th className="py-2.5 px-3 text-right">Price</th>
-                      <th className="py-2.5 px-3 text-right">Subtotal</th>
+                      <th scope="col" className="py-2.5 px-3">Item</th>
+                      <th scope="col" className="py-2.5 px-3 text-center">Qty</th>
+                      <th scope="col" className="py-2.5 px-3 text-right">Price</th>
+                      <th scope="col" className="py-2.5 px-3 text-right">Subtotal</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--color-border)] text-gray-200">
+                  <tbody className="divide-y divide-[var(--color-border)] text-gray-200 tabular-nums">
                     {selectedReceiptOrder.order_items?.map((item) => (
                       <tr key={item.id}>
                         <td className="py-2.5 px-3 font-medium text-white">{item.product_name}</td>
@@ -961,7 +1072,7 @@ export default function Account() {
               </div>
 
               {/* Financial Totals */}
-              <div className="space-y-1.5 text-xs text-gray-300 pt-2 border-t border-[var(--color-border)]">
+              <div className="space-y-1.5 text-xs text-gray-300 pt-2 border-t border-[var(--color-border)] tabular-nums">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>₹{Number(selectedReceiptOrder.subtotal).toLocaleString("en-IN")}</span>
@@ -980,7 +1091,7 @@ export default function Account() {
                 )}
                 <div className="flex justify-between text-sm font-bold text-white pt-2 border-t border-[var(--color-border)]">
                   <span>Total Amount Paid</span>
-                  <span className="text-gold-gradient">
+                  <span className="text-[var(--color-primary)]">
                     ₹{Number(selectedReceiptOrder.total).toLocaleString("en-IN")}
                   </span>
                 </div>

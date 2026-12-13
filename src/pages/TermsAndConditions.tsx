@@ -1,5 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, FileText, Shield, Scale, AlertCircle, Mail, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  FileText,
+  Shield,
+  Scales as Scale,
+  WarningCircle as AlertCircle,
+  Envelope as Mail,
+  Phone,
+} from "@phosphor-icons/react";
 import { SEO } from "@/components/common/SEO";
 
 export default function TermsAndConditions() {
@@ -23,14 +31,10 @@ export default function TermsAndConditions() {
 
           {/* Header */}
           <header className="mb-10 sm:mb-14">
-            <span className="text-[var(--color-primary)] text-xs font-bold uppercase tracking-[0.25em] mb-2 block">
-              Legal Agreement
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-4">
-              Terms & <span className="text-gold-gradient">Conditions</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white mb-3">
+              Terms &amp; <span className="text-[var(--color-primary)]">Conditions</span>
             </h1>
-            <div className="w-16 h-1 bg-gold-gradient mb-6" />
-            <p className="text-gray-400 text-xs sm:text-sm">
+            <p className="text-[#b2a290] text-xs sm:text-sm">
               Last updated: September 2026 • Applies to all users and purchases on himroots.in
             </p>
           </header>
