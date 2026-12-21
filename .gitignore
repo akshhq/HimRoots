@@ -105,3 +105,22 @@ venv/
 coverage/
 test-results/
 playwright-report/
+
+# HimRoots Pages and local-only material
+/.pages-export/
+/.runtime/
+/deploy/
+/audit/
+/hosting/private/
+*.zip
+*.7z
+*.rar
+*.sqlite*
+*.db
+*.db-*
+*.dump
+*.p12
+*.pfx
+*.jks
+*credentials*.json
+*service-account*.json
