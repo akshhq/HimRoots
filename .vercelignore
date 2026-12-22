@@ -1,0 +1,15 @@
+.git
+.github
+README.md
+.vercel
+node_modules
+.env*
+private
+.runtime
+audit
+deploy
+dist
+*.zip
+*.sql
+*.sqlite*
+*.db*
