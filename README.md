@@ -21,7 +21,7 @@ The build verifies the existing reviewed `site/` static export rather than compi
 ## Scope and security
 
 - Public catalogue, search/filtering, responsive hero/category artwork and editorial pages.
-- Account, checkout and real transactions are disabled in the static review; no external API request or live order.
+- Guest cart and wishlist use browser-only storage; purchasing, account login, checkout and real transactions remain unavailable. No external API request or live order.
 - Strict artifact allowlist, noindex header, restrictive CSP and release verification. Noindex is not access control.
 - Real product information, policies, payment and shipping setup require merchant approval and staging validation.
 - Commercial hosting needs a compatible external backend, separate from the static review. Do not use Vercel Hobby for commercial operation.

@@ -14,6 +14,9 @@ for(const n of fs.readdirSync(root,{recursive:true,encoding:'utf8'})){
  const txt=fs.readFileSync(abs,'utf8');
  if(unsafe.test(txt))throw Error('Disallowed content '+name);
  if(name.endsWith('.html')){
+  const surface=txt.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<[^>]*>/g,' ');
+  const labels=[...txt.matchAll(/<(?:meta|img|button|a|input)\b[^>]*?\b(?:aria-label|title|alt|placeholder|content)="([^"]*)"/gi)].map(m=>m[1]).join(' ');
+  if(/\b(?:preview|private)\b/i.test(surface+' '+labels))throw Error('Development wording in customer-facing content '+name);
   if(!/noindex,nofollow/.test(txt))throw Error('Missing noindex '+name);
   if(name!=='404.html'&&!/connect-src 'none'/.test(txt))throw Error('Missing CSP '+name);
   for(const m of txt.matchAll(/(?:href|src|action)="([^"]+)"/ig)){
